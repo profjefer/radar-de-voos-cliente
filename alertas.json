@@ -222,5 +222,29 @@
   "tipo": "recorde",
   "mensagem": "San Andrés (Colômbia): R$ 4.023 é o menor preço já registrado (saindo de IGU, 08/03 a 15/03).",
   "preco": 4023.0
+ },
+ {
+  "quando": "2026-11-29T20:30:13+00:00",
+  "dia": "2026-11-29",
+  "rota": "cun",
+  "tipo": "bom",
+  "mensagem": "Playa Mujeres (Cancún): R$ 4.590 é um bom preço, 16% abaixo do normal de R$ 5.465 (saindo de IGU, 15/03 a 22/03).",
+  "preco": 4590.0
+ },
+ {
+  "quando": "2026-11-29T20:30:13+00:00",
+  "dia": "2026-11-29",
+  "rota": "cun",
+  "tipo": "queda",
+  "mensagem": "Playa Mujeres (Cancún): caiu R$ 875 (16%), agora R$ 4.590 (saindo de IGU, 15/03 a 22/03).",
+  "preco": 4590.0
+ },
+ {
+  "quando": "2026-11-29T20:30:13+00:00",
+  "dia": "2026-11-29",
+  "rota": "cun",
+  "tipo": "recorde",
+  "mensagem": "Playa Mujeres (Cancún): R$ 4.590 é o menor preço já registrado (saindo de IGU, 15/03 a 22/03).",
+  "preco": 4590.0
  }
 ]
