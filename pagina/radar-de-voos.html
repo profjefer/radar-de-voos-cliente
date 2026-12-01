@@ -322,12 +322,12 @@ function jpaDados() {
   const ida = {}, volta = {};
   for (const o of jpaOf('jpa_ida')) if (!ida[o.origem]) ida[o.origem] = o;         // por aeroporto de saida
   for (const o of jpaOf('jpa_volta')) if (!volta[o.destino]) volta[o.destino] = o;  // por aeroporto de chegada
-  const iv = jpaOf('jpa_ivc')[0] || null;
-  const combos = [];
-  for (const [a, oi] of Object.entries(ida)) for (const [b, ov] of Object.entries(volta))
-    combos.push({ida:oi, volta:ov, total:oi.tarifa + ov.tarifa, cruzada:a !== b});
+  const ivs = {};
+  for (const o of jpaOf('jpa_ivc')) if (!ivs[o.origem]) ivs[o.origem] = o;         // ida e volta junto, por aeroporto
+  const combos = [];  // so o mesmo aeroporto na ida e na volta (o carro fica la)
+  for (const [a, oi] of Object.entries(ida)) if (volta[a]) combos.push({aero:a, ida:oi, volta:volta[a], total:oi.tarifa + volta[a].tarifa, iv:ivs[a] || null});
   combos.sort((x, y) => x.total - y.total);
-  return {ida, volta, iv, combos};
+  return {ida, volta, iv:(combos[0] && combos[0].iv) || null, combos};
 }
 function linkTrecho(o, texto, classe) {  // passagem so de ida no Google Voos
   const a = el('a', texto, 'botao' + (classe ? ' ' + classe : ''));
@@ -344,14 +344,15 @@ function renderJPA() {
   $('acoes-detalhe').replaceChildren();
   if (!melhor) resumo.append('Ainda sem preços das passagens avulsas. A primeira coleta acontece nos próximos dias.');
   else {
-    resumo.append('Melhor combinação de duas passagens só de ida: ', el('span', reais.format(melhor.total), 'grande'),
+    resumo.append('Melhor soma de duas passagens só de ida, pelo mesmo aeroporto: ', el('span', reais.format(melhor.total), 'grande'),
       ` (ida ${reais.format(melhor.ida.tarifa)} por ${cidade(melhor.ida.origem)} + volta ${reais.format(melhor.volta.tarifa)} por ${cidade(melhor.volta.destino)}).`);
     if (iv) {
       const dif = iv.tarifa - melhor.total;
-      resumo.append(el('br'), `Ida e volta na mesma compra (21/01 a 27/01, saindo de ${cidade(iv.origem)}): ${reais.format(iv.tarifa)}. `,
+      resumo.append(el('br'), `Ida e volta na mesma compra (21/01 a 27/01, por ${cidade(iv.origem)}): ${reais.format(iv.tarifa)}. `,
         el('strong', Math.abs(dif) < 1 ? 'Preço igual.' : dif > 0 ? `Comprar avulsas sai ${reais.format(dif)} mais barato.` : `O ida e volta sai ${reais.format(-dif)} mais barato.`));
     } else resumo.append(el('br'), 'Ida e volta para comparar: ainda sem preço.');
-    const velho = Math.max(...[melhor.ida, melhor.volta, iv].filter(Boolean).map(o => idade(o.consultado)));
+    resumo.append(el('br'), el('small', 'Ida e volta pelo mesmo aeroporto (carro fica no aeroporto).'));
+    const velho = Math.max(...combos.flatMap(c => [c.ida, c.volta, c.iv]).filter(Boolean).map(o => idade(o.consultado)));
     if (velho >= 4) resumo.append(el('br'), el('span', `Atenção: algum preço foi visto ${haDias(velho)} e pode ter mudado.`, 'velho'));
     $('acoes-detalhe').append(linkTrecho(melhor.ida, `Ver a ida (${melhor.ida.origem} → JPA)`, 'principal'), linkTrecho(melhor.volta, `Ver a volta (JPA → ${melhor.volta.destino})`));
   }
@@ -373,11 +374,11 @@ function renderJPA() {
       Object.values(ida).sort((a, b) => a.tarifa - b.tarifa).map(o => [`${cidade(o.origem)} → João Pessoa`, info(o), reais.format(o.tarifa) + visto(o)])),
     ...tabela('Volta em 27/01 (por aeroporto de chegada)', ['Chegada', 'Voo', 'Preço'],
       Object.values(volta).sort((a, b) => a.tarifa - b.tarifa).map(o => [`João Pessoa → ${cidade(o.destino)}`, info(o), reais.format(o.tarifa) + visto(o)])),
-    ...tabela('Soma da ida com a volta', ['Combinação', 'Total'],
-      combos.map(c => [`Ida por ${cidade(c.ida.origem)} + volta por ${cidade(c.volta.destino)}` + (c.cruzada ? ' (cruzada)' : ''), reais.format(c.total)])),
-    ...(iv ? tabela('Ida e volta na mesma compra (para comparar)', ['Saída', 'Voo', 'Preço'],
+    ...tabela('Soma da ida com a volta (mesmo aeroporto)', ['Combinação', 'Total'],
+      combos.map(c => [`Ida e volta por ${cidade(c.aero)}: avulsas` + (c.iv ? ` (junto: ${reais.format(c.iv.tarifa)}, ${c.iv.tarifa < c.total ? 'junto sai ' + reais.format(c.total - c.iv.tarifa) + ' mais barato' : c.iv.tarifa > c.total ? 'avulsas saem ' + reais.format(c.iv.tarifa - c.total) + ' mais baratas' : 'preço igual'})` : ''), reais.format(c.total)])),
+    ...(combos.some(c => c.iv) ? tabela('Ida e volta na mesma compra (para comparar)', ['Saída', 'Voo', 'Preço'],
       jpaOf('jpa_ivc').map(o => [`${cidade(o.origem)} ⇄ João Pessoa, 21/01 a 27/01`, info(o), reais.format(o.tarifa) + visto(o)])) : []));
-  bloco.append(el('p', 'Só voos com conexões de até 4 horas. As passagens de ida e de volta são consultadas separadamente (só ida) e somadas aqui; confira no Google Voos antes de comprar.', 'vazio-msg'));
+  bloco.append(el('p', 'Só voos com conexões de até 4 horas. As passagens de ida e de volta são consultadas separadamente (só ida) e somadas aqui, sempre pelo mesmo aeroporto na ida e na volta (o carro fica no aeroporto de saída); confira no Google Voos antes de comprar.', 'vazio-msg'));
   $('config').textContent = 'Ida 21/01/2027: Cascavel e Foz do Iguaçu para João Pessoa. Volta 27/01/2027: João Pessoa para Cascavel e Foz do Iguaçu. A comparação com o ida e volta usa as mesmas datas.';
 }
 
@@ -392,8 +393,8 @@ function renderCartoes() {
       if (!c) b.append(el('span', 'aguardando a 1ª coleta', 'preco vazio'));
       else {
         b.append(el('span', reais.format(c.total), 'preco'));
-        b.append(el('small', `ida ${reais.format(c.ida.tarifa)} (${c.ida.origem}) + volta ${reais.format(c.volta.tarifa)} (${c.volta.destino})`));
-        if (iv) b.append(el('small', `ida e volta junto: ${reais.format(iv.tarifa)}`));
+        b.append(el('small', `ida e volta por ${c.aero}: ${reais.format(c.ida.tarifa)} + ${reais.format(c.volta.tarifa)}`));
+        if (iv) b.append(el('small', `ida e volta junto (${iv.origem}): ${reais.format(iv.tarifa)}`));
         const v = Math.max(idade(c.ida.consultado), idade(c.volta.consultado));
         if (v >= 4) b.append(el('span', `preço visto ${haDias(v)}`, 'velho'));
       }
