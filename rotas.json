@@ -1,5 +1,5 @@
 {
-  "_ajuda": "inicio/fim = janela da IDA; min/max = noites; passo = de quantos em quantos dias testar a ida; peso = prioridade (maior = consulta mais vezes); preferida = ida desejada (consultada primeiro). O 'preco normal' e o 'bom preco' sao aprendidos do historico. Opcional: limite = R$ maximo que voce aceita pagar (gera o aviso 'dentro do limite'). Conexoes acima de 4 h sao descartadas.",
+  "_ajuda": "inicio/fim = janela da IDA; min/max = noites; passo = de quantos em quantos dias testar a ida; peso = prioridade (maior = consulta mais vezes); preferida = ida desejada (consultada primeiro). O 'preco normal' e o 'bom preco' sao aprendidos do historico. Opcional: limite = R$ maximo que voce aceita pagar (gera o aviso 'dentro do limite'). Conexoes acima de 4 h sao descartadas. 'trecho' (ida ou volta) = passagem so de ida (SerpApi type=2, sem volta); 'ativa': false = rota pausada (o historico fica guardado).",
   "rotas": [
     {
       "id": "bue",
@@ -62,7 +62,7 @@
     },
     {
       "id": "jpa",
-      "nome": "João Pessoa",
+      "nome": "João Pessoa (antiga, ida e volta 22 a 28/01)",
       "origens": [
         "CAC",
         "IGU"
@@ -76,7 +76,63 @@
       "max": 6,
       "passo": 1,
       "preferida": "2027-01-22",
-      "peso": 3
+      "peso": 3,
+      "ativa": false
+    },
+    {
+      "id": "jpa_ida",
+      "nome": "João Pessoa: IDA 21/01",
+      "origens": [
+        "CAC",
+        "IGU"
+      ],
+      "destinos": [
+        "JPA"
+      ],
+      "inicio": "2027-01-21",
+      "fim": "2027-01-21",
+      "min": 0,
+      "max": 0,
+      "passo": 1,
+      "trecho": "ida",
+      "peso": 5
+    },
+    {
+      "id": "jpa_volta",
+      "nome": "João Pessoa: VOLTA 27/01",
+      "origens": [
+        "JPA"
+      ],
+      "destinos": [
+        "CAC",
+        "IGU"
+      ],
+      "inicio": "2027-01-27",
+      "fim": "2027-01-27",
+      "min": 0,
+      "max": 0,
+      "passo": 1,
+      "trecho": "volta",
+      "peso": 5
+    },
+    {
+      "id": "jpa_ivc",
+      "nome": "João Pessoa: ida e volta 21 a 27/01",
+      "origens": [
+        "CAC",
+        "IGU"
+      ],
+      "destinos": [
+        "JPA"
+      ],
+      "inicio": "2027-01-21",
+      "fim": "2027-01-21",
+      "min": 6,
+      "max": 6,
+      "passo": 1,
+      "preferida": "2027-01-21",
+      "peso": 3,
+      "min_horas": 44
     },
     {
       "id": "cwb",

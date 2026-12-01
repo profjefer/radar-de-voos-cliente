@@ -74,6 +74,11 @@ def candidatos(rota, hoje):
     fim = dt.date.fromisoformat(rota['fim'])
     passo = max(1, int(rota.get('passo', 1)))
     d = max(ini, hoje + dt.timedelta(days=2))
+    if rota.get('trecho'):  # so ida (um trecho avulso): uma data por passo, sem volta
+        while d <= fim:
+            yield d.isoformat(), ''
+            d += dt.timedelta(days=passo)
+        return
     if d > ini and passo > 1:  # mantem o alinhamento da grade de datas
         d = ini + dt.timedelta(days=-(-(d - ini).days // passo) * passo)
     while d <= fim:
@@ -113,7 +118,7 @@ def escolher(rotas, estado, quantos, hoje, agora):
             chave = f"{r['id']}|{ida}|{volta}"
             visto = ultimo.get(chave)
             horas = None if not visto else (agora - dt.datetime.fromisoformat(visto)).total_seconds() / 3600
-            if horas is not None and horas < 20:  # nunca repete a mesma combinacao no mesmo dia
+            if horas is not None and horas < r.get('min_horas', 20):  # nunca repete a mesma combinacao no mesmo dia
                 continue
             proximidade = 1 + 1 / (1 + (dt.date.fromisoformat(ida) - hoje).days / 30)  # datas proximas mudam mais
             if r.get('preferida'):  # data desejada vem primeiro; vizinhas logo depois
@@ -137,9 +142,9 @@ def escolher(rotas, estado, quantos, hoje, agora):
 
 def consultar(chave, rota, ida, volta):
     d = http_json('https://serpapi.com/search.json', {
-        'engine': 'google_flights', 'api_key': chave, 'type': 1,
+        'engine': 'google_flights', 'api_key': chave, 'type': 2 if rota.get('trecho') else 1,  # 2 = so ida
         'departure_id': ','.join(rota['origens']), 'arrival_id': ','.join(rota['destinos']),
-        'outbound_date': ida, 'return_date': volta,
+        'outbound_date': ida, **({} if rota.get('trecho') else {'return_date': volta}),
         'currency': 'BRL', 'hl': 'pt', 'gl': 'br', 'adults': 1, 'travel_class': 1,
         'layover_duration': f'30,{MAX_CONEXAO}',  # o Google ja filtra conexoes longas (ida e volta)
         'deep_search': 'true',                    # mesmos resultados do site do Google Voos (mais lento, mesmo custo)
@@ -171,7 +176,7 @@ def consultar(chave, rota, ida, volta):
 
 
 CAMPOS = ['consultado', 'rota', 'origem', 'destino', 'ida', 'volta', 'tarifa', 'cia', 'paradas',
-          'duracao_min', 'nivel_preco', 'tipico_min', 'tipico_max', 'fonte', 'conexao_max_min', 'filtro_conexao']
+          'duracao_min', 'nivel_preco', 'tipico_min', 'tipico_max', 'fonte', 'conexao_max_min', 'filtro_conexao', 'tipo']  # tipo: ida_volta | ida | volta
 UNI_URLS = ['https://docs.ufpr.br/~jefer/radarvoos/precos-automaticos.json',   # pasta nova (nov/2026)
             'https://docs.ufpr.br/~jefer/precos-automaticos.json']
 UNI_URL = UNI_URLS[0]
@@ -190,7 +195,7 @@ def migrar_csv():
             w = csv.DictWriter(f, fieldnames=CAMPOS)
             w.writeheader()
             for l in linhas:
-                w.writerow({**{c: l.get(c) for c in CAMPOS}, 'fonte': l.get('fonte') or 'extra'})
+                w.writerow({**{c: l.get(c) for c in CAMPOS}, 'fonte': l.get('fonte') or 'extra', 'tipo': l.get('tipo') or 'ida_volta'})
 
 
 def importar_universidade(w, vistos):
@@ -227,7 +232,7 @@ def main():
     chave = env.get('SERPAPI_KEY', '')
     if not chave or 'cole_sua_chave' in chave:
         raise SystemExit('Coloque a chave da SerpApi no arquivo .env (SERPAPI_KEY=...).')
-    rotas = ler_json('rotas.json', {})['rotas']
+    rotas = [r for r in ler_json('rotas.json', {})['rotas'] if r.get('ativa', True)]  # ativa:false = so guarda o historico
     so = [x.strip() for x in os.environ.get('SO_ROTAS', '').split(',') if x.strip()]
     if so:  # rodada manual so com algumas rotas (ex.: SO_ROTAS=jpa)
         rotas = [r for r in rotas if r['id'] in so]
@@ -258,7 +263,7 @@ def main():
     escolhidas = escolher(rotas, estado, quantos, hoje, agora)
     if '--simular' in sys.argv:
         for _, r, ida, volta, _ in escolhidas:
-            print(f"consultaria {r['id']}: {','.join(r['origens'])} -> {','.join(r['destinos'])} {ida} a {volta}")
+            print(f"consultaria {r['id']}: {','.join(r['origens'])} -> {','.join(r['destinos'])} {ida}" + (f' a {volta}' if volta else ' (so ida)'))
         return
 
     migrar_csv()
@@ -288,12 +293,13 @@ def main():
             for o in ofertas:
                 w.writerow({'consultado': agora.isoformat(), 'rota': r['id'], **{c: o.get(c) for c in CAMPOS[2:10]},
                             'nivel_preco': pi.get('price_level'), 'tipico_min': faixa[0], 'tipico_max': faixa[-1],
-                            'fonte': 'extra', 'conexao_max_min': o.get('conexao_max_min'), 'filtro_conexao': MAX_CONEXAO})
+                            'fonte': 'extra', 'conexao_max_min': o.get('conexao_max_min'), 'filtro_conexao': MAX_CONEXAO,
+                            'tipo': r.get('trecho') or 'ida_volta'})
             if not ofertas:
                 w.writerow({'consultado': agora.isoformat(), 'rota': r['id'], 'ida': ida, 'volta': volta, 'fonte': 'extra',
-                            'filtro_conexao': MAX_CONEXAO})
+                            'filtro_conexao': MAX_CONEXAO, 'tipo': r.get('trecho') or 'ida_volta'})
             resumo = ', '.join(f"{o['origem']} R$ {o['tarifa']:.0f}" for o in sorted(ofertas, key=lambda o: o['tarifa'])) or 'sem voos'
-            print(f"{r['id']} {ida} a {volta}: {resumo}")
+            print(f"{r['id']} {ida}" + (f' a {volta}' if volta else '') + f': {resumo}')
 
     gastas = len(escolhidas) - falhas
     publicar(rotas, estado, agora, falhas, (restante or 0) - gastas, uni)
@@ -403,7 +409,7 @@ def gerar_alertas(serie, tetos, nomes, agora):
         hoje = b['dia']
         ant = s[-2] if len(s) > 1 else None
         nome = nomes.get(rid, rid)
-        onde = f"saindo de {b['origem']}, {b['ida'][8:10]}/{b['ida'][5:7]} a {b['volta'][8:10]}/{b['volta'][5:7]}"
+        onde = f"saindo de {b['origem']}, {b['ida'][8:10]}/{b['ida'][5:7]}" + (f" a {b['volta'][8:10]}/{b['volta'][5:7]}" if b['volta'] else ' (so ida)')
         novos = []
         teto = tetos.get(rid)
         if teto and b['preco'] <= teto and (not ant or ant['preco'] > teto):
@@ -443,11 +449,14 @@ def publicar(rotas, estado, agora, falhas, saldo_final, uni=None):
     ofertas = []
     for (rid, org, dst, ida, volta), l in ultimas.items():
         rid = rid.split(':')[0]   # nordeste:SSA -> nordeste (a pagina separa por cidade com os 'ajustes')
-        if rid not in validas_rotas or ida <= hoje:
+        r_ = next((x for x in rotas if x['id'] == rid), None)
+        if r_ is None or ida <= hoje or not (r_['inicio'] <= ida <= r_['fim']):  # fora da janela atual da rota
             continue
         o = {'origem': org, 'destino': dst, 'tarifa': float(l['tarifa']), 'ida': ida, 'volta': volta,
              'consultado': l['consultado'], 'rota': rid, 'cia': l.get('cia') or '',
              'paradas': int(l['paradas']) if (l.get('paradas') or '').isdigit() else None}
+        if r_.get('trecho'):
+            o['trecho'] = r_['trecho']
         if (l.get('conexao_max_min') or '').replace('.', '', 1).isdigit():
             o['conexao_max_min'] = int(float(l['conexao_max_min']))
         if l.get('nivel_preco'):
@@ -466,7 +475,7 @@ def publicar(rotas, estado, agora, falhas, saldo_final, uni=None):
         pares = sum(1 for _ in candidatos(r, agora.date()))
         recentes = sum(1 for k, v in estado.get('ultimo', {}).items() if k.startswith(r['id'] + '|')
                        and (agora - dt.datetime.fromisoformat(v)).days < 15)
-        rotas_pub.append({k: r[k] for k in ('id', 'nome', 'origens', 'destinos', 'inicio', 'fim', 'min', 'max') if k in r}
+        rotas_pub.append({k: r[k] for k in ('id', 'nome', 'origens', 'destinos', 'inicio', 'fim', 'min', 'max', 'trecho') if k in r}
                          | ({'limite': r['limite']} if r.get('limite') else {})
                          | {'cobertura': {'pares': pares, 'com_preco_recente': min(recentes, pares)}})
 

@@ -84,7 +84,7 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--blue);font-weight:700
 
 <section class="panel" aria-labelledby="t-destinos">
 <h2 id="t-destinos">Seus destinos</h2>
-<p>Toque em um destino para ver as melhores datas e como o preço mudou. Preços <strong>por pessoa, ida e volta</strong>, classe econômica, só com conexões de <strong>até 4 horas</strong>. O “preço normal” de cada destino é aprendido com o histórico.</p>
+<p>Toque em um destino para ver as melhores datas e como o preço mudou. Preços <strong>por pessoa, ida e volta</strong> (João Pessoa também mostra ida e volta avulsas), classe econômica, só com conexões de <strong>até 4 horas</strong>. O “preço normal” de cada destino é aprendido com o histórico.</p>
 <div class="cartoes" id="cartoes" role="group" aria-label="Destinos monitorados"></div>
 </section>
 
@@ -93,6 +93,8 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--blue);font-weight:700
 <div class="resumo" id="resumo"></div>
 <div class="acoes" id="acoes-detalhe"></div>
 
+<div id="bloco-jpa" hidden></div>
+<div id="bloco-padrao">
 <h3>Como o preço mudou</h3>
 <div id="grafico"></div>
 
@@ -103,6 +105,7 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--blue);font-weight:700
 <tbody id="datas"></tbody>
 </table></div>
 <div class="acoes"><button type="button" id="mais-datas" hidden>Mostrar mais datas</button></div>
+</div>
 
 <details>
 <summary>O que está sendo monitorado neste destino</summary>
@@ -245,6 +248,12 @@ async function carregar() {
     return [...grupos].map(([k, ds]) => ({...r, id: r.id + ':' + k, origens, destinos: ds, cobertura: undefined,
       nome: cidade(ds[0]).replace(/ \(.*\)$/, '') + ' (' + r.nome + ')'}));
   });
+  // Joao Pessoa (21 a 27/01/2027): ida e volta monitoradas em separado + ida e volta de referencia, num cartao so
+  const JPA_IDS = ['jpa_ida', 'jpa_volta', 'jpa_ivc'];
+  if (J.rotas.some(r => JPA_IDS.includes(r.id))) {
+    J.rotas = J.rotas.filter(r => r.id !== 'jpa' && !JPA_IDS.includes(r.id));
+    J.rotas.push({id:'jpa21', nome:'João Pessoa (ida 21/01, volta 27/01)', especial:true, origens:['CAC','IGU'], destinos:['JPA']});
+  }
   const ult = new Map();  // vale a observacao mais recente de cada combinacao de datas
   for (const o of J.ofertas) {
     const k = [o.rota, o.origem, o.destino, o.ida, o.volta].join('|');
@@ -308,11 +317,89 @@ function referencia(r) {  // preco de uns 7 dias atras, para mostrar a tendencia
   return [...s].reverse().find(p => p.dia <= alvo) || s.find(p => p.dia < hojeISO());
 }
 
+const jpaOf = rota => D.ofertas.filter(x => x.rota === rota).sort((a, b) => a.tarifa - b.tarifa);
+function jpaDados() {
+  const ida = {}, volta = {};
+  for (const o of jpaOf('jpa_ida')) if (!ida[o.origem]) ida[o.origem] = o;         // por aeroporto de saida
+  for (const o of jpaOf('jpa_volta')) if (!volta[o.destino]) volta[o.destino] = o;  // por aeroporto de chegada
+  const iv = jpaOf('jpa_ivc')[0] || null;
+  const combos = [];
+  for (const [a, oi] of Object.entries(ida)) for (const [b, ov] of Object.entries(volta))
+    combos.push({ida:oi, volta:ov, total:oi.tarifa + ov.tarifa, cruzada:a !== b});
+  combos.sort((x, y) => x.total - y.total);
+  return {ida, volta, iv, combos};
+}
+function linkTrecho(o, texto, classe) {  // passagem so de ida no Google Voos
+  const a = el('a', texto, 'botao' + (classe ? ' ' + classe : ''));
+  a.href = 'https://www.google.com/travel/flights?hl=pt-BR&curr=BRL&q=' + encodeURIComponent(`Voos de ${o.origem} para ${o.destino} em ${o.ida} só ida`);
+  a.target = '_blank'; a.rel = 'noopener noreferrer';
+  return a;
+}
+function renderJPA() {
+  const {ida, volta, iv, combos} = jpaDados();
+  const melhor = combos[0];
+  $('t-detalhe').textContent = 'João Pessoa: ida 21/01 e volta 27/01 (passagens avulsas)';
+  const resumo = $('resumo');
+  resumo.replaceChildren();
+  $('acoes-detalhe').replaceChildren();
+  if (!melhor) resumo.append('Ainda sem preços das passagens avulsas. A primeira coleta acontece nos próximos dias.');
+  else {
+    resumo.append('Melhor combinação de duas passagens só de ida: ', el('span', reais.format(melhor.total), 'grande'),
+      ` (ida ${reais.format(melhor.ida.tarifa)} por ${cidade(melhor.ida.origem)} + volta ${reais.format(melhor.volta.tarifa)} por ${cidade(melhor.volta.destino)}).`);
+    if (iv) {
+      const dif = iv.tarifa - melhor.total;
+      resumo.append(el('br'), `Ida e volta na mesma compra (21/01 a 27/01, saindo de ${cidade(iv.origem)}): ${reais.format(iv.tarifa)}. `,
+        el('strong', Math.abs(dif) < 1 ? 'Preço igual.' : dif > 0 ? `Comprar avulsas sai ${reais.format(dif)} mais barato.` : `O ida e volta sai ${reais.format(-dif)} mais barato.`));
+    } else resumo.append(el('br'), 'Ida e volta para comparar: ainda sem preço.');
+    const velho = Math.max(...[melhor.ida, melhor.volta, iv].filter(Boolean).map(o => idade(o.consultado)));
+    if (velho >= 4) resumo.append(el('br'), el('span', `Atenção: algum preço foi visto ${haDias(velho)} e pode ter mudado.`, 'velho'));
+    $('acoes-detalhe').append(linkTrecho(melhor.ida, `Ver a ida (${melhor.ida.origem} → JPA)`, 'principal'), linkTrecho(melhor.volta, `Ver a volta (JPA → ${melhor.volta.destino})`));
+  }
+  const tabela = (titulo, cab, linhas) => {
+    const box = el('div', null, 'tabela');
+    const t = el('table'); const th = el('thead'); const trh = el('tr');
+    cab.forEach(c => trh.append(el('th', c))); th.append(trh); t.append(th);
+    const tb = el('tbody');
+    for (const l of linhas) { const tr = el('tr'); l.forEach((c, i) => tr.append(el('td', c, i === l.length - 1 ? 'preco' : null))); tb.append(tr); }
+    if (!linhas.length) { const tr = el('tr'); const td = el('td', 'Ainda sem preços.', 'vazio-msg'); td.colSpan = cab.length; tr.append(td); tb.append(tr); }
+    t.append(tb); box.append(t);
+    return [el('h3', titulo), box];
+  };
+  const visto = o => o.consultado ? ' (visto ' + quando(o.consultado) + ')' : '';
+  const info = o => (o.cia || '—') + (Number.isInteger(o.paradas) ? ', ' + conexoes(o.paradas) + espera(o) : '');
+  const bloco = $('bloco-jpa');
+  bloco.replaceChildren(
+    ...tabela('Ida em 21/01 (por aeroporto de saída)', ['Saída', 'Voo', 'Preço'],
+      Object.values(ida).sort((a, b) => a.tarifa - b.tarifa).map(o => [`${cidade(o.origem)} → João Pessoa`, info(o), reais.format(o.tarifa) + visto(o)])),
+    ...tabela('Volta em 27/01 (por aeroporto de chegada)', ['Chegada', 'Voo', 'Preço'],
+      Object.values(volta).sort((a, b) => a.tarifa - b.tarifa).map(o => [`João Pessoa → ${cidade(o.destino)}`, info(o), reais.format(o.tarifa) + visto(o)])),
+    ...tabela('Soma da ida com a volta', ['Combinação', 'Total'],
+      combos.map(c => [`Ida por ${cidade(c.ida.origem)} + volta por ${cidade(c.volta.destino)}` + (c.cruzada ? ' (cruzada)' : ''), reais.format(c.total)])),
+    ...(iv ? tabela('Ida e volta na mesma compra (para comparar)', ['Saída', 'Voo', 'Preço'],
+      jpaOf('jpa_ivc').map(o => [`${cidade(o.origem)} ⇄ João Pessoa, 21/01 a 27/01`, info(o), reais.format(o.tarifa) + visto(o)])) : []));
+  bloco.append(el('p', 'Só voos com conexões de até 4 horas. As passagens de ida e de volta são consultadas separadamente (só ida) e somadas aqui; confira no Google Voos antes de comprar.', 'vazio-msg'));
+  $('config').textContent = 'Ida 21/01/2027: Cascavel e Foz do Iguaçu para João Pessoa. Volta 27/01/2027: João Pessoa para Cascavel e Foz do Iguaçu. A comparação com o ida e volta usa as mesmas datas.';
+}
+
 function renderCartoes() {
   $('cartoes').replaceChildren(...D.rotas.map(r => {
     const b = el('button', null, 'cartao');
     b.type = 'button';
     b.setAttribute('aria-pressed', String(escolhida?.id === r.id));
+    if (r.especial) {
+      b.append(el('span', r.nome, 'nome'));
+      const {combos, iv} = jpaDados(), c = combos[0];
+      if (!c) b.append(el('span', 'aguardando a 1ª coleta', 'preco vazio'));
+      else {
+        b.append(el('span', reais.format(c.total), 'preco'));
+        b.append(el('small', `ida ${reais.format(c.ida.tarifa)} (${c.ida.origem}) + volta ${reais.format(c.volta.tarifa)} (${c.volta.destino})`));
+        if (iv) b.append(el('small', `ida e volta junto: ${reais.format(iv.tarifa)}`));
+        const v = Math.max(idade(c.ida.consultado), idade(c.volta.consultado));
+        if (v >= 4) b.append(el('span', `preço visto ${haDias(v)}`, 'velho'));
+      }
+      b.addEventListener('click', () => escolher(r.id, true));
+      return b;
+    }
     const m = melhorDe(r);
     b.append(el('span', r.nome, 'nome'));
     if (!m) b.append(el('span', 'aguardando a 1ª coleta', 'preco vazio'));
@@ -345,6 +432,8 @@ function renderDetalhe() {
   const r = escolhida;
   $('detalhe').hidden = !r;
   if (!r) return;
+  $('bloco-jpa').hidden = !r.especial; $('bloco-padrao').hidden = !!r.especial;
+  if (r.especial) { renderJPA(); return; }
   $('t-detalhe').textContent = r.nome;
   const ofertas = D.ofertas.filter(o => o.rota === r.id);
   const m = ofertas[0];
