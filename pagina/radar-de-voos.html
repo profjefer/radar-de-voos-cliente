@@ -36,6 +36,9 @@ abbr[title]{text-decoration:underline dotted #7f9eab;text-underline-offset:4px;c
 .cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:16px}
 .cartao{text-align:left;display:grid;gap:4px;align-content:start;background:var(--field);border:2px solid var(--line);border-radius:16px;padding:16px 18px;font-weight:600}
 .cartao[aria-pressed="true"]{border-color:var(--mint)}
+.cartao.compra{background:#2a1f3d;border-color:#c9a2ff}
+.cartao.compra[aria-pressed="true"]{border-color:var(--mint);box-shadow:0 0 0 2px #c9a2ff}
+.selo-compra{justify-self:start;background:#c9a2ff;color:#1a0f2e;font-size:.78rem;font-weight:800;border-radius:999px;padding:2px 10px}
 .cartao .nome{font-size:1.1rem}
 .cartao .preco{font-size:1.7rem;font-weight:800;line-height:1.2}
 .cartao .preco.vazio{font-size:1rem;color:var(--muted);font-weight:600}
@@ -327,8 +330,12 @@ function jpaDados() {
   const combos = [];  // so o mesmo aeroporto na ida e na volta (o carro fica la)
   for (const [a, oi] of Object.entries(ida)) if (volta[a]) combos.push({aero:a, ida:oi, volta:volta[a], total:oi.tarifa + volta[a].tarifa, iv:ivs[a] || null});
   combos.sort((x, y) => x.total - y.total);
-  return {ida, volta, iv:(combos[0] && combos[0].iv) || null, combos};
+  const ops = combos.map(c => ({aero:c.aero, tipo:'avulsas', total:c.total, c}));
+  for (const [a, o] of Object.entries(ivs)) ops.push({aero:a, tipo:'ivj', total:o.tarifa, iv:o});
+  ops.sort((x, y) => x.total - y.total);  // mesmo aeroporto sempre; sem combinacao cruzada
+  return {ida, volta, iv:(combos[0] && combos[0].iv) || null, combos, melhor:ops[0] || null};
 }
+const rotuloOp = op => `${op.tipo === 'ivj' ? 'ida e volta' : 'avulsas'} ${op.aero}`;
 function linkTrecho(o, texto, classe) {  // passagem so de ida no Google Voos
   const a = el('a', texto, 'botao' + (classe ? ' ' + classe : ''));
   a.href = 'https://www.google.com/travel/flights?hl=pt-BR&curr=BRL&q=' + encodeURIComponent(`Voos de ${o.origem} para ${o.destino} em ${o.ida} só ida`);
@@ -344,6 +351,8 @@ function renderJPA() {
   $('acoes-detalhe').replaceChildren();
   if (!melhor) resumo.append('Ainda sem preços das passagens avulsas. A primeira coleta acontece nos próximos dias.');
   else {
+    const op = jpaDados().melhor;
+    resumo.append('Opção mais barata: ', el('strong', `${rotuloOp(op)} ${reais.format(op.total)}`), '.', el('br'));
     resumo.append('Melhor soma de duas passagens só de ida, pelo mesmo aeroporto: ', el('span', reais.format(melhor.total), 'grande'),
       ` (ida ${reais.format(melhor.ida.tarifa)} por ${cidade(melhor.ida.origem)} + volta ${reais.format(melhor.volta.tarifa)} por ${cidade(melhor.volta.destino)}).`);
     if (iv) {
@@ -388,14 +397,16 @@ function renderCartoes() {
     b.type = 'button';
     b.setAttribute('aria-pressed', String(escolhida?.id === r.id));
     if (r.especial) {
+      b.classList.add('compra');
+      b.append(el('span', 'Compra planejada · 21–27/01', 'selo-compra'));
       b.append(el('span', r.nome, 'nome'));
-      const {combos, iv} = jpaDados(), c = combos[0];
-      if (!c) b.append(el('span', 'aguardando a 1ª coleta', 'preco vazio'));
+      const {combos} = jpaDados(), c = combos[0], op = jpaDados().melhor;
+      if (!op) b.append(el('span', 'aguardando a 1ª coleta', 'preco vazio'));
       else {
-        b.append(el('span', reais.format(c.total), 'preco'));
-        b.append(el('small', `ida e volta por ${c.aero}: ${reais.format(c.ida.tarifa)} + ${reais.format(c.volta.tarifa)}`));
-        if (iv) b.append(el('small', `ida e volta junto (${iv.origem}): ${reais.format(iv.tarifa)}`));
-        const v = Math.max(idade(c.ida.consultado), idade(c.volta.consultado));
+        b.append(el('span', reais.format(op.total), 'preco'));
+        b.append(el('small', `mais barata: ${rotuloOp(op)}` + (op.tipo === 'avulsas' ? ` (${reais.format(op.c.ida.tarifa)} + ${reais.format(op.c.volta.tarifa)})` : '')));
+        if (op.tipo === 'ivj' && c && c.aero === op.aero) b.append(el('small', `avulsas ${c.aero}: ${reais.format(c.total)}`));
+        const v = Math.max(...(op.tipo === 'avulsas' ? [op.c.ida, op.c.volta] : [op.iv]).map(o => idade(o.consultado)));
         if (v >= 4) b.append(el('span', `preço visto ${haDias(v)}`, 'velho'));
       }
       b.addEventListener('click', () => escolher(r.id, true));
