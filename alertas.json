@@ -286,5 +286,13 @@
   "tipo": "queda",
   "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 84 (7%), agora R$ 1.131 (saindo de JPA, 27/01 (so ida)).",
   "preco": 1131.0
+ },
+ {
+  "quando": "2026-12-03T15:03:24+00:00",
+  "dia": "2026-12-03",
+  "rota": "jpa_volta",
+  "tipo": "queda",
+  "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 96 (8%), agora R$ 1.035 (saindo de JPA, 27/01 (so ida)).",
+  "preco": 1035.0
  }
 ]
