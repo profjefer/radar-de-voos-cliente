@@ -512,3 +512,9 @@ consultado,rota,origem,destino,ida,volta,tarifa,cia,paradas,duracao_min,nivel_pr
 2026-12-03T15:03:24+00:00,pdg,CAC,REC,2027-03-29,2027-04-05,1849.0,LATAM,2,450,,,,extra,75,240,ida_volta
 2026-12-03T15:03:24+00:00,cun,IGU,CUN,2027-03-29,2027-04-05,5803.0,Avianca + Gol,2,915,,,,extra,110,240,ida_volta
 2026-12-03T15:03:24+00:00,cun,CAC,CUN,2027-03-29,2027-04-05,11535.0,Aeromexico + LATAM,2,1180,,,,extra,190,240,ida_volta
+2026-12-04T10:48:16+00:00,gru,CAC,GRU,2026-12-29,2026-12-31,1246.0,Azul,1,300,,,,extra,150,240,ida_volta
+2026-12-04T10:48:16+00:00,gru,IGU,GRU,2026-12-29,2026-12-31,1324.0,Azul,1,260,,,,extra,60,240,ida_volta
+2026-12-04T10:48:16+00:00,gua,IGU,GUA,2026-12-21,2027-01-02,11586.0,COPA + Gol,2,1121,,,,extra,234,240,ida_volta
+2026-12-04T10:48:16+00:00,gua,IGR,GUA,2026-12-21,2027-01-02,35065.0,Aerolineas Argentinas + United,2,1246,,,,extra,195,240,ida_volta
+2026-12-04T10:48:16+00:00,gru,CAC,GRU,2026-12-29,2027-01-01,962.0,Gol,0,95,,,,extra,0,240,ida_volta
+2026-12-04T10:48:16+00:00,gru,IGU,GRU,2026-12-29,2027-01-01,1865.0,LATAM,0,105,,,,extra,0,240,ida_volta

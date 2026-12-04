@@ -2,7 +2,7 @@
  "versao": 1,
  "moeda": "BRL",
  "fonte": "extra",
- "atualizado": "2026-12-03T15:03:24+00:00",
+ "atualizado": "2026-12-04T10:48:16+00:00",
  "rotas": [
   {
    "id": "bue",
@@ -66,7 +66,7 @@
    "max": 15,
    "cobertura": {
     "pares": 114,
-    "com_preco_recente": 14
+    "com_preco_recente": 15
    }
   },
   {
@@ -163,7 +163,7 @@
    "max": 3,
    "cobertura": {
     "pares": 24,
-    "com_preco_recente": 7
+    "com_preco_recente": 8
    }
   },
   {
@@ -182,7 +182,7 @@
    "max": 7,
    "cobertura": {
     "pares": 26,
-    "com_preco_recente": 8
+    "com_preco_recente": 7
    }
   },
   {
@@ -201,7 +201,7 @@
    "max": 7,
    "cobertura": {
     "pares": 26,
-    "com_preco_recente": 8
+    "com_preco_recente": 7
    }
   },
   {
@@ -425,6 +425,18 @@
    "conexao_max_min": 0
   },
   {
+   "origem": "CAC",
+   "destino": "GRU",
+   "tarifa": 962.0,
+   "ida": "2026-12-29",
+   "volta": "2027-01-01",
+   "consultado": "2026-12-04T10:48:16+00:00",
+   "rota": "gru",
+   "cia": "Gol",
+   "paradas": 0,
+   "conexao_max_min": 0
+  },
+  {
    "origem": "IGU",
    "destino": "REC",
    "tarifa": 1021.0,
@@ -633,6 +645,18 @@
   },
   {
    "origem": "CAC",
+   "destino": "GRU",
+   "tarifa": 1246.0,
+   "ida": "2026-12-29",
+   "volta": "2026-12-31",
+   "consultado": "2026-12-04T10:48:16+00:00",
+   "rota": "gru",
+   "cia": "Azul",
+   "paradas": 1,
+   "conexao_max_min": 150
+  },
+  {
+   "origem": "CAC",
    "destino": "JPA",
    "tarifa": 1267.0,
    "ida": "2027-01-21",
@@ -667,6 +691,18 @@
    "cia": "LATAM",
    "paradas": 1,
    "conexao_max_min": 230
+  },
+  {
+   "origem": "IGU",
+   "destino": "GRU",
+   "tarifa": 1324.0,
+   "ida": "2026-12-29",
+   "volta": "2026-12-31",
+   "consultado": "2026-12-04T10:48:16+00:00",
+   "rota": "gru",
+   "cia": "Azul",
+   "paradas": 1,
+   "conexao_max_min": 60
   },
   {
    "origem": "IGR",
@@ -1339,6 +1375,18 @@
    "cia": "Gol",
    "paradas": 1,
    "conexao_max_min": 195
+  },
+  {
+   "origem": "IGU",
+   "destino": "GRU",
+   "tarifa": 1865.0,
+   "ida": "2026-12-29",
+   "volta": "2027-01-01",
+   "consultado": "2026-12-04T10:48:16+00:00",
+   "rota": "gru",
+   "cia": "LATAM",
+   "paradas": 0,
+   "conexao_max_min": 0
   },
   {
    "origem": "CAC",
@@ -3047,6 +3095,18 @@
   {
    "origem": "IGU",
    "destino": "GUA",
+   "tarifa": 11586.0,
+   "ida": "2026-12-21",
+   "volta": "2027-01-02",
+   "consultado": "2026-12-04T10:48:16+00:00",
+   "rota": "gua",
+   "cia": "COPA + Gol",
+   "paradas": 2,
+   "conexao_max_min": 234
+  },
+  {
+   "origem": "IGU",
+   "destino": "GUA",
    "tarifa": 14209.0,
    "ida": "2026-12-21",
    "volta": "2026-12-31",
@@ -3127,6 +3187,18 @@
    "cia": "Aerolineas Argentinas + Avianca",
    "paradas": 3,
    "conexao_max_min": 240
+  },
+  {
+   "origem": "IGR",
+   "destino": "GUA",
+   "tarifa": 35065.0,
+   "ida": "2026-12-21",
+   "volta": "2027-01-02",
+   "consultado": "2026-12-04T10:48:16+00:00",
+   "rota": "gua",
+   "cia": "Aerolineas Argentinas + United",
+   "paradas": 2,
+   "conexao_max_min": 195
   },
   {
    "origem": "IGR",
@@ -3237,21 +3309,21 @@
    "conexao_max_min": 215
   }
  ],
- "falhas": 2,
+ "falhas": 4,
  "anteriorMinimo": {
   "bue": 346.0,
   "nordeste": 1546.0,
   "gua": 5469.0,
-  "jpa_ida": 1026.0,
-  "jpa_volta": 1131.0,
-  "jpa_ivc": 2034.0,
+  "jpa_ida": 1123.0,
+  "jpa_volta": 1035.0,
+  "jpa_ivc": 2061.0,
   "gru": 471.0,
   "pdg": 1021.0,
   "cun": 4590.0,
   "bog": 4293.0,
   "adz": 4023.0
  },
- "saldo": 39,
+ "saldo": 34,
  "serie": {
   "bue": [
    {
@@ -3827,6 +3899,14 @@
     "destino": "GUA",
     "ida": "2027-03-11",
     "volta": "2027-03-25"
+   },
+   {
+    "dia": "2026-12-04",
+    "preco": 5255.0,
+    "origem": "IGU",
+    "destino": "GUA",
+    "ida": "2027-02-03",
+    "volta": "2027-02-16"
    }
   ],
   "nordeste:MCZ": [
@@ -4639,6 +4719,14 @@
     "destino": "GRU",
     "ida": "2026-12-15",
     "volta": "2026-12-18"
+   },
+   {
+    "dia": "2026-12-04",
+    "preco": 471.0,
+    "origem": "CAC",
+    "destino": "GRU",
+    "ida": "2026-12-15",
+    "volta": "2026-12-18"
    }
   ],
   "nordeste:NAT": [
@@ -5108,7 +5196,7 @@
    "maximo": 1544
   },
   "gua": {
-   "dias": 20,
+   "dias": 21,
    "normal": 5194,
    "bom": 4934,
    "minimo": 5194,
@@ -5178,8 +5266,8 @@
    "maximo": 3087
   },
   "gru": {
-   "dias": 7,
-   "normal": 921,
+   "dias": 8,
+   "normal": 696,
    "bom": 471,
    "minimo": 471,
    "maximo": 947
