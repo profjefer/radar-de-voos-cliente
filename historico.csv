@@ -555,3 +555,5 @@ consultado,rota,origem,destino,ida,volta,tarifa,cia,paradas,duracao_min,nivel_pr
 2026-12-06T20:29:57+00:00,nordeste,IGU,FOR,2027-01-04,2027-01-12,2597.0,Gol,1,465,,,,extra,160,240,ida_volta
 2026-12-06T20:29:57+00:00,nordeste,IGU,NAT,2027-01-04,2027-01-12,2664.0,Azul,2,580,,,,extra,130,240,ida_volta
 2026-12-06T20:29:57+00:00,nordeste,CAC,SSA,2027-01-04,2027-01-12,3016.0,Gol,1,325,,,,extra,90,240,ida_volta
+2026-12-08T01:59:07+00:00,jpa_ida,IGU,JPA,2027-01-21,,972.0,Gol,1,380,,,,extra,85,240,ida
+2026-12-08T01:59:07+00:00,jpa_ida,CAC,JPA,2027-01-21,,1060.0,LATAM,1,440,,,,extra,150,240,ida

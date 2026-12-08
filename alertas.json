@@ -302,5 +302,29 @@
   "tipo": "queda",
   "mensagem": "João Pessoa: IDA 21/01: caiu R$ 63 (6%), agora R$ 1.060 (saindo de CAC, 21/01 (so ida)).",
   "preco": 1060.0
+ },
+ {
+  "quando": "2026-12-08T01:59:07+00:00",
+  "dia": "2026-12-08",
+  "rota": "jpa_ida",
+  "tipo": "bom",
+  "mensagem": "João Pessoa: IDA 21/01: R$ 972 é um bom preço, 8% abaixo do normal de R$ 1.060 (saindo de IGU, 21/01 (so ida)).",
+  "preco": 972.0
+ },
+ {
+  "quando": "2026-12-08T01:59:07+00:00",
+  "dia": "2026-12-08",
+  "rota": "jpa_ida",
+  "tipo": "queda",
+  "mensagem": "João Pessoa: IDA 21/01: caiu R$ 88 (8%), agora R$ 972 (saindo de IGU, 21/01 (so ida)).",
+  "preco": 972.0
+ },
+ {
+  "quando": "2026-12-08T01:59:07+00:00",
+  "dia": "2026-12-08",
+  "rota": "jpa_ida",
+  "tipo": "recorde",
+  "mensagem": "João Pessoa: IDA 21/01: R$ 972 é o menor preço já registrado (saindo de IGU, 21/01 (so ida)).",
+  "preco": 972.0
  }
 ]
