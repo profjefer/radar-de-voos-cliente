@@ -2,7 +2,7 @@
  "versao": 1,
  "moeda": "BRL",
  "fonte": "extra",
- "atualizado": "2026-12-08T01:59:07+00:00",
+ "atualizado": "2026-12-08T23:32:17+00:00",
  "rotas": [
   {
    "id": "bue",
@@ -2941,8 +2941,8 @@
  "anteriorMinimo": {
   "bue": 346.0,
   "nordeste": 1546.0,
-  "gua": 5469.0,
-  "jpa_ida": 1060.0,
+  "gua": 5690.0,
+  "jpa_ida": 972.0,
   "jpa_volta": 1140.0,
   "jpa_ivc": 2310.0,
   "gru": 471.0,
@@ -4992,7 +4992,7 @@
    "preco": 972.0
   }
  ],
- "proxima": "2026-12-08T12:15:00+00:00",
+ "proxima": "2026-12-09T12:15:00+00:00",
  "referencias": {
   "bue": {
    "dias": 18,
