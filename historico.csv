@@ -565,3 +565,17 @@ consultado,rota,origem,destino,ida,volta,tarifa,cia,paradas,duracao_min,nivel_pr
 2026-12-10T02:59:41+00:00,gua,IGR,GUA,2026-12-21,2027-01-04,87217.0,Aerolineas Argentinas + United,2,1246,,,,extra,195,240,ida_volta
 2026-12-10T02:59:41+00:00,gua,IGU,GUA,2026-12-21,2027-01-05,11213.0,COPA + Gol,2,990,,,,extra,220,240,ida_volta
 2026-12-10T02:59:41+00:00,gua,IGR,GUA,2026-12-21,2027-01-05,78352.0,Aerolineas Argentinas + United,2,1246,,,,extra,195,240,ida_volta
+2026-12-11T05:52:41+00:00,jpa_volta,JPA,CAC,2027-01-27,,1072.0,LATAM,1,465,,,,extra,170,240,volta
+2026-12-11T05:52:41+00:00,jpa_volta,JPA,IGU,2027-01-27,,1135.0,Gol,2,555,,,,extra,105,240,volta
+2026-12-11T05:52:41+00:00,jpa_ida,IGU,JPA,2027-01-21,,1010.0,Gol,1,380,,,,extra,85,240,ida
+2026-12-11T05:52:41+00:00,jpa_ida,CAC,JPA,2027-01-21,,1134.0,Gol,2,755,,,,extra,210,240,ida
+2026-12-11T05:52:41+00:00,bog,CAC,BOG,2027-03-29,2027-04-05,5057.0,LATAM,3,1095,,,,extra,165,240,ida_volta
+2026-12-11T05:52:41+00:00,bog,IGU,BOG,2027-03-29,2027-04-05,5223.0,Avianca + Gol,1,700,,,,extra,225,240,ida_volta
+2026-12-11T05:52:41+00:00,bue,IGR,AEP,2026-12-28,2027-01-03,2568.0,Aerolineas Argentinas,0,120,,,,extra,0,240,ida_volta
+2026-12-11T05:52:41+00:00,bue,IGR,EZE,2026-12-28,2027-01-03,3968.0,JetSMART,0,121,,,,extra,0,240,ida_volta
+2026-12-11T05:52:41+00:00,bue,IGU,AEP,2026-12-28,2027-01-03,5930.0,Gol,1,385,,,,extra,95,240,ida_volta
+2026-12-11T05:52:41+00:00,bue,CAC,AEP,2026-12-28,2027-01-03,6913.0,Aerolineas Argentinas + LATAM,1,470,,,,extra,200,240,ida_volta
+2026-12-11T05:52:41+00:00,bue,IGR,AEP,2026-12-28,2027-01-05,1887.0,Aerolineas Argentinas,0,120,,,,extra,0,240,ida_volta
+2026-12-11T05:52:41+00:00,bue,IGR,EZE,2026-12-28,2027-01-05,3634.0,JetSMART,0,121,,,,extra,0,240,ida_volta
+2026-12-11T05:52:41+00:00,bue,IGU,AEP,2026-12-28,2027-01-05,3756.0,Gol,1,385,,,,extra,95,240,ida_volta
+2026-12-11T05:52:41+00:00,bue,CAC,AEP,2026-12-28,2027-01-05,6913.0,Aerolineas Argentinas + LATAM,1,470,,,,extra,200,240,ida_volta
