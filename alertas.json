@@ -382,5 +382,13 @@
   "tipo": "recorde",
   "mensagem": "João Pessoa: IDA 21/01: R$ 870 é o menor preço já registrado (saindo de IGU, 21/01 (so ida)).",
   "preco": 870.0
+ },
+ {
+  "quando": "2026-12-14T03:46:40+00:00",
+  "dia": "2026-12-14",
+  "rota": "jpa_ida",
+  "tipo": "queda",
+  "mensagem": "João Pessoa: IDA 21/01: caiu R$ 119 (11%), agora R$ 1.010 (saindo de IGU, 21/01 (so ida)).",
+  "preco": 1010.0
  }
 ]
