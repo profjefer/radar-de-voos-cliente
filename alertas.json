@@ -390,5 +390,29 @@
   "tipo": "queda",
   "mensagem": "João Pessoa: IDA 21/01: caiu R$ 119 (11%), agora R$ 1.010 (saindo de IGU, 21/01 (so ida)).",
   "preco": 1010.0
+ },
+ {
+  "quando": "2026-12-15T10:04:21+00:00",
+  "dia": "2026-12-15",
+  "rota": "jpa_volta",
+  "tipo": "bom",
+  "mensagem": "João Pessoa: VOLTA 27/01: R$ 894 é um bom preço, 17% abaixo do normal de R$ 1.072 (saindo de JPA, 27/01 (so ida)).",
+  "preco": 894.0
+ },
+ {
+  "quando": "2026-12-15T10:04:21+00:00",
+  "dia": "2026-12-15",
+  "rota": "jpa_volta",
+  "tipo": "queda",
+  "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 178 (17%), agora R$ 894 (saindo de JPA, 27/01 (so ida)).",
+  "preco": 894.0
+ },
+ {
+  "quando": "2026-12-15T10:04:21+00:00",
+  "dia": "2026-12-15",
+  "rota": "jpa_volta",
+  "tipo": "recorde",
+  "mensagem": "João Pessoa: VOLTA 27/01: R$ 894 é o menor preço já registrado (saindo de JPA, 27/01 (so ida)).",
+  "preco": 894.0
  }
 ]
