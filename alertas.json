@@ -414,5 +414,13 @@
   "tipo": "recorde",
   "mensagem": "João Pessoa: VOLTA 27/01: R$ 894 é o menor preço já registrado (saindo de JPA, 27/01 (so ida)).",
   "preco": 894.0
+ },
+ {
+  "quando": "2026-12-18T00:58:38+00:00",
+  "dia": "2026-12-18",
+  "rota": "jpa_ida",
+  "tipo": "queda",
+  "mensagem": "João Pessoa: IDA 21/01: caiu R$ 74 (6%), agora R$ 1.068 (saindo de IGU, 21/01 (so ida)).",
+  "preco": 1068.0
  }
 ]

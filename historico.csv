@@ -653,3 +653,11 @@ consultado,rota,origem,destino,ida,volta,tarifa,cia,paradas,duracao_min,nivel_pr
 2026-12-17T01:54:43+00:00,cun,CAC,CUN,2027-04-12,2027-04-19,11818.0,LATAM,3,1385,,,,extra,210,240,ida_volta
 2026-12-17T01:54:43+00:00,bog,IGU,BOG,2027-04-12,2027-04-19,6554.0,Avianca + Gol,1,700,,,,extra,225,240,ida_volta
 2026-12-17T01:54:43+00:00,bog,CAC,BOG,2027-04-12,2027-04-19,4606.0,LATAM,2,865,,,,extra,140,240,ida_volta
+2026-12-18T00:58:38+00:00,jpa_ida,IGU,JPA,2027-01-21,,1068.0,Gol,1,370,,,,extra,80,240,ida
+2026-12-18T00:58:38+00:00,jpa_ida,CAC,JPA,2027-01-21,,1113.0,Azul,1,305,,,,extra,40,240,ida
+2026-12-18T00:58:38+00:00,nordeste,IGU,SSA,2027-01-11,2027-01-18,1763.0,Gol,1,445,,,,extra,195,240,ida_volta
+2026-12-18T00:58:38+00:00,nordeste,CAC,SSA,2027-01-11,2027-01-18,1953.0,Gol,2,405,,,,extra,70,240,ida_volta
+2026-12-18T00:58:38+00:00,nordeste,IGU,FOR,2027-01-11,2027-01-18,2027.0,Gol,2,700,,,,extra,195,240,ida_volta
+2026-12-18T00:58:38+00:00,nordeste,IGU,MCZ,2027-01-11,2027-01-18,2033.0,Gol,3,770,,,,extra,185,240,ida_volta
+2026-12-18T00:58:38+00:00,nordeste,CAC,NAT,2027-01-11,2027-01-18,2720.0,LATAM,1,435,,,,extra,130,240,ida_volta
+2026-12-18T00:58:38+00:00,nordeste,IGU,REC,2027-01-11,2027-01-18,2727.0,LATAM,1,375,,,,extra,80,240,ida_volta
