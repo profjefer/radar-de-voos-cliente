@@ -422,5 +422,21 @@
   "tipo": "queda",
   "mensagem": "João Pessoa: IDA 21/01: caiu R$ 74 (6%), agora R$ 1.068 (saindo de IGU, 21/01 (so ida)).",
   "preco": 1068.0
+ },
+ {
+  "quando": "2026-12-19T00:52:55+00:00",
+  "dia": "2026-12-19",
+  "rota": "gru",
+  "tipo": "queda",
+  "mensagem": "São Paulo (GRU): caiu R$ 98 (10%), agora R$ 864 (saindo de CAC, 12/01 a 14/01).",
+  "preco": 864.0
+ },
+ {
+  "quando": "2026-12-19T00:52:55+00:00",
+  "dia": "2026-12-19",
+  "rota": "jpa_ivc",
+  "tipo": "queda",
+  "mensagem": "João Pessoa: ida e volta 21 a 27/01: caiu R$ 319 (13%), agora R$ 2.126 (saindo de IGU, 21/01 a 27/01).",
+  "preco": 2126.0
  }
 ]
