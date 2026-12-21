@@ -438,5 +438,21 @@
   "tipo": "queda",
   "mensagem": "João Pessoa: ida e volta 21 a 27/01: caiu R$ 319 (13%), agora R$ 2.126 (saindo de IGU, 21/01 a 27/01).",
   "preco": 2126.0
+ },
+ {
+  "quando": "2026-12-21T21:03:06+00:00",
+  "dia": "2026-12-21",
+  "rota": "jpa_ida",
+  "tipo": "bom",
+  "mensagem": "João Pessoa: IDA 21/01: R$ 968 é um bom preço, 8% abaixo do normal de R$ 1.056 (saindo de IGU, 21/01 (so ida)).",
+  "preco": 968.0
+ },
+ {
+  "quando": "2026-12-21T21:03:06+00:00",
+  "dia": "2026-12-21",
+  "rota": "jpa_ida",
+  "tipo": "queda",
+  "mensagem": "João Pessoa: IDA 21/01: caiu R$ 91 (9%), agora R$ 968 (saindo de IGU, 21/01 (so ida)).",
+  "preco": 968.0
  }
 ]
