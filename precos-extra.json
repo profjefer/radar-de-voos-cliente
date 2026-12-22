@@ -2,7 +2,7 @@
  "versao": 1,
  "moeda": "BRL",
  "fonte": "extra",
- "atualizado": "2026-12-21T21:03:06+00:00",
+ "atualizado": "2026-12-22T19:18:54+00:00",
  "rotas": [
   {
    "id": "bue",
@@ -66,7 +66,7 @@
    "max": 15,
    "cobertura": {
     "pares": 96,
-    "com_preco_recente": 6
+    "com_preco_recente": 7
    }
   },
   {
@@ -163,7 +163,7 @@
    "max": 3,
    "cobertura": {
     "pares": 18,
-    "com_preco_recente": 3
+    "com_preco_recente": 4
    }
   },
   {
@@ -182,7 +182,7 @@
    "max": 7,
    "cobertura": {
     "pares": 26,
-    "com_preco_recente": 3
+    "com_preco_recente": 4
    }
   },
   {
@@ -245,6 +245,19 @@
  ],
  "ofertas": [
   {
+   "origem": "JPA",
+   "destino": "IGU",
+   "tarifa": 846.0,
+   "ida": "2027-01-27",
+   "volta": "",
+   "consultado": "2026-12-22T19:18:54+00:00",
+   "rota": "jpa_volta",
+   "cia": "Gol",
+   "paradas": 1,
+   "trecho": "volta",
+   "conexao_max_min": 85
+  },
+  {
    "origem": "CAC",
    "destino": "GRU",
    "tarifa": 864.0,
@@ -286,7 +299,7 @@
    "tarifa": 968.0,
    "ida": "2027-01-21",
    "volta": "",
-   "consultado": "2026-12-21T21:03:06+00:00",
+   "consultado": "2026-12-22T19:18:54+00:00",
    "rota": "jpa_ida",
    "cia": "Gol",
    "paradas": 1,
@@ -318,41 +331,17 @@
    "conexao_max_min": 100
   },
   {
-   "origem": "IGU",
-   "destino": "GRU",
-   "tarifa": 1098.0,
-   "ida": "2026-12-22",
-   "volta": "2026-12-24",
-   "consultado": "2026-11-29T20:30:13+00:00",
-   "rota": "gru",
-   "cia": "Gol",
-   "paradas": 0,
-   "conexao_max_min": 0
-  },
-  {
-   "origem": "CAC",
-   "destino": "GRU",
-   "tarifa": 1115.0,
-   "ida": "2026-12-22",
-   "volta": "2026-12-25",
-   "consultado": "2026-12-02T10:51:34+00:00",
-   "rota": "gru",
-   "cia": "LATAM",
-   "paradas": 0,
-   "conexao_max_min": 0
-  },
-  {
    "origem": "CAC",
    "destino": "JPA",
-   "tarifa": 1161.0,
+   "tarifa": 1160.0,
    "ida": "2027-01-21",
    "volta": "",
-   "consultado": "2026-12-21T21:03:06+00:00",
+   "consultado": "2026-12-22T19:18:54+00:00",
    "rota": "jpa_ida",
    "cia": "LATAM",
-   "paradas": 2,
+   "paradas": 1,
    "trecho": "ida",
-   "conexao_max_min": 140
+   "conexao_max_min": 90
   },
   {
    "origem": "JPA",
@@ -360,7 +349,7 @@
    "tarifa": 1172.0,
    "ida": "2027-01-27",
    "volta": "",
-   "consultado": "2026-12-21T21:03:06+00:00",
+   "consultado": "2026-12-22T19:18:54+00:00",
    "rota": "jpa_volta",
    "cia": "LATAM",
    "paradas": 1,
@@ -382,18 +371,6 @@
   {
    "origem": "CAC",
    "destino": "GRU",
-   "tarifa": 1232.0,
-   "ida": "2026-12-22",
-   "volta": "2026-12-24",
-   "consultado": "2026-11-29T20:30:13+00:00",
-   "rota": "gru",
-   "cia": "Azul",
-   "paradas": 1,
-   "conexao_max_min": 150
-  },
-  {
-   "origem": "CAC",
-   "destino": "GRU",
    "tarifa": 1246.0,
    "ida": "2026-12-29",
    "volta": "2026-12-31",
@@ -402,19 +379,6 @@
    "cia": "Azul",
    "paradas": 1,
    "conexao_max_min": 150
-  },
-  {
-   "origem": "JPA",
-   "destino": "IGU",
-   "tarifa": 1270.0,
-   "ida": "2027-01-27",
-   "volta": "",
-   "consultado": "2026-12-21T21:03:06+00:00",
-   "rota": "jpa_volta",
-   "cia": "Gol",
-   "paradas": 2,
-   "trecho": "volta",
-   "conexao_max_min": 195
   },
   {
    "origem": "IGU",
@@ -477,6 +441,18 @@
    "conexao_max_min": 235
   },
   {
+   "origem": "IGU",
+   "destino": "REC",
+   "tarifa": 1485.0,
+   "ida": "2027-04-26",
+   "volta": "2027-05-03",
+   "consultado": "2026-12-22T19:18:54+00:00",
+   "rota": "pdg",
+   "cia": "Gol",
+   "paradas": 1,
+   "conexao_max_min": 60
+  },
+  {
    "origem": "CAC",
    "destino": "REC",
    "tarifa": 1505.0,
@@ -523,6 +499,18 @@
    "cia": "LATAM",
    "paradas": 1,
    "conexao_max_min": 50
+  },
+  {
+   "origem": "CAC",
+   "destino": "GRU",
+   "tarifa": 1583.0,
+   "ida": "2027-01-12",
+   "volta": "2027-01-15",
+   "consultado": "2026-12-22T19:18:54+00:00",
+   "rota": "gru",
+   "cia": "Gol",
+   "paradas": 0,
+   "conexao_max_min": 0
   },
   {
    "origem": "IGU",
@@ -597,6 +585,18 @@
    "conexao_max_min": 150
   },
   {
+   "origem": "CAC",
+   "destino": "REC",
+   "tarifa": 1681.0,
+   "ida": "2027-04-26",
+   "volta": "2027-05-03",
+   "consultado": "2026-12-22T19:18:54+00:00",
+   "rota": "pdg",
+   "cia": "LATAM",
+   "paradas": 1,
+   "conexao_max_min": 95
+  },
+  {
    "origem": "IGR",
    "destino": "AEP",
    "tarifa": 1688.0,
@@ -619,6 +619,18 @@
    "cia": "LATAM",
    "paradas": 1,
    "conexao_max_min": 75
+  },
+  {
+   "origem": "IGU",
+   "destino": "GRU",
+   "tarifa": 1703.0,
+   "ida": "2027-01-12",
+   "volta": "2027-01-15",
+   "consultado": "2026-12-22T19:18:54+00:00",
+   "rota": "gru",
+   "cia": "LATAM",
+   "paradas": 0,
+   "conexao_max_min": 0
   },
   {
    "origem": "IGU",
@@ -1351,18 +1363,6 @@
    "cia": "Azul",
    "paradas": 1,
    "conexao_max_min": 40
-  },
-  {
-   "origem": "IGU",
-   "destino": "GRU",
-   "tarifa": 2520.0,
-   "ida": "2026-12-22",
-   "volta": "2026-12-25",
-   "consultado": "2026-12-02T10:51:34+00:00",
-   "rota": "gru",
-   "cia": "LATAM",
-   "paradas": 0,
-   "conexao_max_min": 0
   },
   {
    "origem": "IGU",
@@ -2769,6 +2769,18 @@
    "conexao_max_min": 185
   },
   {
+   "origem": "IGU",
+   "destino": "GUA",
+   "tarifa": 10559.0,
+   "ida": "2026-12-28",
+   "volta": "2027-01-11",
+   "consultado": "2026-12-22T19:18:54+00:00",
+   "rota": "gua",
+   "cia": "COPA + Gol",
+   "paradas": 3,
+   "conexao_max_min": 195
+  },
+  {
    "origem": "CAC",
    "destino": "CUN",
    "tarifa": 11535.0,
@@ -2819,6 +2831,18 @@
   {
    "origem": "IGR",
    "destino": "GUA",
+   "tarifa": 33026.0,
+   "ida": "2026-12-28",
+   "volta": "2027-01-11",
+   "consultado": "2026-12-22T19:18:54+00:00",
+   "rota": "gua",
+   "cia": "Aerolineas Argentinas + COPA",
+   "paradas": 3,
+   "conexao_max_min": 190
+  },
+  {
+   "origem": "IGR",
+   "destino": "GUA",
    "tarifa": 96046.0,
    "ida": "2026-12-28",
    "volta": "2027-01-09",
@@ -2832,9 +2856,9 @@
  "falhas": 2,
  "anteriorMinimo": {
   "bue": 943.0,
-  "nordeste": 1763.0,
+  "nordeste": 1607.0,
   "gua": 8028.0,
-  "jpa_ida": 1113.0,
+  "jpa_ida": 968.0,
   "jpa_volta": 1172.0,
   "jpa_ivc": 2500.0,
   "gru": 864.0,
@@ -2843,7 +2867,7 @@
   "bog": 4293.0,
   "adz": 4023.0
  },
- "saldo": 161,
+ "saldo": 154,
  "serie": {
   "bue": [
    {
@@ -3619,6 +3643,14 @@
     "destino": "GUA",
     "ida": "2026-12-21",
     "volta": "2027-01-01"
+   },
+   {
+    "dia": "2026-12-22",
+    "preco": 8028.0,
+    "origem": "IGU",
+    "destino": "GUA",
+    "ida": "2026-12-28",
+    "volta": "2027-01-08"
    }
   ],
   "nordeste:MCZ": [
@@ -4253,6 +4285,14 @@
     "destino": "REC",
     "ida": "2027-03-15",
     "volta": "2027-03-22"
+   },
+   {
+    "dia": "2026-12-22",
+    "preco": 1411.0,
+    "origem": "IGU",
+    "destino": "REC",
+    "ida": "2027-03-29",
+    "volta": "2027-04-05"
    }
   ],
   "cun": [
@@ -4663,6 +4703,14 @@
     "destino": "GRU",
     "ida": "2027-01-12",
     "volta": "2027-01-14"
+   },
+   {
+    "dia": "2026-12-22",
+    "preco": 864.0,
+    "origem": "CAC",
+    "destino": "GRU",
+    "ida": "2027-01-12",
+    "volta": "2027-01-14"
    }
   ],
   "nordeste:NAT": [
@@ -4899,6 +4947,14 @@
     "destino": "JPA",
     "ida": "2027-01-21",
     "volta": ""
+   },
+   {
+    "dia": "2026-12-22",
+    "preco": 968.0,
+    "origem": "IGU",
+    "destino": "JPA",
+    "ida": "2027-01-21",
+    "volta": ""
    }
   ],
   "jpa_volta": [
@@ -4995,6 +5051,14 @@
     "preco": 1172.0,
     "origem": "JPA",
     "destino": "CAC",
+    "ida": "2027-01-27",
+    "volta": ""
+   },
+   {
+    "dia": "2026-12-22",
+    "preco": 846.0,
+    "origem": "JPA",
+    "destino": "IGU",
     "ida": "2027-01-27",
     "volta": ""
    }
@@ -5530,9 +5594,33 @@
    "tipo": "queda",
    "mensagem": "João Pessoa: IDA 21/01: caiu R$ 91 (9%), agora R$ 968 (saindo de IGU, 21/01 (so ida)).",
    "preco": 968.0
+  },
+  {
+   "quando": "2026-12-22T19:18:54+00:00",
+   "dia": "2026-12-22",
+   "rota": "jpa_volta",
+   "tipo": "bom",
+   "mensagem": "João Pessoa: VOLTA 27/01: R$ 846 é um bom preço, 23% abaixo do normal de R$ 1.102 (saindo de JPA, 27/01 (so ida)).",
+   "preco": 846.0
+  },
+  {
+   "quando": "2026-12-22T19:18:54+00:00",
+   "dia": "2026-12-22",
+   "rota": "jpa_volta",
+   "tipo": "queda",
+   "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 326 (28%), agora R$ 846 (saindo de JPA, 27/01 (so ida)).",
+   "preco": 846.0
+  },
+  {
+   "quando": "2026-12-22T19:18:54+00:00",
+   "dia": "2026-12-22",
+   "rota": "jpa_volta",
+   "tipo": "recorde",
+   "mensagem": "João Pessoa: VOLTA 27/01: R$ 846 é o menor preço já registrado (saindo de JPA, 27/01 (so ida)).",
+   "preco": 846.0
   }
  ],
- "proxima": "2026-12-22T12:15:00+00:00",
+ "proxima": "2026-12-23T12:15:00+00:00",
  "referencias": {
   "bue": {
    "dias": 23,
@@ -5556,11 +5644,11 @@
    "maximo": 2142
   },
   "gua": {
-   "dias": 26,
+   "dias": 27,
    "normal": 5194,
    "bom": 4934,
    "minimo": 5194,
-   "maximo": 6356
+   "maximo": 8028
   },
   "nordeste:MCZ": {
    "dias": 20,
@@ -5591,8 +5679,8 @@
    "maximo": 2016
   },
   "pdg": {
-   "dias": 12,
-   "normal": 1151,
+   "dias": 13,
+   "normal": 1281,
    "bom": 1021,
    "minimo": 1021,
    "maximo": 1624
@@ -5626,8 +5714,8 @@
    "maximo": 3087
   },
   "gru": {
-   "dias": 10,
-   "normal": 892,
+   "dias": 11,
+   "normal": 864,
    "bom": 471,
    "minimo": 471,
    "maximo": 962
@@ -5640,17 +5728,17 @@
    "maximo": 3467
   },
   "jpa_ida": {
-   "dias": 15,
-   "normal": 1052,
-   "bom": 994,
+   "dias": 16,
+   "normal": 1039,
+   "bom": 977,
    "minimo": 870,
    "maximo": 1142
   },
   "jpa_volta": {
-   "dias": 12,
-   "normal": 1102,
-   "bom": 1046,
-   "minimo": 894,
+   "dias": 13,
+   "normal": 1072,
+   "bom": 1018,
+   "minimo": 846,
    "maximo": 1215
   },
   "jpa_ivc": {
