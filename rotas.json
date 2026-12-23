@@ -150,7 +150,8 @@
       "max": 1,
       "passo": 1,
       "preferida": "2026-11-28",
-      "peso": 4
+      "peso": 4,
+      "ativa": false
     },
     {
       "id": "gru",

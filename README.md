@@ -9,4 +9,4 @@ https://docs.ufpr.br/~jefer/radarvoos/radar-de-voos.html lê junto com o JSON do
   universidade. Este cliente gasta no máximo `POR_RODADA` (3) por dia e `LIMITE_MENSAL` (120) por mês,
   e para sozinho se o saldo da conta cair abaixo de 15.
 - **Local:** `python radar_extra.py` (lê a chave do `.env`), `--simular` não gasta cota, `--saldo` só mostra o saldo.
-- **GitHub Actions:** roda todo dia às 09:15; a chave fica em Settings › Secrets › Actions › `SERPAPI_KEY`.
+- **GitHub Actions:** acorda todo dia às 09:15, mas só coleta a cada 2 dias (`INTERVALO_DIAS`); a chave fica em Settings › Secrets › Actions › `SERPAPI_KEY`.

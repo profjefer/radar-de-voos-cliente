@@ -2,8 +2,8 @@ name: Radar de Voos (coleta diaria)
 
 on:
   schedule:
-    - cron: "15 12 * * *"   # todo dia as 09:15 (Brasilia)
-    - cron: "40 21 * * *"   # reserva 18:40 (Brasilia): so coleta se a das 09:15 nao rodou
+    - cron: "15 12 * * *"   # acorda todo dia as 09:15 (Brasilia); o programa so coleta a cada 2 dias
+    - cron: "40 21 * * *"   # reserva 18:40 (Brasilia), se a das 09:15 falhar
   workflow_dispatch:         # botao "Run workflow" para rodar na hora
     inputs:
       rotas:

@@ -87,6 +87,7 @@ def candidatos(rota, hoje):
         d += dt.timedelta(days=passo)
 
 
+INTERVALO_DIAS = 2   # uma coleta a cada 2 dias
 JANELA_USO = 14  # dias usados para dividir a cota entre as rotas
 
 
@@ -150,7 +151,8 @@ def consultar(chave, rota, ida, volta):
         'deep_search': 'true',                    # mesmos resultados do site do Google Voos (mais lento, mesmo custo)
     })
     if 'error' in d:
-        if 'no results' in d['error'].lower():
+        # o Google usa mais de uma frase para 'sem voos'; se virar falha, a mesma data volta em toda rodada
+        if any(t in d['error'].lower() for t in ('no results', "hasn't returned any results")):
             return [], {}, None
         raise RuntimeError(d['error'])
     melhores = {}
@@ -244,10 +246,10 @@ def main():
     if estado.get('mes') != mes:
         estado['mes'], estado['gastas_mes'] = mes, 0
     if '--se-preciso' in sys.argv and estado.get('ultimo'):
-        # horario reserva do GitHub Actions: so coleta se a coleta principal do dia nao rodou
+        # o GitHub acorda todo dia (com atraso de horas), mas so coleta se ja passou o intervalo
         ult = max(dt.datetime.fromisoformat(v) for v in estado['ultimo'].values())
-        if (agora - ult).total_seconds() < 18 * 3600:
-            print('Coleta de hoje ja feita em', ult.isoformat(), '- nada a fazer.')
+        if (agora - ult).total_seconds() < (INTERVALO_DIAS * 24 - 6) * 3600:
+            print('Ultima coleta em', ult.isoformat(), f'- o intervalo e de {INTERVALO_DIAS} dias, nada a fazer.')
             return
     if estado.get('filtro_conexao') != MAX_CONEXAO:  # filtro novo/alterado: todas as datas voltam a ser 'nunca vistas'
         estado['ultimo'], estado['consultas'], estado['filtro_conexao'] = {}, {}, MAX_CONEXAO
@@ -493,7 +495,7 @@ def publicar(rotas, estado, agora, falhas, saldo_final, uni=None):
     referencias = {rid: referencia(s, amanha) for rid, s in serie.items()}
     alertas = gerar_alertas(serie, tetos, nomes, agora)
     proxima = agora.replace(hour=12, minute=15, second=0)
-    if proxima <= agora:
+    while (proxima - agora).total_seconds() < (INTERVALO_DIAS * 24 - 6) * 3600:
         proxima += dt.timedelta(days=1)
     gravar_json('precos-extra.json', {
         'versao': 1, 'moeda': 'BRL', 'fonte': 'extra', 'atualizado': agora.isoformat(),
