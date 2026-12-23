@@ -116,7 +116,7 @@
   "dia": "2026-11-26",
   "rota": "cwb",
   "tipo": "queda",
-  "mensagem": "Curitiba (28 a 29/11): caiu R$ 298 (10%), agora R$ 2.789 (saindo de IGU, 28/11 a 29/11).",
+  "mensagem": "cwb: caiu R$ 298 (10%), agora R$ 2.789 (saindo de IGU, 28/11 a 29/11).",
   "preco": 2789.0
  },
  {
@@ -478,5 +478,61 @@
   "tipo": "recorde",
   "mensagem": "João Pessoa: VOLTA 27/01: R$ 846 é o menor preço já registrado (saindo de JPA, 27/01 (so ida)).",
   "preco": 846.0
+ },
+ {
+  "quando": "2026-12-23T20:18:26+00:00",
+  "dia": "2026-12-23",
+  "rota": "cun",
+  "tipo": "queda",
+  "mensagem": "Playa Mujeres (Cancún): caiu R$ 283 (6%), agora R$ 4.307 (saindo de IGU, 26/04 a 03/05).",
+  "preco": 4307.0
+ },
+ {
+  "quando": "2026-12-23T20:18:26+00:00",
+  "dia": "2026-12-23",
+  "rota": "cun",
+  "tipo": "recorde",
+  "mensagem": "Playa Mujeres (Cancún): R$ 4.307 é o menor preço já registrado (saindo de IGU, 26/04 a 03/05).",
+  "preco": 4307.0
+ },
+ {
+  "quando": "2026-12-23T20:18:26+00:00",
+  "dia": "2026-12-23",
+  "rota": "jpa_volta",
+  "tipo": "queda",
+  "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 98 (12%), agora R$ 748 (saindo de JPA, 27/01 (so ida)).",
+  "preco": 748.0
+ },
+ {
+  "quando": "2026-12-23T20:18:26+00:00",
+  "dia": "2026-12-23",
+  "rota": "jpa_volta",
+  "tipo": "recorde",
+  "mensagem": "João Pessoa: VOLTA 27/01: R$ 748 é o menor preço já registrado (saindo de JPA, 27/01 (so ida)).",
+  "preco": 748.0
+ },
+ {
+  "quando": "2026-12-23T20:18:26+00:00",
+  "dia": "2026-12-23",
+  "rota": "jpa_ivc",
+  "tipo": "bom",
+  "mensagem": "João Pessoa: ida e volta 21 a 27/01: R$ 1.716 é um bom preço, 19% abaixo do normal de R$ 2.126 (saindo de IGU, 21/01 a 27/01).",
+  "preco": 1716.0
+ },
+ {
+  "quando": "2026-12-23T20:18:26+00:00",
+  "dia": "2026-12-23",
+  "rota": "jpa_ivc",
+  "tipo": "queda",
+  "mensagem": "João Pessoa: ida e volta 21 a 27/01: caiu R$ 784 (31%), agora R$ 1.716 (saindo de IGU, 21/01 a 27/01).",
+  "preco": 1716.0
+ },
+ {
+  "quando": "2026-12-23T20:18:26+00:00",
+  "dia": "2026-12-23",
+  "rota": "jpa_ivc",
+  "tipo": "recorde",
+  "mensagem": "João Pessoa: ida e volta 21 a 27/01: R$ 1.716 é o menor preço já registrado (saindo de IGU, 21/01 a 27/01).",
+  "preco": 1716.0
  }
 ]
