@@ -534,5 +534,13 @@
   "tipo": "recorde",
   "mensagem": "João Pessoa: ida e volta 21 a 27/01: R$ 1.716 é o menor preço já registrado (saindo de IGU, 21/01 a 27/01).",
   "preco": 1716.0
+ },
+ {
+  "quando": "2026-12-25T18:43:16+00:00",
+  "dia": "2026-12-25",
+  "rota": "bue",
+  "tipo": "queda",
+  "mensagem": "Buenos Aires: caiu R$ 46 (5%), agora R$ 897 (saindo de IGR, 11/01 a 16/01).",
+  "preco": 897.0
  }
 ]
