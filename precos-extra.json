@@ -2,7 +2,7 @@
  "versao": 1,
  "moeda": "BRL",
  "fonte": "extra",
- "atualizado": "2026-12-25T18:43:16+00:00",
+ "atualizado": "2026-12-27T18:03:25+00:00",
  "rotas": [
   {
    "id": "bue",
@@ -21,8 +21,8 @@
    "min": 5,
    "max": 9,
    "cobertura": {
-    "pares": 80,
-    "com_preco_recente": 9
+    "pares": 75,
+    "com_preco_recente": 7
    }
   },
   {
@@ -45,7 +45,7 @@
    "min": 7,
    "max": 10,
    "cobertura": {
-    "pares": 64,
+    "pares": 60,
     "com_preco_recente": 7
    }
   },
@@ -65,8 +65,8 @@
    "min": 10,
    "max": 15,
    "cobertura": {
-    "pares": 96,
-    "com_preco_recente": 7
+    "pares": 90,
+    "com_preco_recente": 8
    }
   },
   {
@@ -201,7 +201,7 @@
    "max": 7,
    "cobertura": {
     "pares": 26,
-    "com_preco_recente": 4
+    "com_preco_recente": 3
    }
   },
   {
@@ -220,7 +220,7 @@
    "max": 7,
    "cobertura": {
     "pares": 26,
-    "com_preco_recente": 3
+    "com_preco_recente": 4
    }
   }
  ],
@@ -288,10 +288,10 @@
   {
    "origem": "IGU",
    "destino": "JPA",
-   "tarifa": 977.0,
+   "tarifa": 997.0,
    "ida": "2027-01-21",
    "volta": "",
-   "consultado": "2026-12-25T18:43:16+00:00",
+   "consultado": "2026-12-27T18:03:25+00:00",
    "rota": "jpa_ida",
    "cia": "Gol",
    "paradas": 1,
@@ -316,7 +316,7 @@
    "tarifa": 1068.0,
    "ida": "2027-01-27",
    "volta": "",
-   "consultado": "2026-12-25T18:43:16+00:00",
+   "consultado": "2026-12-27T18:03:25+00:00",
    "rota": "jpa_volta",
    "cia": "Gol",
    "paradas": 1,
@@ -353,7 +353,7 @@
    "tarifa": 1225.0,
    "ida": "2027-01-27",
    "volta": "",
-   "consultado": "2026-12-25T18:43:16+00:00",
+   "consultado": "2026-12-27T18:03:25+00:00",
    "rota": "jpa_volta",
    "cia": "LATAM",
    "paradas": 1,
@@ -445,6 +445,19 @@
    "conexao_max_min": 235
   },
   {
+   "origem": "CAC",
+   "destino": "JPA",
+   "tarifa": 1481.0,
+   "ida": "2027-01-21",
+   "volta": "",
+   "consultado": "2026-12-27T18:03:25+00:00",
+   "rota": "jpa_ida",
+   "cia": "Azul",
+   "paradas": 1,
+   "trecho": "ida",
+   "conexao_max_min": 40
+  },
+  {
    "origem": "IGU",
    "destino": "REC",
    "tarifa": 1485.0,
@@ -470,16 +483,15 @@
   },
   {
    "origem": "CAC",
-   "destino": "JPA",
-   "tarifa": 1516.0,
-   "ida": "2027-01-21",
-   "volta": "",
-   "consultado": "2026-12-25T18:43:16+00:00",
-   "rota": "jpa_ida",
-   "cia": "Gol",
+   "destino": "REC",
+   "tarifa": 1531.0,
+   "ida": "2027-05-03",
+   "volta": "2027-05-10",
+   "consultado": "2026-12-27T18:03:25+00:00",
+   "rota": "pdg",
+   "cia": "LATAM",
    "paradas": 1,
-   "trecho": "ida",
-   "conexao_max_min": 35
+   "conexao_max_min": 195
   },
   {
    "origem": "CAC",
@@ -528,6 +540,18 @@
    "cia": "Gol",
    "paradas": 0,
    "conexao_max_min": 0
+  },
+  {
+   "origem": "IGU",
+   "destino": "REC",
+   "tarifa": 1589.0,
+   "ida": "2027-05-03",
+   "volta": "2027-05-10",
+   "consultado": "2026-12-27T18:03:25+00:00",
+   "rota": "pdg",
+   "cia": "LATAM",
+   "paradas": 1,
+   "conexao_max_min": 220
   },
   {
    "origem": "IGU",
@@ -1048,10 +1072,10 @@
   {
    "origem": "IGU",
    "destino": "JPA",
-   "tarifa": 2045.0,
+   "tarifa": 2065.0,
    "ida": "2027-01-21",
    "volta": "2027-01-27",
-   "consultado": "2026-12-25T18:43:16+00:00",
+   "consultado": "2026-12-27T18:03:25+00:00",
    "rota": "jpa_ivc",
    "cia": "Gol",
    "paradas": 1,
@@ -1567,7 +1591,7 @@
    "tarifa": 2741.0,
    "ida": "2027-01-21",
    "volta": "2027-01-27",
-   "consultado": "2026-12-25T18:43:16+00:00",
+   "consultado": "2026-12-27T18:03:25+00:00",
    "rota": "jpa_ivc",
    "cia": "Gol",
    "paradas": 1,
@@ -2558,6 +2582,18 @@
    "conexao_max_min": 90
   },
   {
+   "origem": "IGU",
+   "destino": "CUN",
+   "tarifa": 5539.0,
+   "ida": "2027-05-03",
+   "volta": "2027-05-10",
+   "consultado": "2026-12-27T18:03:25+00:00",
+   "rota": "cun",
+   "cia": "Avianca + Gol",
+   "paradas": 2,
+   "conexao_max_min": 110
+  },
+  {
    "origem": "CAC",
    "destino": "AEP",
    "tarifa": 5592.0,
@@ -2700,6 +2736,18 @@
    "cia": "LATAM",
    "paradas": 2,
    "conexao_max_min": 90
+  },
+  {
+   "origem": "CAC",
+   "destino": "CUN",
+   "tarifa": 6403.0,
+   "ida": "2027-05-03",
+   "volta": "2027-05-10",
+   "consultado": "2026-12-27T18:03:25+00:00",
+   "rota": "cun",
+   "cia": "LATAM",
+   "paradas": 3,
+   "conexao_max_min": 210
   },
   {
    "origem": "IGU",
@@ -2956,6 +3004,18 @@
   {
    "origem": "IGU",
    "destino": "GUA",
+   "tarifa": 13112.0,
+   "ida": "2027-01-04",
+   "volta": "2027-01-15",
+   "consultado": "2026-12-27T18:03:25+00:00",
+   "rota": "gua",
+   "cia": "COPA + Gol",
+   "paradas": 2,
+   "conexao_max_min": 220
+  },
+  {
+   "origem": "IGU",
+   "destino": "GUA",
    "tarifa": 14214.0,
    "ida": "2027-01-04",
    "volta": "2027-01-14",
@@ -3016,19 +3076,19 @@
  ],
  "falhas": 0,
  "anteriorMinimo": {
-  "bue": 943.0,
+  "bue": 897.0,
   "nordeste": 1607.0,
   "gua": 8028.0,
-  "jpa_ida": 968.0,
-  "jpa_volta": 748.0,
-  "jpa_ivc": 1716.0,
+  "jpa_ida": 977.0,
+  "jpa_volta": 1068.0,
+  "jpa_ivc": 2045.0,
   "gru": 864.0,
   "pdg": 1021.0,
   "cun": 4307.0,
   "bog": 4293.0,
   "adz": 4023.0
  },
- "saldo": 138,
+ "saldo": 131,
  "serie": {
   "bue": [
    {
@@ -3828,6 +3888,14 @@
     "destino": "GUA",
     "ida": "2026-12-28",
     "volta": "2027-01-08"
+   },
+   {
+    "dia": "2026-12-27",
+    "preco": 8028.0,
+    "origem": "IGU",
+    "destino": "GUA",
+    "ida": "2026-12-28",
+    "volta": "2027-01-08"
    }
   ],
   "nordeste:MCZ": [
@@ -4470,6 +4538,14 @@
     "destino": "REC",
     "ida": "2027-03-29",
     "volta": "2027-04-05"
+   },
+   {
+    "dia": "2026-12-27",
+    "preco": 1485.0,
+    "origem": "IGU",
+    "destino": "REC",
+    "ida": "2027-04-26",
+    "volta": "2027-05-03"
    }
   ],
   "cun": [
@@ -4571,6 +4647,14 @@
    },
    {
     "dia": "2026-12-23",
+    "preco": 4307.0,
+    "origem": "IGU",
+    "destino": "CUN",
+    "ida": "2027-04-26",
+    "volta": "2027-05-03"
+   },
+   {
+    "dia": "2026-12-27",
     "preco": 4307.0,
     "origem": "IGU",
     "destino": "CUN",
@@ -5164,6 +5248,14 @@
     "destino": "JPA",
     "ida": "2027-01-21",
     "volta": ""
+   },
+   {
+    "dia": "2026-12-27",
+    "preco": 997.0,
+    "origem": "IGU",
+    "destino": "JPA",
+    "ida": "2027-01-21",
+    "volta": ""
    }
   ],
   "jpa_volta": [
@@ -5286,6 +5378,14 @@
     "destino": "IGU",
     "ida": "2027-01-27",
     "volta": ""
+   },
+   {
+    "dia": "2026-12-27",
+    "preco": 1068.0,
+    "origem": "JPA",
+    "destino": "IGU",
+    "ida": "2027-01-27",
+    "volta": ""
    }
   ],
   "jpa_ivc": [
@@ -5372,6 +5472,14 @@
    {
     "dia": "2026-12-25",
     "preco": 2045.0,
+    "origem": "IGU",
+    "destino": "JPA",
+    "ida": "2027-01-21",
+    "volta": "2027-01-27"
+   },
+   {
+    "dia": "2026-12-27",
+    "preco": 2065.0,
     "origem": "IGU",
     "destino": "JPA",
     "ida": "2027-01-21",
@@ -5861,31 +5969,31 @@
    "preco": 897.0
   }
  ],
- "proxima": "2026-12-28T12:15:00+00:00",
+ "proxima": "2026-12-29T12:15:00+00:00",
  "referencias": {
   "bue": {
-   "dias": 23,
+   "dias": 21,
    "normal": 439,
    "bom": 346,
    "minimo": 346,
    "maximo": 943
   },
   "nordeste:FOR": {
-   "dias": 24,
+   "dias": 22,
    "normal": 1219,
    "bom": 1158,
    "minimo": 1219,
    "maximo": 1993
   },
   "nordeste:REC": {
-   "dias": 21,
+   "dias": 20,
    "normal": 1544,
    "bom": 1467,
    "minimo": 1544,
    "maximo": 2142
   },
   "gua": {
-   "dias": 27,
+   "dias": 26,
    "normal": 5194,
    "bom": 4934,
    "minimo": 5194,
@@ -5920,14 +6028,14 @@
    "maximo": 2016
   },
   "pdg": {
-   "dias": 13,
+   "dias": 14,
    "normal": 1281,
    "bom": 1021,
    "minimo": 1021,
    "maximo": 1624
   },
   "cun": {
-   "dias": 13,
+   "dias": 14,
    "normal": 4590,
    "bom": 4360,
    "minimo": 4307,
@@ -5969,23 +6077,23 @@
    "maximo": 3467
   },
   "jpa_ida": {
-   "dias": 18,
-   "normal": 1018,
-   "bom": 967,
+   "dias": 19,
+   "normal": 1010,
+   "bom": 960,
    "minimo": 870,
    "maximo": 1142
   },
   "jpa_volta": {
-   "dias": 15,
+   "dias": 16,
    "normal": 1072,
    "bom": 1018,
    "minimo": 748,
    "maximo": 1215
   },
   "jpa_ivc": {
-   "dias": 11,
-   "normal": 2061,
-   "bom": 1958,
+   "dias": 12,
+   "normal": 2063,
+   "bom": 1960,
    "minimo": 1716,
    "maximo": 2500
   }
