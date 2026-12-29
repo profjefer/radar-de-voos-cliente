@@ -542,5 +542,13 @@
   "tipo": "queda",
   "mensagem": "Buenos Aires: caiu R$ 46 (5%), agora R$ 897 (saindo de IGR, 11/01 a 16/01).",
   "preco": 897.0
+ },
+ {
+  "quando": "2026-12-29T19:56:53+00:00",
+  "dia": "2026-12-29",
+  "rota": "bog",
+  "tipo": "recorde",
+  "mensagem": "Bogotá: R$ 4.215 é o menor preço já registrado (saindo de CAC, 26/04 a 03/05).",
+  "preco": 4215.0
  }
 ]
