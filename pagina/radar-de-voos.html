@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Radar de Voos</title>
@@ -68,26 +69,29 @@ td.preco{font-weight:800;font-size:1.08rem;white-space:nowrap}
 details{margin-top:14px}summary{cursor:pointer;color:var(--blue);font-weight:700}
 .erro{color:var(--red)}
 @media (max-width:640px){html{font-size:18px}.panel{padding:18px}.aviso{grid-template-columns:36px 1fr}.aviso .icone{width:36px;height:36px;font-size:1rem}}
+.idade::before{content:'';display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.45em;background:currentColor}
+.idade{display:block;font-weight:600}.idade.nova{color:#7df2c3}.idade.media{color:#ffd27a}.idade.antiga{color:#b7c4cc}
+.aviso.superado .icone{opacity:.45}.aviso .velho{display:block}
 </style>
 </head>
 <body>
 <main>
 <header>
 <h1>Radar de Voos</h1>
-<p>Acompanha <strong>todo dia</strong> o preço das passagens para os seus destinos, guarda o histórico e avisa quando o preço baixa.</p>
+<p>Acompanha <strong>a cada quatro dias</strong> o preço das passagens para os seus destinos, guarda o histórico e mostra aqui quando o preço baixa.</p>
 <div class="estado" id="estado" role="status" aria-live="polite"><span>Carregando preços…</span></div>
 </header>
 
 <section class="panel" aria-labelledby="t-avisos">
 <h2 id="t-avisos">Avisos</h2>
-<p>Aparecem aqui quando um preço fica <strong>abaixo do normal</strong> para aquele destino, cai em relação ao dia anterior ou bate o menor valor já visto. Toque num aviso para ver o destino.</p>
+<p>Aparecem aqui quando um preço fica <strong>abaixo do normal</strong> para aquele destino, cai em relação à coleta anterior ou bate o menor valor já visto. Toque num aviso para ver o destino.</p>
 <ul class="avisos" id="avisos"></ul>
 <div class="acoes"><button type="button" id="mais-avisos" hidden>Ver avisos mais antigos</button></div>
 </section>
 
 <section class="panel" aria-labelledby="t-destinos">
 <h2 id="t-destinos">Seus destinos</h2>
-<p>Toque em um destino para ver as melhores datas e como o preço mudou. Preços <strong>por pessoa, ida e volta</strong> (João Pessoa também mostra ida e volta avulsas), classe econômica, só com conexões de <strong>até 4 horas</strong>. O “preço normal” de cada destino é aprendido com o histórico.</p>
+<p>Toque em um destino para ver as melhores datas e como o preço mudou. Preços <strong>por pessoa, ida e volta</strong>, classe econômica, só com conexões de <strong>até 4 horas</strong>. O “preço normal” de cada destino é aprendido com o histórico.</p>
 <div class="cartoes" id="cartoes" role="group" aria-label="Destinos monitorados"></div>
 </section>
 
@@ -124,7 +128,7 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--blue);font-weight:700
 </div>
 <details>
 <summary>Como funciona</summary>
-<p style="margin-top:10px">Dois robôs consultam o Google Voos: um no computador da UFPR (Buenos Aires, Nordeste e Guatemala) e outro no GitHub, todo dia às 9h15, com horário reserva às 18h40 (Curitiba, João Pessoa, São Paulo, Porto de Galinhas, Playa Mujeres, Bogotá e San Andrés). O pacote Nordeste aparece separado por cidade, só com saídas de Cascavel e Foz (João Pessoa tem cartão próprio); Buenos Aires inclui Puerto Iguazú. A conta gratuita permite 250 consultas por mês para os dois juntos, por isso cada destino é verificado algumas datas por vez. O histórico e os avisos de todos os destinos ficam guardados no GitHub. Voos com alguma conexão de mais de 4 horas são descartados. O “preço normal” é a mediana dos menores preços diários dos últimos 45 dias (precisa de pelo menos 5 dias de coleta); “bom preço” é ficar entre os 25% mais baratos desse período e pelo menos 5% abaixo do normal. Os preços mudam a qualquer momento: confira no Google Voos antes de comprar.</p>
+<p style="margin-top:10px">Um robô no GitHub consulta o Google Voos a cada quatro dias; o horário varia, porque o GitHub pode atrasar algumas horas. O robô antigo, no computador da UFPR, parou em novembro de 2026, e os preços dele só aparecem se não houver nada mais novo. Preço visto há mais de 14 dias sai do destaque quando existe um mais recente. O botão da Decolar serve para comparar: abre a mesma busca lá, e o valor pode vir diferente por causa de taxas. O pacote Nordeste aparece separado por cidade, só com saídas de Cascavel e Foz; Buenos Aires inclui Puerto Iguazú. A conta gratuita permite 250 consultas por mês, por isso cada destino é verificado algumas datas por vez. O histórico e os avisos de todos os destinos ficam guardados no GitHub. Voos com alguma conexão de mais de 4 horas são descartados. O “preço normal” é a mediana dos menores preços diários dos últimos 45 dias (precisa de pelo menos 5 dias de coleta); “bom preço” é ficar entre os 25% mais baratos desse período e pelo menos 5% abaixo do normal. Os preços mudam a qualquer momento: confira no Google Voos antes de comprar.</p>
 </details>
 </footer>
 </main>
@@ -149,6 +153,7 @@ const IATA = {
 const $ = id => document.getElementById(id);
 const reais = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0});
 const DIA = 86400000;
+const VALIDADE = 14;  // dias: depois disso o preço não ganha selo nem disputa o destaque
 const hojeISO = () => new Date().toISOString().slice(0, 10);
 const cidade = c => (IATA[c] || c).split('|')[0];
 const dt = iso => new Date(iso.length === 10 ? iso + 'T12:00:00' : iso);
@@ -197,6 +202,13 @@ function googleVoos(origem, destino, ida, volta) {
   p.set('tfs', btoa(String.fromCharCode(...dados)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, ''));
   return 'https://www.google.com/travel/flights/search?' + p;
 }
+// Mesma busca na Decolar, para comparar o valor (sem coleta automatica: so abre o site)
+function linkDecolar(o, texto = 'Conferir na Decolar') {
+  const a = el('a', texto, 'botao');
+  a.href = 'https://www.decolar.com/shop/flights/results/' + (o.volta ? 'roundtrip' : 'oneway') + '/' + [o.origem, o.destino, o.ida, ...(o.volta ? [o.volta] : []), 1, 0, 0].join('/');
+  a.target = '_blank'; a.rel = 'noopener noreferrer';
+  return a;
+}
 function linkVoo(o, texto, classe) {
   const a = el('a', texto, 'botao' + (classe ? ' ' + classe : ''));
   a.href = googleVoos(o.origem, o.destino, o.ida, o.volta);
@@ -220,7 +232,7 @@ async function carregar() {
     $('estado').replaceChildren(el('span', 'Não foi possível carregar os preços agora. Tente de novo mais tarde.', 'erro'));
     return;
   }
-  const J = {rotas:[], ofertas:[], serie:{}, alertas:[], referencias:{}, atualizado:null, saldo:null, proxima:null};
+  const J = {rotas:[], ofertas:[], serie:{}, alertas:[], referencias:{}, refMes:{}, semVoo:[], atualizado:null, saldo:null, proxima:null};
   const ids = new Set();
   for (const d of ok.sort((a, b) => Date.parse(a.atualizado) - Date.parse(b.atualizado))) {
     for (const r of d.rotas || []) if (!ids.has(r.id)) { ids.add(r.id); J.rotas.push(r); }
@@ -229,6 +241,8 @@ async function carregar() {
     if (d.serie && !Array.isArray(d.serie)) for (const [k, v] of Object.entries(d.serie)) if (Array.isArray(v) && v[0]?.dia) J.serie[k] = v;
     J.alertas.push(...(Array.isArray(d.alertas) ? d.alertas : []));
     if (d.referencias && typeof d.referencias === 'object') Object.assign(J.referencias, d.referencias);
+    if (d.referencias_mes && typeof d.referencias_mes === 'object') Object.assign(J.refMes, d.referencias_mes);
+    if (Array.isArray(d.sem_voo)) J.semVoo.push(...d.sem_voo.filter(x => x && x.ida > hojeISO()));
     J.atualizado = d.atualizado;
     if (Number.isInteger(d.saldo)) J.saldo = d.saldo;
     if (d.proxima) J.proxima = d.proxima;
@@ -262,7 +276,10 @@ async function carregar() {
     const k = [o.rota, o.origem, o.destino, o.ida, o.volta].join('|');
     if (!ult.has(k) || (o.consultado || '') > (ult.get(k).consultado || '')) ult.set(k, o);
   }
-  J.ofertas = [...ult.values()].sort((a, b) => a.tarifa - b.tarifa);
+  // preco velho nao disputa o destaque: so fica se a rota nao tiver nenhum mais novo
+  const novas = new Set([...ult.values()].filter(o => idade(o.consultado) <= VALIDADE).map(o => o.rota));
+  J.ofertas = [...ult.values()].filter(o => idade(o.consultado) <= VALIDADE || !novas.has(o.rota)).sort((a, b) => a.tarifa - b.tarifa);
+  J.rotas = J.rotas.filter(r => !r.fim || r.fim > hojeISO());  // viagem que ja passou sai da lista
   J.alertas.sort((a, b) => (b.dia + b.quando).localeCompare(a.dia + a.quando));
   D = J;
   let salvo = null;
@@ -280,6 +297,23 @@ function render() {
   renderAvisos(); renderCartoes(); renderDetalhe();
 }
 
+const rotaDoCartao = id => id.startsWith('jpa') ? 'jpa21' : id;
+function superado(a) {  // o aviso é uma foto do dia: diz se o preço de hoje já é outro
+  const o = D.ofertas.find(x => x.rota === a.rota && idade(x.consultado) <= VALIDADE);
+  if (!Number.isFinite(a.preco)) return '';
+  if (!o) return 'Aviso antigo: sem preço recente para comparar.';
+  return o.tarifa > a.preco * 1.03 ? `Já passou: o menor preço agora é ${reais.format(o.tarifa)}.` : '';
+}
+function visto(o) {  // idade do preço, sempre à vista
+  const n = idade(o.consultado);
+  return el('span', `preço visto ${haDias(n)}`, 'idade ' + (n <= 3 ? 'nova' : n <= VALIDADE ? 'media' : 'antiga'));
+}
+function avisoSemVoo(r) {  // consultas recentes que não acharam nenhum voo
+  const v = D.semVoo.filter(x => x.rota === r.id.split(':')[0]).sort((a, b) => b.consultado.localeCompare(a.consultado));
+  if (!v.length) return '';
+  const n = v.length;
+  return `${n === 1 ? 'Uma consulta não achou voo' : n + ' consultas não acharam voo'} com conexões de até 4 horas. A última, ${haDias(idade(v[0].consultado))}, foi para ida em ${dataBR(v[0].ida)}.`;
+}
 function renderAvisos() {
   const icones = {orcamento:'✓', bom:'✓', queda:'▼', recorde:'★'};
   const lista = D.alertas.slice(0, nAvisos);
@@ -294,20 +328,23 @@ function renderAvisos() {
     const corpo = el('div');
     corpo.append(el('span', a.mensagem.replace(/saindo de ([A-Z]{3})/, (m, c) => 'saindo de ' + cidade(c))));
     if (ultimaVisita && a.quando > ultimaVisita) corpo.append(el('span', 'novo', 'novo'));
+    const sup = superado(a);
+    if (sup) { li.classList.add('superado'); corpo.append(el('span', sup, 'velho')); }
     corpo.append(el('span', a.dia === hojeISO() ? quando(a.quando) : dataBR(a.dia), 'quando'));
     li.append(corpo);
-    li.addEventListener('click', () => escolher(a.rota, true));
-    li.addEventListener('keydown', e => { if (e.key === 'Enter') escolher(a.rota, true); });
+    li.addEventListener('click', () => escolher(rotaDoCartao(a.rota), true));
+    li.addEventListener('keydown', e => { if (e.key === 'Enter') escolher(rotaDoCartao(a.rota), true); });
     return li;
   }));
   $('mais-avisos').hidden = D.alertas.length <= nAvisos;
 }
 
 const melhorDe = r => D.ofertas.find(o => o.rota === r.id);
-const refDe = r => D.referencias[r.id] || {};
+const refDe = (r, o) => D.refMes[r.id] ? (o && D.refMes[r.id][o.ida.slice(0, 7)] || {}) : D.referencias[r.id] || {};  // normal do mês da viagem
 const limiteDe = r => Number.isFinite(r.limite) ? r.limite : null;  // so se voce definir em rotas.json
-function selo(r, preco) {  // compara com o preco normal aprendido do historico
-  const ref = refDe(r);
+function selo(r, o) {  // compara com o preco normal aprendido do historico
+  const ref = refDe(r, o), preco = o.tarifa;
+  if (idade(o.consultado) > VALIDADE) return el('span', 'Preço antigo: sem comparação', 'selo aprendendo');
   if (!Number.isFinite(ref.normal)) return el('span', `Aprendendo o preço normal (${ref.dias || 0} de 5 dias)`, 'selo aprendendo');
   const pct = Math.round((preco / ref.normal - 1) * 100);
   if (preco <= ref.bom) return el('span', `Bom preço: ${-pct}% abaixo do normal`, 'selo ok');
@@ -363,7 +400,8 @@ function renderJPA() {
     resumo.append(el('br'), el('small', 'Ida e volta pelo mesmo aeroporto (carro fica no aeroporto).'));
     const velho = Math.max(...combos.flatMap(c => [c.ida, c.volta, c.iv]).filter(Boolean).map(o => idade(o.consultado)));
     if (velho >= 4) resumo.append(el('br'), el('span', `Atenção: algum preço foi visto ${haDias(velho)} e pode ter mudado.`, 'velho'));
-    $('acoes-detalhe').append(linkTrecho(melhor.ida, `Ver a ida (${melhor.ida.origem} → JPA)`, 'principal'), linkTrecho(melhor.volta, `Ver a volta (JPA → ${melhor.volta.destino})`));
+    $('acoes-detalhe').append(linkTrecho(melhor.ida, `Ver a ida (${melhor.ida.origem} → JPA)`, 'principal'), linkTrecho(melhor.volta, `Ver a volta (JPA → ${melhor.volta.destino})`),
+      linkDecolar(melhor.ida, 'Ida na Decolar'), linkDecolar(melhor.volta, 'Volta na Decolar'));
   }
   const tabela = (titulo, cab, linhas) => {
     const box = el('div', null, 'tabela');
@@ -406,25 +444,28 @@ function renderCartoes() {
         b.append(el('span', reais.format(op.total), 'preco'));
         b.append(el('small', `mais barata: ${rotuloOp(op)}` + (op.tipo === 'avulsas' ? ` (${reais.format(op.c.ida.tarifa)} + ${reais.format(op.c.volta.tarifa)})` : '')));
         if (op.tipo === 'ivj' && c && c.aero === op.aero) b.append(el('small', `avulsas ${c.aero}: ${reais.format(c.total)}`));
-        const v = Math.max(...(op.tipo === 'avulsas' ? [op.c.ida, op.c.volta] : [op.iv]).map(o => idade(o.consultado)));
-        if (v >= 4) b.append(el('span', `preço visto ${haDias(v)}`, 'velho'));
+        const v = (op.tipo === 'avulsas' ? [op.c.ida, op.c.volta] : [op.iv]).sort((a, b) => a.consultado.localeCompare(b.consultado))[0];
+        b.append(visto(v));
       }
       b.addEventListener('click', () => escolher(r.id, true));
       return b;
     }
     const m = melhorDe(r);
     b.append(el('span', r.nome, 'nome'));
-    if (!m) b.append(el('span', 'aguardando a 1ª coleta', 'preco vazio'));
-    else {
+    if (!m) {
+      const sv = avisoSemVoo(r);
+      b.append(el('span', sv ? 'sem voo encontrado' : 'aguardando a 1ª coleta', 'preco vazio'));
+      if (sv) b.append(el('small', sv));
+    } else {
       b.append(el('span', reais.format(m.tarifa), 'preco'));
       b.append(el('small', `saindo de ${cidade(m.origem)} · ${dataBR(m.ida)} a ${dataBR(m.volta)}`));
-      if (idade(m.consultado) >= 4) b.append(el('span', `preço visto ${haDias(idade(m.consultado))}`, 'velho'));
+      b.append(visto(m));
       const ref = referencia(r);
       if (ref && Math.abs(ref.preco - m.tarifa) >= 1) {
         const caiu = m.tarifa < ref.preco;
         b.append(el('span', `${caiu ? '▼' : '▲'} ${reais.format(Math.abs(ref.preco - m.tarifa))} desde ${dataBR(ref.dia)}`, 'tend ' + (caiu ? 'desce' : 'sobe')));
       }
-      b.append(selo(r, m.tarifa));
+      b.append(selo(r, m));
     }
     b.addEventListener('click', () => escolher(r.id, true));
     return b;
@@ -452,21 +493,23 @@ function renderDetalhe() {
   const resumo = $('resumo');
   resumo.replaceChildren();
   $('acoes-detalhe').replaceChildren();
-  if (!m) resumo.append('Este destino ainda não tem preços. A primeira coleta acontece nos próximos dias.');
+  const sv = avisoSemVoo(r);
+  if (!m) resumo.append(sv || 'Este destino ainda não tem preços. A primeira coleta acontece nos próximos dias.');
   else {
     resumo.append('O menor preço encontrado é ', el('span', reais.format(m.tarifa), 'grande'),
       ' por pessoa, saindo de ', el('strong', cidade(m.origem)),
       ` na ${semana(m.ida)}, ${dataBR(m.ida)}, e voltando na ${semana(m.volta)}, ${dataBR(m.volta)} (${noites(m.ida, m.volta)} noites).`);
     if (m.cia) resumo.append(` Voo ${m.cia}${Number.isInteger(m.paradas) ? ', ' + conexoes(m.paradas) : ''}${espera(m)}.`);
     if (idade(m.consultado) >= 4) resumo.append(el('br'), el('span', `Atenção: este preço foi visto ${haDias(idade(m.consultado))} e pode ter mudado. Confira no Google Voos.`, 'velho'));
-    const ref = refDe(r);
-    if (Number.isFinite(ref.normal)) resumo.append(el('br'), `Preço normal deste destino: ${reais.format(ref.normal)} ` +
+    if (sv) resumo.append(el('br'), sv);
+    const ref = refDe(r, m), mes = dt(m.ida).toLocaleDateString('pt-BR', {month:'long'});
+    if (Number.isFinite(ref.normal)) resumo.append(el('br'), `Preço normal para viajar em ${mes}: ${reais.format(ref.normal)} ` +
       `(nos últimos ${ref.dias} dias de coleta variou de ${reais.format(ref.minimo)} a ${reais.format(ref.maximo)}). ` +
-      `Abaixo de ${reais.format(ref.bom)} é bom preço. `, selo(r, m.tarifa));
-    else resumo.append(el('br'), `Ainda aprendendo qual é o preço normal: ${ref.dias || 0} de 5 dias de coleta.`);
+      `Abaixo de ${reais.format(ref.bom)} é bom preço. `, selo(r, m));
+    else resumo.append(el('br'), `Ainda aprendendo o preço normal para viajar em ${mes}: ${ref.dias || 0} de 5 dias de coleta.`);
     if (limiteDe(r)) resumo.append(el('br'), m.tarifa <= limiteDe(r) ? `Dentro do seu limite de ${reais.format(limiteDe(r))}.`
       : `Faltam ${reais.format(m.tarifa - limiteDe(r))} para o seu limite de ${reais.format(limiteDe(r))}.`);
-    $('acoes-detalhe').append(linkVoo(m, 'Ver este voo no Google Voos', 'principal'));
+    $('acoes-detalhe').append(linkVoo(m, 'Ver este voo no Google Voos', 'principal'), linkDecolar(m));
   }
   renderGrafico(r);
   const linhas = ofertas.slice(0, nDatas).map(o => {
@@ -505,7 +548,7 @@ function renderGrafico(r) {
     return;
   }
   const W = 900, H = 270, m = {l:84, r:18, t:16, b:36};
-  const normal = refDe(r).normal;
+  const normal = refDe(r, melhorDe(r)).normal;
   const vals = s.map(p => p.preco).concat(Number.isFinite(normal) ? [normal] : []);
   let lo = Math.min(...vals), hi = Math.max(...vals);
   const folga = Math.max((hi - lo) * 0.15, hi * 0.05); lo = Math.max(0, lo - folga); hi += folga;

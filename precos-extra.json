@@ -65,67 +65,8 @@
    "min": 10,
    "max": 15,
    "cobertura": {
-    "pares": 90,
+    "pares": 66,
     "com_preco_recente": 7
-   }
-  },
-  {
-   "id": "jpa_ida",
-   "nome": "João Pessoa: IDA 21/01",
-   "origens": [
-    "CAC",
-    "IGU"
-   ],
-   "destinos": [
-    "JPA"
-   ],
-   "inicio": "2027-01-21",
-   "fim": "2027-01-21",
-   "min": 0,
-   "max": 0,
-   "trecho": "ida",
-   "cobertura": {
-    "pares": 1,
-    "com_preco_recente": 1
-   }
-  },
-  {
-   "id": "jpa_volta",
-   "nome": "João Pessoa: VOLTA 27/01",
-   "origens": [
-    "JPA"
-   ],
-   "destinos": [
-    "CAC",
-    "IGU"
-   ],
-   "inicio": "2027-01-27",
-   "fim": "2027-01-27",
-   "min": 0,
-   "max": 0,
-   "trecho": "volta",
-   "cobertura": {
-    "pares": 1,
-    "com_preco_recente": 1
-   }
-  },
-  {
-   "id": "jpa_ivc",
-   "nome": "João Pessoa: ida e volta 21 a 27/01",
-   "origens": [
-    "CAC",
-    "IGU"
-   ],
-   "destinos": [
-    "JPA"
-   ],
-   "inicio": "2027-01-21",
-   "fim": "2027-01-21",
-   "min": 6,
-   "max": 6,
-   "cobertura": {
-    "pares": 1,
-    "com_preco_recente": 1
    }
   },
   {
@@ -334,45 +275,6 @@
    "conexao_max_min": 0
   },
   {
-   "origem": "JPA",
-   "destino": "IGU",
-   "tarifa": 1119.0,
-   "ida": "2027-01-27",
-   "volta": "",
-   "consultado": "2026-12-29T19:56:53+00:00",
-   "rota": "jpa_volta",
-   "cia": "LATAM",
-   "paradas": 1,
-   "trecho": "volta",
-   "conexao_max_min": 140
-  },
-  {
-   "origem": "JPA",
-   "destino": "CAC",
-   "tarifa": 1165.0,
-   "ida": "2027-01-27",
-   "volta": "",
-   "consultado": "2026-12-29T19:56:53+00:00",
-   "rota": "jpa_volta",
-   "cia": "Gol",
-   "paradas": 1,
-   "trecho": "volta",
-   "conexao_max_min": 160
-  },
-  {
-   "origem": "IGU",
-   "destino": "JPA",
-   "tarifa": 1177.0,
-   "ida": "2027-01-21",
-   "volta": "",
-   "consultado": "2026-12-29T19:56:53+00:00",
-   "rota": "jpa_ida",
-   "cia": "Azul",
-   "paradas": 1,
-   "trecho": "ida",
-   "conexao_max_min": 50
-  },
-  {
    "origem": "IGR",
    "destino": "AEP",
    "tarifa": 1224.0,
@@ -455,19 +357,6 @@
    "cia": "LATAM",
    "paradas": 1,
    "conexao_max_min": 235
-  },
-  {
-   "origem": "CAC",
-   "destino": "JPA",
-   "tarifa": 1474.0,
-   "ida": "2027-01-21",
-   "volta": "",
-   "consultado": "2026-12-29T19:56:53+00:00",
-   "rota": "jpa_ida",
-   "cia": "Azul",
-   "paradas": 1,
-   "trecho": "ida",
-   "conexao_max_min": 40
   },
   {
    "origem": "IGU",
@@ -1203,18 +1092,6 @@
   },
   {
    "origem": "IGU",
-   "destino": "JPA",
-   "tarifa": 2343.0,
-   "ida": "2027-01-21",
-   "volta": "2027-01-27",
-   "consultado": "2026-12-29T19:56:53+00:00",
-   "rota": "jpa_ivc",
-   "cia": "LATAM",
-   "paradas": 1,
-   "conexao_max_min": 85
-  },
-  {
-   "origem": "IGU",
    "destino": "GRU",
    "tarifa": 2357.0,
    "ida": "2027-01-12",
@@ -1452,18 +1329,6 @@
    "cia": "LATAM",
    "paradas": 1,
    "conexao_max_min": 90
-  },
-  {
-   "origem": "CAC",
-   "destino": "JPA",
-   "tarifa": 2767.0,
-   "ida": "2027-01-21",
-   "volta": "2027-01-27",
-   "consultado": "2026-12-29T19:56:53+00:00",
-   "rota": "jpa_ivc",
-   "cia": "Gol",
-   "paradas": 1,
-   "conexao_max_min": 35
   },
   {
    "origem": "CAC",
@@ -2598,14 +2463,11 @@
  "anteriorMinimo": {
   "bue": 897.0,
   "nordeste": 1607.0,
-  "gua": 8028.0,
-  "jpa_ida": 997.0,
-  "jpa_volta": 1068.0,
-  "jpa_ivc": 2065.0,
+  "gua": 13112.0,
   "gru": 864.0,
   "pdg": 1021.0,
   "cun": 4307.0,
-  "bog": 4293.0,
+  "bog": 4215.0,
   "adz": 4023.0
  },
  "saldo": 124,
@@ -2617,7 +2479,8 @@
     "origem": "IGR",
     "destino": "EZE",
     "ida": "2026-12-15",
-    "volta": "2026-12-24"
+    "volta": "2026-12-24",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-11",
@@ -2625,7 +2488,8 @@
     "origem": "IGR",
     "destino": "EZE",
     "ida": "2026-12-15",
-    "volta": "2026-12-24"
+    "volta": "2026-12-24",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-12",
@@ -2633,7 +2497,8 @@
     "origem": "IGR",
     "destino": "EZE",
     "ida": "2026-12-15",
-    "volta": "2026-12-24"
+    "volta": "2026-12-24",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-13",
@@ -2641,7 +2506,8 @@
     "origem": "IGR",
     "destino": "EZE",
     "ida": "2026-12-15",
-    "volta": "2026-12-24"
+    "volta": "2026-12-24",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-14",
@@ -2649,7 +2515,8 @@
     "origem": "IGR",
     "destino": "AEP",
     "ida": "2027-01-19",
-    "volta": "2027-01-27"
+    "volta": "2027-01-27",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-15",
@@ -2657,7 +2524,8 @@
     "origem": "IGR",
     "destino": "AEP",
     "ida": "2027-01-19",
-    "volta": "2027-01-27"
+    "volta": "2027-01-27",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-16",
@@ -2665,7 +2533,8 @@
     "origem": "IGR",
     "destino": "AEP",
     "ida": "2027-01-19",
-    "volta": "2027-01-27"
+    "volta": "2027-01-27",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-17",
@@ -2673,7 +2542,8 @@
     "origem": "IGR",
     "destino": "AEP",
     "ida": "2027-01-19",
-    "volta": "2027-01-27"
+    "volta": "2027-01-27",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-19",
@@ -2681,7 +2551,8 @@
     "origem": "IGR",
     "destino": "AEP",
     "ida": "2027-01-19",
-    "volta": "2027-01-27"
+    "volta": "2027-01-27",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-20",
@@ -2689,7 +2560,8 @@
     "origem": "IGR",
     "destino": "AEP",
     "ida": "2027-01-19",
-    "volta": "2027-01-27"
+    "volta": "2027-01-27",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-22",
@@ -2697,7 +2569,8 @@
     "origem": "IGR",
     "destino": "AEP",
     "ida": "2027-01-19",
-    "volta": "2027-01-27"
+    "volta": "2027-01-27",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-24",
@@ -2705,7 +2578,8 @@
     "origem": "IGR",
     "destino": "AEP",
     "ida": "2027-01-19",
-    "volta": "2027-01-27"
+    "volta": "2027-01-27",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-26",
@@ -2713,7 +2587,8 @@
     "origem": "IGR",
     "destino": "AEP",
     "ida": "2027-01-19",
-    "volta": "2027-01-27"
+    "volta": "2027-01-27",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-27",
@@ -2721,7 +2596,8 @@
     "origem": "IGR",
     "destino": "AEP",
     "ida": "2027-01-19",
-    "volta": "2027-01-27"
+    "volta": "2027-01-27",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-28",
@@ -2729,7 +2605,8 @@
     "origem": "IGR",
     "destino": "AEP",
     "ida": "2027-01-19",
-    "volta": "2027-01-27"
+    "volta": "2027-01-27",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-01",
@@ -2737,7 +2614,8 @@
     "origem": "IGR",
     "destino": "EZE",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-05",
@@ -2745,7 +2623,8 @@
     "origem": "IGR",
     "destino": "EZE",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-06",
@@ -2753,7 +2632,8 @@
     "origem": "IGR",
     "destino": "EZE",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-11",
@@ -2761,7 +2641,8 @@
     "origem": "IGR",
     "destino": "EZE",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-14",
@@ -2769,7 +2650,8 @@
     "origem": "IGR",
     "destino": "EZE",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-15",
@@ -2777,7 +2659,8 @@
     "origem": "IGR",
     "destino": "EZE",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-16",
@@ -2785,7 +2668,8 @@
     "origem": "IGR",
     "destino": "EZE",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-21",
@@ -2793,7 +2677,8 @@
     "origem": "IGR",
     "destino": "AEP",
     "ida": "2027-01-04",
-    "volta": "2027-01-10"
+    "volta": "2027-01-10",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-25",
@@ -2801,7 +2686,8 @@
     "origem": "IGR",
     "destino": "AEP",
     "ida": "2027-01-11",
-    "volta": "2027-01-16"
+    "volta": "2027-01-16",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-29",
@@ -2809,7 +2695,8 @@
     "origem": "IGR",
     "destino": "AEP",
     "ida": "2027-01-11",
-    "volta": "2027-01-16"
+    "volta": "2027-01-16",
+    "fonte": "extra"
    }
   ],
   "nordeste:FOR": [
@@ -2819,7 +2706,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-11",
@@ -2827,7 +2715,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-12",
@@ -2835,7 +2724,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-13",
@@ -2843,7 +2733,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-14",
@@ -2851,7 +2742,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-15",
@@ -2859,7 +2751,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-16",
@@ -2867,7 +2760,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-17",
@@ -2875,7 +2769,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-19",
@@ -2883,7 +2778,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-20",
@@ -2891,7 +2787,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-21",
@@ -2899,7 +2796,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-22",
@@ -2907,7 +2805,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-24",
@@ -2915,7 +2814,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-25",
@@ -2923,7 +2823,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-26",
@@ -2931,7 +2832,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-27",
@@ -2939,7 +2841,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-28",
@@ -2947,7 +2850,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-29",
@@ -2955,7 +2859,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-01",
@@ -2963,7 +2868,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-05",
@@ -2971,7 +2877,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-02-25",
-    "volta": "2027-03-05"
+    "volta": "2027-03-05",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-06",
@@ -2979,7 +2886,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-02-25",
-    "volta": "2027-03-05"
+    "volta": "2027-03-05",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-15",
@@ -2987,7 +2895,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-16",
@@ -2995,7 +2904,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-18",
@@ -3003,7 +2913,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-21",
@@ -3011,7 +2922,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-01-11",
-    "volta": "2027-01-21"
+    "volta": "2027-01-21",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-29",
@@ -3019,7 +2931,8 @@
     "origem": "IGU",
     "destino": "FOR",
     "ida": "2027-01-11",
-    "volta": "2027-01-21"
+    "volta": "2027-01-21",
+    "fonte": "extra"
    }
   ],
   "nordeste:REC": [
@@ -3029,7 +2942,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-11",
@@ -3037,7 +2951,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-13",
@@ -3045,7 +2960,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-14",
@@ -3053,7 +2969,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-16",
@@ -3061,7 +2978,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-19",
@@ -3069,7 +2987,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-20",
@@ -3077,7 +2996,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-21",
@@ -3085,7 +3005,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-22",
@@ -3093,7 +3014,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-24",
@@ -3101,7 +3023,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-25",
@@ -3109,7 +3032,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-26",
@@ -3117,7 +3041,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-27",
@@ -3125,7 +3050,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-28",
@@ -3133,7 +3059,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-29",
@@ -3141,7 +3068,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-01",
@@ -3149,7 +3077,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-03-04",
-    "volta": "2027-03-12"
+    "volta": "2027-03-12",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-05",
@@ -3157,7 +3086,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2026-12-07",
-    "volta": "2026-12-16"
+    "volta": "2026-12-16",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-06",
@@ -3165,7 +3095,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2026-12-07",
-    "volta": "2026-12-16"
+    "volta": "2026-12-16",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-15",
@@ -3173,7 +3104,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2026-12-21",
-    "volta": "2026-12-31"
+    "volta": "2026-12-31",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-16",
@@ -3181,7 +3113,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2026-12-21",
-    "volta": "2026-12-31"
+    "volta": "2026-12-31",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-18",
@@ -3189,7 +3122,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2026-12-21",
-    "volta": "2026-12-31"
+    "volta": "2026-12-31",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-21",
@@ -3197,7 +3131,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2027-01-11",
-    "volta": "2027-01-21"
+    "volta": "2027-01-21",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-29",
@@ -3205,7 +3140,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2027-01-11",
-    "volta": "2027-01-21"
+    "volta": "2027-01-21",
+    "fonte": "extra"
    }
   ],
   "gua": [
@@ -3215,7 +3151,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-01-14",
-    "volta": "2027-01-29"
+    "volta": "2027-01-29",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-11",
@@ -3223,7 +3160,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-12",
@@ -3231,7 +3169,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-13",
@@ -3239,7 +3178,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-14",
@@ -3247,7 +3187,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-15",
@@ -3255,7 +3196,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-16",
@@ -3263,7 +3205,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-17",
@@ -3271,7 +3214,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-19",
@@ -3279,7 +3223,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-20",
@@ -3287,7 +3232,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-21",
@@ -3295,7 +3241,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-22",
@@ -3303,7 +3250,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-23",
@@ -3311,7 +3259,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-24",
@@ -3319,7 +3268,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-25",
@@ -3327,7 +3277,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-26",
@@ -3335,7 +3286,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-27",
@@ -3343,7 +3295,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-28",
@@ -3351,7 +3304,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-29",
@@ -3359,7 +3313,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-01",
@@ -3367,7 +3322,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-03-11",
-    "volta": "2027-03-25"
+    "volta": "2027-03-25",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-04",
@@ -3375,7 +3331,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-02-03",
-    "volta": "2027-02-16"
+    "volta": "2027-02-16",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-05",
@@ -3383,7 +3340,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2027-02-03",
-    "volta": "2027-02-16"
+    "volta": "2027-02-16",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-10",
@@ -3391,7 +3349,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2026-12-21",
-    "volta": "2027-01-01"
+    "volta": "2027-01-01",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-13",
@@ -3399,7 +3358,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2026-12-21",
-    "volta": "2027-01-01"
+    "volta": "2027-01-01",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-16",
@@ -3407,7 +3367,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2026-12-21",
-    "volta": "2027-01-01"
+    "volta": "2027-01-01",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-19",
@@ -3415,7 +3376,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2026-12-21",
-    "volta": "2027-01-01"
+    "volta": "2027-01-01",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-22",
@@ -3423,7 +3385,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2026-12-28",
-    "volta": "2027-01-08"
+    "volta": "2027-01-08",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-25",
@@ -3431,7 +3394,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2026-12-28",
-    "volta": "2027-01-08"
+    "volta": "2027-01-08",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-27",
@@ -3439,7 +3403,8 @@
     "origem": "IGU",
     "destino": "GUA",
     "ida": "2026-12-28",
-    "volta": "2027-01-08"
+    "volta": "2027-01-08",
+    "fonte": "extra"
    }
   ],
   "nordeste:MCZ": [
@@ -3449,7 +3414,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2027-01-23",
-    "volta": "2027-02-02"
+    "volta": "2027-02-02",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-13",
@@ -3457,7 +3423,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2027-01-23",
-    "volta": "2027-02-02"
+    "volta": "2027-02-02",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-16",
@@ -3465,7 +3432,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2027-01-23",
-    "volta": "2027-02-02"
+    "volta": "2027-02-02",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-19",
@@ -3473,7 +3441,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2027-01-23",
-    "volta": "2027-02-02"
+    "volta": "2027-02-02",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-20",
@@ -3481,7 +3450,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2027-01-23",
-    "volta": "2027-02-02"
+    "volta": "2027-02-02",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-21",
@@ -3489,7 +3459,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2027-01-23",
-    "volta": "2027-02-02"
+    "volta": "2027-02-02",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-22",
@@ -3497,7 +3468,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2027-01-23",
-    "volta": "2027-02-02"
+    "volta": "2027-02-02",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-24",
@@ -3505,7 +3477,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2027-01-23",
-    "volta": "2027-02-02"
+    "volta": "2027-02-02",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-25",
@@ -3513,7 +3486,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2027-01-23",
-    "volta": "2027-02-02"
+    "volta": "2027-02-02",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-26",
@@ -3521,7 +3495,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2027-01-23",
-    "volta": "2027-02-02"
+    "volta": "2027-02-02",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-27",
@@ -3529,7 +3504,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2027-01-23",
-    "volta": "2027-02-02"
+    "volta": "2027-02-02",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-28",
@@ -3537,7 +3513,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2027-01-23",
-    "volta": "2027-02-02"
+    "volta": "2027-02-02",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-29",
@@ -3545,7 +3522,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2027-01-23",
-    "volta": "2027-02-02"
+    "volta": "2027-02-02",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-01",
@@ -3553,7 +3531,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2027-01-23",
-    "volta": "2027-02-02"
+    "volta": "2027-02-02",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-05",
@@ -3561,7 +3540,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2026-12-14",
-    "volta": "2026-12-22"
+    "volta": "2026-12-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-06",
@@ -3569,7 +3549,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2026-12-14",
-    "volta": "2026-12-22"
+    "volta": "2026-12-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-15",
@@ -3577,7 +3558,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-16",
@@ -3585,7 +3567,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-18",
@@ -3593,7 +3576,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-21",
@@ -3601,7 +3585,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2026-12-28",
-    "volta": "2027-01-07"
+    "volta": "2027-01-07",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-29",
@@ -3609,7 +3594,8 @@
     "origem": "IGU",
     "destino": "MCZ",
     "ida": "2027-01-11",
-    "volta": "2027-01-18"
+    "volta": "2027-01-18",
+    "fonte": "extra"
    }
   ],
   "nordeste:SSA": [
@@ -3619,7 +3605,8 @@
     "origem": "IGU",
     "destino": "SSA",
     "ida": "2027-03-18",
-    "volta": "2027-03-28"
+    "volta": "2027-03-28",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-13",
@@ -3627,7 +3614,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-04",
-    "volta": "2027-03-13"
+    "volta": "2027-03-13",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-15",
@@ -3635,7 +3623,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-04",
-    "volta": "2027-03-13"
+    "volta": "2027-03-13",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-16",
@@ -3643,7 +3632,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-04",
-    "volta": "2027-03-13"
+    "volta": "2027-03-13",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-17",
@@ -3651,7 +3641,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-12",
-    "volta": "2027-03-19"
+    "volta": "2027-03-19",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-19",
@@ -3659,7 +3650,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-12",
-    "volta": "2027-03-19"
+    "volta": "2027-03-19",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-20",
@@ -3667,7 +3659,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-12",
-    "volta": "2027-03-19"
+    "volta": "2027-03-19",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-21",
@@ -3675,7 +3668,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-12",
-    "volta": "2027-03-19"
+    "volta": "2027-03-19",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-22",
@@ -3683,7 +3677,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-12",
-    "volta": "2027-03-19"
+    "volta": "2027-03-19",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-24",
@@ -3691,7 +3686,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-12",
-    "volta": "2027-03-19"
+    "volta": "2027-03-19",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-25",
@@ -3699,7 +3695,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-12",
-    "volta": "2027-03-19"
+    "volta": "2027-03-19",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-26",
@@ -3707,7 +3704,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-12",
-    "volta": "2027-03-19"
+    "volta": "2027-03-19",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-27",
@@ -3715,7 +3713,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-12",
-    "volta": "2027-03-19"
+    "volta": "2027-03-19",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-28",
@@ -3723,7 +3722,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-12",
-    "volta": "2027-03-19"
+    "volta": "2027-03-19",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-29",
@@ -3731,7 +3731,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-12",
-    "volta": "2027-03-19"
+    "volta": "2027-03-19",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-01",
@@ -3739,7 +3740,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-12",
-    "volta": "2027-03-19"
+    "volta": "2027-03-19",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-05",
@@ -3747,7 +3749,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-12",
-    "volta": "2027-03-19"
+    "volta": "2027-03-19",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-06",
@@ -3755,7 +3758,8 @@
     "origem": "CAC",
     "destino": "SSA",
     "ida": "2027-03-12",
-    "volta": "2027-03-19"
+    "volta": "2027-03-19",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-15",
@@ -3763,7 +3767,8 @@
     "origem": "IGU",
     "destino": "SSA",
     "ida": "2026-12-21",
-    "volta": "2026-12-31"
+    "volta": "2026-12-31",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-16",
@@ -3771,7 +3776,8 @@
     "origem": "IGU",
     "destino": "SSA",
     "ida": "2026-12-21",
-    "volta": "2026-12-31"
+    "volta": "2026-12-31",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-18",
@@ -3779,7 +3785,8 @@
     "origem": "IGU",
     "destino": "SSA",
     "ida": "2026-12-21",
-    "volta": "2026-12-31"
+    "volta": "2026-12-31",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-21",
@@ -3787,7 +3794,8 @@
     "origem": "IGU",
     "destino": "SSA",
     "ida": "2027-01-18",
-    "volta": "2027-01-25"
+    "volta": "2027-01-25",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-29",
@@ -3795,7 +3803,8 @@
     "origem": "IGU",
     "destino": "SSA",
     "ida": "2027-01-18",
-    "volta": "2027-01-25"
+    "volta": "2027-01-25",
+    "fonte": "extra"
    }
   ],
   "nordeste:AJU": [
@@ -3805,7 +3814,8 @@
     "origem": "IGU",
     "destino": "AJU",
     "ida": "2027-01-26",
-    "volta": "2027-02-03"
+    "volta": "2027-02-03",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-14",
@@ -3813,7 +3823,8 @@
     "origem": "IGU",
     "destino": "AJU",
     "ida": "2027-01-26",
-    "volta": "2027-02-03"
+    "volta": "2027-02-03",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-19",
@@ -3821,7 +3832,8 @@
     "origem": "IGU",
     "destino": "AJU",
     "ida": "2027-01-26",
-    "volta": "2027-02-03"
+    "volta": "2027-02-03",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-20",
@@ -3829,7 +3841,8 @@
     "origem": "IGU",
     "destino": "AJU",
     "ida": "2027-01-26",
-    "volta": "2027-02-03"
+    "volta": "2027-02-03",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-21",
@@ -3837,7 +3850,8 @@
     "origem": "IGU",
     "destino": "AJU",
     "ida": "2027-01-26",
-    "volta": "2027-02-03"
+    "volta": "2027-02-03",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-24",
@@ -3845,7 +3859,8 @@
     "origem": "IGU",
     "destino": "AJU",
     "ida": "2027-01-26",
-    "volta": "2027-02-03"
+    "volta": "2027-02-03",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-11-27",
@@ -3853,7 +3868,8 @@
     "origem": "IGU",
     "destino": "AJU",
     "ida": "2027-01-26",
-    "volta": "2027-02-03"
+    "volta": "2027-02-03",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-01",
@@ -3861,7 +3877,8 @@
     "origem": "IGU",
     "destino": "AJU",
     "ida": "2027-01-26",
-    "volta": "2027-02-03"
+    "volta": "2027-02-03",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-05",
@@ -3869,7 +3886,8 @@
     "origem": "IGU",
     "destino": "AJU",
     "ida": "2027-01-23",
-    "volta": "2027-02-01"
+    "volta": "2027-02-01",
+    "fonte": "universidade"
    },
    {
     "dia": "2026-12-06",
@@ -3877,7 +3895,8 @@
     "origem": "IGU",
     "destino": "AJU",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-16",
@@ -3885,7 +3904,8 @@
     "origem": "IGU",
     "destino": "AJU",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-21",
@@ -3893,7 +3913,8 @@
     "origem": "IGU",
     "destino": "AJU",
     "ida": "2027-01-18",
-    "volta": "2027-01-25"
+    "volta": "2027-01-25",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-29",
@@ -3901,105 +3922,8 @@
     "origem": "IGU",
     "destino": "AJU",
     "ida": "2027-01-18",
-    "volta": "2027-01-25"
-   }
-  ],
-  "jpa": [
-   {
-    "dia": "2026-11-17",
-    "preco": 2016.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": "2027-01-27"
-   },
-   {
-    "dia": "2026-11-18",
-    "preco": 2016.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": "2027-01-27"
-   },
-   {
-    "dia": "2026-11-19",
-    "preco": 1705.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-18",
-    "volta": "2027-01-24"
-   },
-   {
-    "dia": "2026-11-22",
-    "preco": 1705.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-18",
-    "volta": "2027-01-24"
-   },
-   {
-    "dia": "2026-11-23",
-    "preco": 1705.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-22",
-    "volta": "2027-01-28"
-   },
-   {
-    "dia": "2026-11-24",
-    "preco": 1705.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-18",
-    "volta": "2027-01-24"
-   },
-   {
-    "dia": "2026-11-25",
-    "preco": 1705.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-18",
-    "volta": "2027-01-24"
-   },
-   {
-    "dia": "2026-11-26",
-    "preco": 1705.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-18",
-    "volta": "2027-01-24"
-   },
-   {
-    "dia": "2026-11-27",
-    "preco": 1647.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-22",
-    "volta": "2027-01-28"
-   },
-   {
-    "dia": "2026-11-28",
-    "preco": 1705.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-18",
-    "volta": "2027-01-24"
-   },
-   {
-    "dia": "2026-11-29",
-    "preco": 1705.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-18",
-    "volta": "2027-01-24"
-   },
-   {
-    "dia": "2026-12-01",
-    "preco": 1705.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-18",
-    "volta": "2027-01-24"
+    "volta": "2027-01-25",
+    "fonte": "extra"
    }
   ],
   "pdg": [
@@ -4009,7 +3933,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-02-01",
-    "volta": "2027-02-08"
+    "volta": "2027-02-08",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-18",
@@ -4017,7 +3942,8 @@
     "origem": "CAC",
     "destino": "REC",
     "ida": "2027-02-01",
-    "volta": "2027-02-08"
+    "volta": "2027-02-08",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-21",
@@ -4025,7 +3951,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2027-02-15",
-    "volta": "2027-02-22"
+    "volta": "2027-02-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-23",
@@ -4033,7 +3960,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2027-02-15",
-    "volta": "2027-02-22"
+    "volta": "2027-02-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-25",
@@ -4041,7 +3969,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2027-02-15",
-    "volta": "2027-02-22"
+    "volta": "2027-02-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-27",
@@ -4049,7 +3978,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2027-03-08",
-    "volta": "2027-03-15"
+    "volta": "2027-03-15",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-29",
@@ -4057,7 +3987,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2027-03-08",
-    "volta": "2027-03-15"
+    "volta": "2027-03-15",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-02",
@@ -4065,7 +3996,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2027-03-08",
-    "volta": "2027-03-15"
+    "volta": "2027-03-15",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-03",
@@ -4073,7 +4005,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2027-03-08",
-    "volta": "2027-03-15"
+    "volta": "2027-03-15",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-12",
@@ -4081,7 +4014,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2027-03-08",
-    "volta": "2027-03-15"
+    "volta": "2027-03-15",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-17",
@@ -4089,7 +4023,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2027-03-08",
-    "volta": "2027-03-15"
+    "volta": "2027-03-15",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-19",
@@ -4097,7 +4032,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2027-03-15",
-    "volta": "2027-03-22"
+    "volta": "2027-03-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-22",
@@ -4105,7 +4041,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2027-03-29",
-    "volta": "2027-04-05"
+    "volta": "2027-04-05",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-27",
@@ -4113,7 +4050,8 @@
     "origem": "IGU",
     "destino": "REC",
     "ida": "2027-04-26",
-    "volta": "2027-05-03"
+    "volta": "2027-05-03",
+    "fonte": "extra"
    }
   ],
   "cun": [
@@ -4123,7 +4061,8 @@
     "origem": "IGU",
     "destino": "CUN",
     "ida": "2027-02-01",
-    "volta": "2027-02-08"
+    "volta": "2027-02-08",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-18",
@@ -4131,7 +4070,8 @@
     "origem": "IGU",
     "destino": "CUN",
     "ida": "2027-02-01",
-    "volta": "2027-02-08"
+    "volta": "2027-02-08",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-21",
@@ -4139,7 +4079,8 @@
     "origem": "IGU",
     "destino": "CUN",
     "ida": "2027-02-15",
-    "volta": "2027-02-22"
+    "volta": "2027-02-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-23",
@@ -4147,7 +4088,8 @@
     "origem": "IGU",
     "destino": "CUN",
     "ida": "2027-02-15",
-    "volta": "2027-02-22"
+    "volta": "2027-02-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-25",
@@ -4155,7 +4097,8 @@
     "origem": "IGU",
     "destino": "CUN",
     "ida": "2027-02-15",
-    "volta": "2027-02-22"
+    "volta": "2027-02-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-27",
@@ -4163,7 +4106,8 @@
     "origem": "IGU",
     "destino": "CUN",
     "ida": "2027-02-15",
-    "volta": "2027-02-22"
+    "volta": "2027-02-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-29",
@@ -4171,7 +4115,8 @@
     "origem": "IGU",
     "destino": "CUN",
     "ida": "2027-03-15",
-    "volta": "2027-03-22"
+    "volta": "2027-03-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-02",
@@ -4179,7 +4124,8 @@
     "origem": "IGU",
     "destino": "CUN",
     "ida": "2027-03-15",
-    "volta": "2027-03-22"
+    "volta": "2027-03-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-03",
@@ -4187,7 +4133,8 @@
     "origem": "IGU",
     "destino": "CUN",
     "ida": "2027-03-15",
-    "volta": "2027-03-22"
+    "volta": "2027-03-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-12",
@@ -4195,7 +4142,8 @@
     "origem": "IGU",
     "destino": "CUN",
     "ida": "2027-03-15",
-    "volta": "2027-03-22"
+    "volta": "2027-03-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-17",
@@ -4203,7 +4151,8 @@
     "origem": "IGU",
     "destino": "CUN",
     "ida": "2027-03-15",
-    "volta": "2027-03-22"
+    "volta": "2027-03-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-19",
@@ -4211,7 +4160,8 @@
     "origem": "IGU",
     "destino": "CUN",
     "ida": "2027-03-15",
-    "volta": "2027-03-22"
+    "volta": "2027-03-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-23",
@@ -4219,7 +4169,8 @@
     "origem": "IGU",
     "destino": "CUN",
     "ida": "2027-04-26",
-    "volta": "2027-05-03"
+    "volta": "2027-05-03",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-27",
@@ -4227,7 +4178,8 @@
     "origem": "IGU",
     "destino": "CUN",
     "ida": "2027-04-26",
-    "volta": "2027-05-03"
+    "volta": "2027-05-03",
+    "fonte": "extra"
    }
   ],
   "bog": [
@@ -4237,7 +4189,8 @@
     "origem": "CAC",
     "destino": "BOG",
     "ida": "2027-02-01",
-    "volta": "2027-02-08"
+    "volta": "2027-02-08",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-19",
@@ -4245,7 +4198,8 @@
     "origem": "CAC",
     "destino": "BOG",
     "ida": "2027-02-01",
-    "volta": "2027-02-08"
+    "volta": "2027-02-08",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-21",
@@ -4253,7 +4207,8 @@
     "origem": "CAC",
     "destino": "BOG",
     "ida": "2027-02-01",
-    "volta": "2027-02-08"
+    "volta": "2027-02-08",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-23",
@@ -4261,7 +4216,8 @@
     "origem": "IGU",
     "destino": "BOG",
     "ida": "2027-02-22",
-    "volta": "2027-03-01"
+    "volta": "2027-03-01",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-26",
@@ -4269,7 +4225,8 @@
     "origem": "IGU",
     "destino": "BOG",
     "ida": "2027-02-22",
-    "volta": "2027-03-01"
+    "volta": "2027-03-01",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-28",
@@ -4277,7 +4234,8 @@
     "origem": "IGU",
     "destino": "BOG",
     "ida": "2027-02-22",
-    "volta": "2027-03-01"
+    "volta": "2027-03-01",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-29",
@@ -4285,7 +4243,8 @@
     "origem": "IGU",
     "destino": "BOG",
     "ida": "2027-02-22",
-    "volta": "2027-03-01"
+    "volta": "2027-03-01",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-02",
@@ -4293,7 +4252,8 @@
     "origem": "CAC",
     "destino": "BOG",
     "ida": "2027-03-22",
-    "volta": "2027-03-29"
+    "volta": "2027-03-29",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-11",
@@ -4301,7 +4261,8 @@
     "origem": "CAC",
     "destino": "BOG",
     "ida": "2027-03-22",
-    "volta": "2027-03-29"
+    "volta": "2027-03-29",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-14",
@@ -4309,7 +4270,8 @@
     "origem": "CAC",
     "destino": "BOG",
     "ida": "2027-03-22",
-    "volta": "2027-03-29"
+    "volta": "2027-03-29",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-17",
@@ -4317,7 +4279,8 @@
     "origem": "CAC",
     "destino": "BOG",
     "ida": "2027-03-22",
-    "volta": "2027-03-29"
+    "volta": "2027-03-29",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-23",
@@ -4325,7 +4288,8 @@
     "origem": "CAC",
     "destino": "BOG",
     "ida": "2027-03-22",
-    "volta": "2027-03-29"
+    "volta": "2027-03-29",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-29",
@@ -4333,7 +4297,8 @@
     "origem": "CAC",
     "destino": "BOG",
     "ida": "2027-04-26",
-    "volta": "2027-05-03"
+    "volta": "2027-05-03",
+    "fonte": "extra"
    }
   ],
   "adz": [
@@ -4343,7 +4308,8 @@
     "origem": "IGU",
     "destino": "ADZ",
     "ida": "2027-02-01",
-    "volta": "2027-02-08"
+    "volta": "2027-02-08",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-19",
@@ -4351,7 +4317,8 @@
     "origem": "IGU",
     "destino": "ADZ",
     "ida": "2027-02-01",
-    "volta": "2027-02-08"
+    "volta": "2027-02-08",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-21",
@@ -4359,7 +4326,8 @@
     "origem": "IGU",
     "destino": "ADZ",
     "ida": "2027-02-15",
-    "volta": "2027-02-22"
+    "volta": "2027-02-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-24",
@@ -4367,7 +4335,8 @@
     "origem": "IGU",
     "destino": "ADZ",
     "ida": "2027-02-15",
-    "volta": "2027-02-22"
+    "volta": "2027-02-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-26",
@@ -4375,7 +4344,8 @@
     "origem": "IGU",
     "destino": "ADZ",
     "ida": "2027-02-15",
-    "volta": "2027-02-22"
+    "volta": "2027-02-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-28",
@@ -4383,7 +4353,8 @@
     "origem": "IGU",
     "destino": "ADZ",
     "ida": "2027-03-08",
-    "volta": "2027-03-15"
+    "volta": "2027-03-15",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-01",
@@ -4391,7 +4362,8 @@
     "origem": "IGU",
     "destino": "ADZ",
     "ida": "2027-03-08",
-    "volta": "2027-03-15"
+    "volta": "2027-03-15",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-13",
@@ -4399,7 +4371,8 @@
     "origem": "IGU",
     "destino": "ADZ",
     "ida": "2027-03-08",
-    "volta": "2027-03-15"
+    "volta": "2027-03-15",
+    "fonte": "extra"
    }
   ],
   "cwb": [
@@ -4409,7 +4382,8 @@
     "origem": "CAC",
     "destino": "CWB",
     "ida": "2026-11-28",
-    "volta": "2026-11-29"
+    "volta": "2026-11-29",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-19",
@@ -4417,7 +4391,8 @@
     "origem": "CAC",
     "destino": "CWB",
     "ida": "2026-11-28",
-    "volta": "2026-11-29"
+    "volta": "2026-11-29",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-20",
@@ -4425,7 +4400,8 @@
     "origem": "CAC",
     "destino": "CWB",
     "ida": "2026-11-28",
-    "volta": "2026-11-29"
+    "volta": "2026-11-29",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-21",
@@ -4433,7 +4409,8 @@
     "origem": "CAC",
     "destino": "CWB",
     "ida": "2026-11-28",
-    "volta": "2026-11-29"
+    "volta": "2026-11-29",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-22",
@@ -4441,7 +4418,8 @@
     "origem": "CAC",
     "destino": "CWB",
     "ida": "2026-11-28",
-    "volta": "2026-11-29"
+    "volta": "2026-11-29",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-23",
@@ -4449,7 +4427,8 @@
     "origem": "CAC",
     "destino": "CWB",
     "ida": "2026-11-28",
-    "volta": "2026-11-29"
+    "volta": "2026-11-29",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-24",
@@ -4457,7 +4436,8 @@
     "origem": "CAC",
     "destino": "CWB",
     "ida": "2026-11-28",
-    "volta": "2026-11-29"
+    "volta": "2026-11-29",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-25",
@@ -4465,7 +4445,8 @@
     "origem": "CAC",
     "destino": "CWB",
     "ida": "2026-11-28",
-    "volta": "2026-11-29"
+    "volta": "2026-11-29",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-26",
@@ -4473,7 +4454,8 @@
     "origem": "IGU",
     "destino": "CWB",
     "ida": "2026-11-28",
-    "volta": "2026-11-29"
+    "volta": "2026-11-29",
+    "fonte": "extra"
    }
   ],
   "gru": [
@@ -4483,7 +4465,8 @@
     "origem": "CAC",
     "destino": "GRU",
     "ida": "2026-12-01",
-    "volta": "2026-12-03"
+    "volta": "2026-12-03",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-19",
@@ -4491,7 +4474,8 @@
     "origem": "CAC",
     "destino": "GRU",
     "ida": "2026-12-01",
-    "volta": "2026-12-03"
+    "volta": "2026-12-03",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-23",
@@ -4499,7 +4483,8 @@
     "origem": "CAC",
     "destino": "GRU",
     "ida": "2026-12-01",
-    "volta": "2026-12-03"
+    "volta": "2026-12-03",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-25",
@@ -4507,7 +4492,8 @@
     "origem": "CAC",
     "destino": "GRU",
     "ida": "2026-12-15",
-    "volta": "2026-12-17"
+    "volta": "2026-12-17",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-27",
@@ -4515,7 +4501,8 @@
     "origem": "CAC",
     "destino": "GRU",
     "ida": "2026-12-15",
-    "volta": "2026-12-18"
+    "volta": "2026-12-18",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-29",
@@ -4523,7 +4510,8 @@
     "origem": "CAC",
     "destino": "GRU",
     "ida": "2026-12-15",
-    "volta": "2026-12-18"
+    "volta": "2026-12-18",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-02",
@@ -4531,7 +4519,8 @@
     "origem": "CAC",
     "destino": "GRU",
     "ida": "2026-12-15",
-    "volta": "2026-12-18"
+    "volta": "2026-12-18",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-04",
@@ -4539,7 +4528,8 @@
     "origem": "CAC",
     "destino": "GRU",
     "ida": "2026-12-15",
-    "volta": "2026-12-18"
+    "volta": "2026-12-18",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-17",
@@ -4547,7 +4537,8 @@
     "origem": "CAC",
     "destino": "GRU",
     "ida": "2026-12-29",
-    "volta": "2027-01-01"
+    "volta": "2027-01-01",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-19",
@@ -4555,7 +4546,8 @@
     "origem": "CAC",
     "destino": "GRU",
     "ida": "2027-01-12",
-    "volta": "2027-01-14"
+    "volta": "2027-01-14",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-22",
@@ -4563,7 +4555,8 @@
     "origem": "CAC",
     "destino": "GRU",
     "ida": "2027-01-12",
-    "volta": "2027-01-14"
+    "volta": "2027-01-14",
+    "fonte": "extra"
    }
   ],
   "nordeste:NAT": [
@@ -4573,7 +4566,8 @@
     "origem": "CAC",
     "destino": "NAT",
     "ida": "2026-12-07",
-    "volta": "2026-12-14"
+    "volta": "2026-12-14",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-22",
@@ -4581,7 +4575,8 @@
     "origem": "IGU",
     "destino": "NAT",
     "ida": "2026-12-14",
-    "volta": "2026-12-22"
+    "volta": "2026-12-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-24",
@@ -4589,7 +4584,8 @@
     "origem": "IGU",
     "destino": "NAT",
     "ida": "2026-12-14",
-    "volta": "2026-12-22"
+    "volta": "2026-12-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-25",
@@ -4597,7 +4593,8 @@
     "origem": "IGU",
     "destino": "NAT",
     "ida": "2026-12-14",
-    "volta": "2026-12-22"
+    "volta": "2026-12-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-26",
@@ -4605,7 +4602,8 @@
     "origem": "IGU",
     "destino": "NAT",
     "ida": "2026-12-14",
-    "volta": "2026-12-22"
+    "volta": "2026-12-22",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-27",
@@ -4613,7 +4611,8 @@
     "origem": "IGU",
     "destino": "NAT",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-28",
@@ -4621,7 +4620,8 @@
     "origem": "IGU",
     "destino": "NAT",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-11-29",
@@ -4629,7 +4629,8 @@
     "origem": "IGU",
     "destino": "NAT",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-01",
@@ -4637,7 +4638,8 @@
     "origem": "IGU",
     "destino": "NAT",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-06",
@@ -4645,7 +4647,8 @@
     "origem": "IGU",
     "destino": "NAT",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-15",
@@ -4653,7 +4656,8 @@
     "origem": "IGU",
     "destino": "NAT",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-16",
@@ -4661,7 +4665,8 @@
     "origem": "IGU",
     "destino": "NAT",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-18",
@@ -4669,7 +4674,8 @@
     "origem": "IGU",
     "destino": "NAT",
     "ida": "2026-12-21",
-    "volta": "2026-12-30"
+    "volta": "2026-12-30",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-21",
@@ -4677,7 +4683,8 @@
     "origem": "IGU",
     "destino": "NAT",
     "ida": "2027-01-18",
-    "volta": "2027-01-25"
+    "volta": "2027-01-25",
+    "fonte": "extra"
    },
    {
     "dia": "2026-12-29",
@@ -4685,423 +4692,66 @@
     "origem": "IGU",
     "destino": "NAT",
     "ida": "2027-01-18",
-    "volta": "2027-01-25"
-   }
-  ],
-  "jpa_ida": [
-   {
-    "dia": "2026-12-01",
-    "preco": 1052.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-02",
-    "preco": 1026.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-03",
-    "preco": 1123.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-05",
-    "preco": 1060.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-06",
-    "preco": 1060.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-08",
-    "preco": 972.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-10",
-    "preco": 979.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-11",
-    "preco": 1010.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-12",
-    "preco": 870.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-13",
-    "preco": 1129.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-14",
-    "preco": 1010.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-15",
-    "preco": 1142.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-18",
-    "preco": 1068.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-19",
-    "preco": 1059.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-21",
-    "preco": 968.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-22",
-    "preco": 968.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-23",
-    "preco": 968.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-25",
-    "preco": 977.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-27",
-    "preco": 997.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-29",
-    "preco": 1177.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": ""
-   }
-  ],
-  "jpa_volta": [
-   {
-    "dia": "2026-12-01",
-    "preco": 1215.0,
-    "origem": "JPA",
-    "destino": "IGU",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-02",
-    "preco": 1131.0,
-    "origem": "JPA",
-    "destino": "IGU",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-03",
-    "preco": 1035.0,
-    "origem": "JPA",
-    "destino": "CAC",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-05",
-    "preco": 1159.0,
-    "origem": "JPA",
-    "destino": "IGU",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-06",
-    "preco": 1140.0,
-    "origem": "JPA",
-    "destino": "IGU",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-11",
-    "preco": 1072.0,
-    "origem": "JPA",
-    "destino": "CAC",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-12",
-    "preco": 1072.0,
-    "origem": "JPA",
-    "destino": "CAC",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-13",
-    "preco": 1072.0,
-    "origem": "JPA",
-    "destino": "CAC",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-14",
-    "preco": 1072.0,
-    "origem": "JPA",
-    "destino": "CAC",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-15",
-    "preco": 894.0,
-    "origem": "JPA",
-    "destino": "IGU",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-19",
-    "preco": 1172.0,
-    "origem": "JPA",
-    "destino": "CAC",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-21",
-    "preco": 1172.0,
-    "origem": "JPA",
-    "destino": "CAC",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-22",
-    "preco": 846.0,
-    "origem": "JPA",
-    "destino": "IGU",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-23",
-    "preco": 748.0,
-    "origem": "JPA",
-    "destino": "IGU",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-25",
-    "preco": 1068.0,
-    "origem": "JPA",
-    "destino": "IGU",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-27",
-    "preco": 1068.0,
-    "origem": "JPA",
-    "destino": "IGU",
-    "ida": "2027-01-27",
-    "volta": ""
-   },
-   {
-    "dia": "2026-12-29",
-    "preco": 1119.0,
-    "origem": "JPA",
-    "destino": "IGU",
-    "ida": "2027-01-27",
-    "volta": ""
-   }
-  ],
-  "jpa_ivc": [
-   {
-    "dia": "2026-12-01",
-    "preco": 2034.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": "2027-01-27"
-   },
-   {
-    "dia": "2026-12-03",
-    "preco": 2061.0,
-    "origem": "CAC",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": "2027-01-27"
-   },
-   {
-    "dia": "2026-12-05",
-    "preco": 2310.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": "2027-01-27"
-   },
-   {
-    "dia": "2026-12-10",
-    "preco": 1829.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": "2027-01-27"
-   },
-   {
-    "dia": "2026-12-12",
-    "preco": 2015.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": "2027-01-27"
-   },
-   {
-    "dia": "2026-12-14",
-    "preco": 2164.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": "2027-01-27"
-   },
-   {
-    "dia": "2026-12-16",
-    "preco": 2445.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": "2027-01-27"
-   },
-   {
-    "dia": "2026-12-19",
-    "preco": 2126.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": "2027-01-27"
-   },
-   {
-    "dia": "2026-12-21",
-    "preco": 2500.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": "2027-01-27"
-   },
-   {
-    "dia": "2026-12-23",
-    "preco": 1716.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": "2027-01-27"
-   },
-   {
-    "dia": "2026-12-25",
-    "preco": 2045.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": "2027-01-27"
-   },
-   {
-    "dia": "2026-12-27",
-    "preco": 2065.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": "2027-01-27"
-   },
-   {
-    "dia": "2026-12-29",
-    "preco": 2343.0,
-    "origem": "IGU",
-    "destino": "JPA",
-    "ida": "2027-01-21",
-    "volta": "2027-01-27"
+    "volta": "2027-01-25",
+    "fonte": "extra"
    }
   ]
  },
  "alertas": [
   {
+   "quando": "2026-11-13T12:00:00+00:00",
+   "dia": "2026-11-13",
+   "rota": "nordeste:SSA",
+   "tipo": "queda",
+   "mensagem": "Salvador (Nordeste): caiu R$ 160 (11%) e chegou a R$ 1.293 (saindo de CAC, 04/03 a 13/03).",
+   "preco": 1293.0
+  },
+  {
+   "quando": "2026-11-14T12:00:00+00:00",
+   "dia": "2026-11-14",
+   "rota": "bue",
+   "tipo": "recorde",
+   "mensagem": "Buenos Aires: R$ 439 é o menor preço já registrado (saindo de IGR, 19/01 a 27/01).",
+   "preco": 439.0
+  },
+  {
+   "quando": "2026-11-17T12:00:00+00:00",
+   "dia": "2026-11-17",
+   "rota": "nordeste:SSA",
+   "tipo": "queda",
+   "mensagem": "Salvador (Nordeste): caiu R$ 120 (9%) e chegou a R$ 1.173 (saindo de CAC, 12/03 a 19/03).",
+   "preco": 1173.0
+  },
+  {
+   "quando": "2026-11-17T12:00:00+00:00",
+   "dia": "2026-11-17",
+   "rota": "nordeste:SSA",
+   "tipo": "recorde",
+   "mensagem": "Salvador (Nordeste): R$ 1.173 é o menor preço já registrado (saindo de CAC, 12/03 a 19/03).",
+   "preco": 1173.0
+  },
+  {
+   "quando": "2026-11-21T19:14:50+00:00",
+   "dia": "2026-11-21",
+   "rota": "pdg",
+   "tipo": "queda",
+   "mensagem": "Porto de Galinhas (Recife): caiu R$ 343 (21%) e chegou a R$ 1.281 (saindo de IGU, 15/02 a 22/02).",
+   "preco": 1281.0
+  },
+  {
+   "quando": "2026-11-21T19:14:50+00:00",
+   "dia": "2026-11-21",
+   "rota": "cun",
+   "tipo": "queda",
+   "mensagem": "Playa Mujeres (Cancún): caiu R$ 856 (14%) e chegou a R$ 5.465 (saindo de IGU, 15/02 a 22/02).",
+   "preco": 5465.0
+  },
+  {
    "quando": "2026-11-21T19:14:50+00:00",
    "dia": "2026-11-21",
    "rota": "adz",
    "tipo": "queda",
-   "mensagem": "San Andrés (Colômbia): caiu R$ 539 (9%), agora R$ 5.397 (saindo de IGU, 15/02 a 22/02).",
+   "mensagem": "San Andrés (Colômbia): caiu R$ 539 (9%) e chegou a R$ 5.397 (saindo de IGU, 15/02 a 22/02).",
    "preco": 5397.0
   },
   {
@@ -5109,7 +4759,7 @@
    "dia": "2026-11-22",
    "rota": "nordeste:NAT",
    "tipo": "queda",
-   "mensagem": "Natal (Nordeste): caiu R$ 843 (24%), agora R$ 2.624 (saindo de IGU, 14/12 a 22/12).",
+   "mensagem": "Natal (Nordeste): caiu R$ 843 (24%) e chegou a R$ 2.624 (saindo de IGU, 14/12 a 22/12).",
    "preco": 2624.0
   },
   {
@@ -5117,7 +4767,7 @@
    "dia": "2026-11-23",
    "rota": "bog",
    "tipo": "queda",
-   "mensagem": "Bogotá: caiu R$ 168 (4%), agora R$ 4.333 (saindo de IGU, 22/02 a 01/03).",
+   "mensagem": "Bogotá: caiu R$ 168 (4%) e chegou a R$ 4.333 (saindo de IGU, 22/02 a 01/03).",
    "preco": 4333.0
   },
   {
@@ -5141,40 +4791,8 @@
    "dia": "2026-11-26",
    "rota": "cwb",
    "tipo": "queda",
-   "mensagem": "cwb: caiu R$ 298 (10%), agora R$ 2.789 (saindo de IGU, 28/11 a 29/11).",
+   "mensagem": "cwb: caiu R$ 298 (10%) e chegou a R$ 2.789 (saindo de IGU, 28/11 a 29/11).",
    "preco": 2789.0
-  },
-  {
-   "quando": "2026-11-27T21:16:13+00:00",
-   "dia": "2026-11-27",
-   "rota": "jpa",
-   "tipo": "queda",
-   "mensagem": "jpa: caiu R$ 58 (3%), agora R$ 1.647 (saindo de CAC, 22/01 a 28/01).",
-   "preco": 1647.0
-  },
-  {
-   "quando": "2026-11-27T21:16:13+00:00",
-   "dia": "2026-11-27",
-   "rota": "jpa",
-   "tipo": "recorde",
-   "mensagem": "jpa: R$ 1.647 é o menor preço já registrado (saindo de CAC, 22/01 a 28/01).",
-   "preco": 1647.0
-  },
-  {
-   "quando": "2026-11-27T21:16:13+00:00",
-   "dia": "2026-11-27",
-   "rota": "pdg",
-   "tipo": "bom",
-   "mensagem": "Porto de Galinhas (Recife): R$ 1.021 é um bom preço, 20% abaixo do normal de R$ 1.281 (saindo de IGU, 08/03 a 15/03).",
-   "preco": 1021.0
-  },
-  {
-   "quando": "2026-11-27T21:16:13+00:00",
-   "dia": "2026-11-27",
-   "rota": "pdg",
-   "tipo": "queda",
-   "mensagem": "Porto de Galinhas (Recife): caiu R$ 260 (20%), agora R$ 1.021 (saindo de IGU, 08/03 a 15/03).",
-   "preco": 1021.0
   },
   {
    "quando": "2026-11-27T21:16:13+00:00",
@@ -5189,7 +4807,7 @@
    "dia": "2026-11-27",
    "rota": "gru",
    "tipo": "queda",
-   "mensagem": "São Paulo (GRU): caiu R$ 450 (49%), agora R$ 471 (saindo de CAC, 15/12 a 18/12).",
+   "mensagem": "São Paulo (GRU): caiu R$ 450 (49%) e chegou a R$ 471 (saindo de CAC, 15/12 a 18/12).",
    "preco": 471.0
   },
   {
@@ -5205,7 +4823,7 @@
    "dia": "2026-11-27",
    "rota": "nordeste:NAT",
    "tipo": "bom",
-   "mensagem": "Natal (Nordeste): R$ 1.841 é um bom preço, 30% abaixo do normal de R$ 2.624 (saindo de IGU, 21/12 a 30/12).",
+   "mensagem": "Natal (Nordeste): R$ 1.841 é um bom preço, 30% abaixo do normal de R$ 2.624 para esse mês (saindo de IGU, 21/12 a 30/12).",
    "preco": 1841.0
   },
   {
@@ -5213,7 +4831,7 @@
    "dia": "2026-11-27",
    "rota": "nordeste:NAT",
    "tipo": "queda",
-   "mensagem": "Natal (Nordeste): caiu R$ 783 (30%), agora R$ 1.841 (saindo de IGU, 21/12 a 30/12).",
+   "mensagem": "Natal (Nordeste): caiu R$ 783 (30%) e chegou a R$ 1.841 (saindo de IGU, 21/12 a 30/12).",
    "preco": 1841.0
   },
   {
@@ -5228,22 +4846,6 @@
    "quando": "2026-11-28T20:00:31+00:00",
    "dia": "2026-11-28",
    "rota": "adz",
-   "tipo": "bom",
-   "mensagem": "San Andrés (Colômbia): R$ 4.023 é um bom preço, 25% abaixo do normal de R$ 5.397 (saindo de IGU, 08/03 a 15/03).",
-   "preco": 4023.0
-  },
-  {
-   "quando": "2026-11-28T20:00:31+00:00",
-   "dia": "2026-11-28",
-   "rota": "adz",
-   "tipo": "queda",
-   "mensagem": "San Andrés (Colômbia): caiu R$ 1.374 (25%), agora R$ 4.023 (saindo de IGU, 08/03 a 15/03).",
-   "preco": 4023.0
-  },
-  {
-   "quando": "2026-11-28T20:00:31+00:00",
-   "dia": "2026-11-28",
-   "rota": "adz",
    "tipo": "recorde",
    "mensagem": "San Andrés (Colômbia): R$ 4.023 é o menor preço já registrado (saindo de IGU, 08/03 a 15/03).",
    "preco": 4023.0
@@ -5252,41 +4854,9 @@
    "quando": "2026-11-29T20:30:13+00:00",
    "dia": "2026-11-29",
    "rota": "cun",
-   "tipo": "bom",
-   "mensagem": "Playa Mujeres (Cancún): R$ 4.590 é um bom preço, 16% abaixo do normal de R$ 5.465 (saindo de IGU, 15/03 a 22/03).",
-   "preco": 4590.0
-  },
-  {
-   "quando": "2026-11-29T20:30:13+00:00",
-   "dia": "2026-11-29",
-   "rota": "cun",
-   "tipo": "queda",
-   "mensagem": "Playa Mujeres (Cancún): caiu R$ 875 (16%), agora R$ 4.590 (saindo de IGU, 15/03 a 22/03).",
-   "preco": 4590.0
-  },
-  {
-   "quando": "2026-11-29T20:30:13+00:00",
-   "dia": "2026-11-29",
-   "rota": "cun",
    "tipo": "recorde",
    "mensagem": "Playa Mujeres (Cancún): R$ 4.590 é o menor preço já registrado (saindo de IGU, 15/03 a 22/03).",
    "preco": 4590.0
-  },
-  {
-   "quando": "2026-12-01T02:00:30+00:00",
-   "dia": "2026-12-01",
-   "rota": "bue",
-   "tipo": "bom",
-   "mensagem": "Buenos Aires: R$ 346 é um bom preço, 21% abaixo do normal de R$ 439 (saindo de IGR, 21/12 a 30/12).",
-   "preco": 346.0
-  },
-  {
-   "quando": "2026-12-01T02:00:30+00:00",
-   "dia": "2026-12-01",
-   "rota": "bue",
-   "tipo": "queda",
-   "mensagem": "Buenos Aires: caiu R$ 93 (21%), agora R$ 346 (saindo de IGR, 21/12 a 30/12).",
-   "preco": 346.0
   },
   {
    "quando": "2026-12-01T02:00:30+00:00",
@@ -5305,214 +4875,6 @@
    "preco": 4293.0
   },
   {
-   "quando": "2026-12-02T10:51:34+00:00",
-   "dia": "2026-12-02",
-   "rota": "jpa_volta",
-   "tipo": "queda",
-   "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 84 (7%), agora R$ 1.131 (saindo de JPA, 27/01 (so ida)).",
-   "preco": 1131.0
-  },
-  {
-   "quando": "2026-12-03T15:03:24+00:00",
-   "dia": "2026-12-03",
-   "rota": "jpa_volta",
-   "tipo": "queda",
-   "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 96 (8%), agora R$ 1.035 (saindo de JPA, 27/01 (so ida)).",
-   "preco": 1035.0
-  },
-  {
-   "quando": "2026-12-05T20:28:36+00:00",
-   "dia": "2026-12-05",
-   "rota": "jpa_ida",
-   "tipo": "queda",
-   "mensagem": "João Pessoa: IDA 21/01: caiu R$ 63 (6%), agora R$ 1.060 (saindo de CAC, 21/01 (so ida)).",
-   "preco": 1060.0
-  },
-  {
-   "quando": "2026-12-08T01:59:07+00:00",
-   "dia": "2026-12-08",
-   "rota": "jpa_ida",
-   "tipo": "bom",
-   "mensagem": "João Pessoa: IDA 21/01: R$ 972 é um bom preço, 8% abaixo do normal de R$ 1.060 (saindo de IGU, 21/01 (so ida)).",
-   "preco": 972.0
-  },
-  {
-   "quando": "2026-12-08T01:59:07+00:00",
-   "dia": "2026-12-08",
-   "rota": "jpa_ida",
-   "tipo": "queda",
-   "mensagem": "João Pessoa: IDA 21/01: caiu R$ 88 (8%), agora R$ 972 (saindo de IGU, 21/01 (so ida)).",
-   "preco": 972.0
-  },
-  {
-   "quando": "2026-12-08T01:59:07+00:00",
-   "dia": "2026-12-08",
-   "rota": "jpa_ida",
-   "tipo": "recorde",
-   "mensagem": "João Pessoa: IDA 21/01: R$ 972 é o menor preço já registrado (saindo de IGU, 21/01 (so ida)).",
-   "preco": 972.0
-  },
-  {
-   "quando": "2026-12-10T02:59:41+00:00",
-   "dia": "2026-12-10",
-   "rota": "jpa_ivc",
-   "tipo": "queda",
-   "mensagem": "João Pessoa: ida e volta 21 a 27/01: caiu R$ 481 (21%), agora R$ 1.829 (saindo de IGU, 21/01 a 27/01).",
-   "preco": 1829.0
-  },
-  {
-   "quando": "2026-12-10T02:59:41+00:00",
-   "dia": "2026-12-10",
-   "rota": "jpa_ivc",
-   "tipo": "recorde",
-   "mensagem": "João Pessoa: ida e volta 21 a 27/01: R$ 1.829 é o menor preço já registrado (saindo de IGU, 21/01 a 27/01).",
-   "preco": 1829.0
-  },
-  {
-   "quando": "2026-12-11T05:52:41+00:00",
-   "dia": "2026-12-11",
-   "rota": "jpa_volta",
-   "tipo": "bom",
-   "mensagem": "João Pessoa: VOLTA 27/01: R$ 1.072 é um bom preço, 6% abaixo do normal de R$ 1.140 (saindo de JPA, 27/01 (so ida)).",
-   "preco": 1072.0
-  },
-  {
-   "quando": "2026-12-11T05:52:41+00:00",
-   "dia": "2026-12-11",
-   "rota": "jpa_volta",
-   "tipo": "queda",
-   "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 68 (6%), agora R$ 1.072 (saindo de JPA, 27/01 (so ida)).",
-   "preco": 1072.0
-  },
-  {
-   "quando": "2026-12-12T05:51:57+00:00",
-   "dia": "2026-12-12",
-   "rota": "jpa_ida",
-   "tipo": "bom",
-   "mensagem": "João Pessoa: IDA 21/01: R$ 870 é um bom preço, 16% abaixo do normal de R$ 1.039 (saindo de IGU, 21/01 (so ida)).",
-   "preco": 870.0
-  },
-  {
-   "quando": "2026-12-12T05:51:57+00:00",
-   "dia": "2026-12-12",
-   "rota": "jpa_ida",
-   "tipo": "queda",
-   "mensagem": "João Pessoa: IDA 21/01: caiu R$ 140 (14%), agora R$ 870 (saindo de IGU, 21/01 (so ida)).",
-   "preco": 870.0
-  },
-  {
-   "quando": "2026-12-12T05:51:57+00:00",
-   "dia": "2026-12-12",
-   "rota": "jpa_ida",
-   "tipo": "recorde",
-   "mensagem": "João Pessoa: IDA 21/01: R$ 870 é o menor preço já registrado (saindo de IGU, 21/01 (so ida)).",
-   "preco": 870.0
-  },
-  {
-   "quando": "2026-12-14T03:46:40+00:00",
-   "dia": "2026-12-14",
-   "rota": "jpa_ida",
-   "tipo": "queda",
-   "mensagem": "João Pessoa: IDA 21/01: caiu R$ 119 (11%), agora R$ 1.010 (saindo de IGU, 21/01 (so ida)).",
-   "preco": 1010.0
-  },
-  {
-   "quando": "2026-12-15T10:04:21+00:00",
-   "dia": "2026-12-15",
-   "rota": "jpa_volta",
-   "tipo": "bom",
-   "mensagem": "João Pessoa: VOLTA 27/01: R$ 894 é um bom preço, 17% abaixo do normal de R$ 1.072 (saindo de JPA, 27/01 (so ida)).",
-   "preco": 894.0
-  },
-  {
-   "quando": "2026-12-15T10:04:21+00:00",
-   "dia": "2026-12-15",
-   "rota": "jpa_volta",
-   "tipo": "queda",
-   "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 178 (17%), agora R$ 894 (saindo de JPA, 27/01 (so ida)).",
-   "preco": 894.0
-  },
-  {
-   "quando": "2026-12-15T10:04:21+00:00",
-   "dia": "2026-12-15",
-   "rota": "jpa_volta",
-   "tipo": "recorde",
-   "mensagem": "João Pessoa: VOLTA 27/01: R$ 894 é o menor preço já registrado (saindo de JPA, 27/01 (so ida)).",
-   "preco": 894.0
-  },
-  {
-   "quando": "2026-12-18T00:58:38+00:00",
-   "dia": "2026-12-18",
-   "rota": "jpa_ida",
-   "tipo": "queda",
-   "mensagem": "João Pessoa: IDA 21/01: caiu R$ 74 (6%), agora R$ 1.068 (saindo de IGU, 21/01 (so ida)).",
-   "preco": 1068.0
-  },
-  {
-   "quando": "2026-12-19T00:52:55+00:00",
-   "dia": "2026-12-19",
-   "rota": "gru",
-   "tipo": "queda",
-   "mensagem": "São Paulo (GRU): caiu R$ 98 (10%), agora R$ 864 (saindo de CAC, 12/01 a 14/01).",
-   "preco": 864.0
-  },
-  {
-   "quando": "2026-12-19T00:52:55+00:00",
-   "dia": "2026-12-19",
-   "rota": "jpa_ivc",
-   "tipo": "queda",
-   "mensagem": "João Pessoa: ida e volta 21 a 27/01: caiu R$ 319 (13%), agora R$ 2.126 (saindo de IGU, 21/01 a 27/01).",
-   "preco": 2126.0
-  },
-  {
-   "quando": "2026-12-21T21:03:06+00:00",
-   "dia": "2026-12-21",
-   "rota": "jpa_ida",
-   "tipo": "bom",
-   "mensagem": "João Pessoa: IDA 21/01: R$ 968 é um bom preço, 8% abaixo do normal de R$ 1.056 (saindo de IGU, 21/01 (so ida)).",
-   "preco": 968.0
-  },
-  {
-   "quando": "2026-12-21T21:03:06+00:00",
-   "dia": "2026-12-21",
-   "rota": "jpa_ida",
-   "tipo": "queda",
-   "mensagem": "João Pessoa: IDA 21/01: caiu R$ 91 (9%), agora R$ 968 (saindo de IGU, 21/01 (so ida)).",
-   "preco": 968.0
-  },
-  {
-   "quando": "2026-12-22T19:18:54+00:00",
-   "dia": "2026-12-22",
-   "rota": "jpa_volta",
-   "tipo": "bom",
-   "mensagem": "João Pessoa: VOLTA 27/01: R$ 846 é um bom preço, 23% abaixo do normal de R$ 1.102 (saindo de JPA, 27/01 (so ida)).",
-   "preco": 846.0
-  },
-  {
-   "quando": "2026-12-22T19:18:54+00:00",
-   "dia": "2026-12-22",
-   "rota": "jpa_volta",
-   "tipo": "queda",
-   "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 326 (28%), agora R$ 846 (saindo de JPA, 27/01 (so ida)).",
-   "preco": 846.0
-  },
-  {
-   "quando": "2026-12-22T19:18:54+00:00",
-   "dia": "2026-12-22",
-   "rota": "jpa_volta",
-   "tipo": "recorde",
-   "mensagem": "João Pessoa: VOLTA 27/01: R$ 846 é o menor preço já registrado (saindo de JPA, 27/01 (so ida)).",
-   "preco": 846.0
-  },
-  {
-   "quando": "2026-12-23T20:18:26+00:00",
-   "dia": "2026-12-23",
-   "rota": "cun",
-   "tipo": "queda",
-   "mensagem": "Playa Mujeres (Cancún): caiu R$ 283 (6%), agora R$ 4.307 (saindo de IGU, 26/04 a 03/05).",
-   "preco": 4307.0
-  },
-  {
    "quando": "2026-12-23T20:18:26+00:00",
    "dia": "2026-12-23",
    "rota": "cun",
@@ -5521,51 +4883,11 @@
    "preco": 4307.0
   },
   {
-   "quando": "2026-12-23T20:18:26+00:00",
-   "dia": "2026-12-23",
-   "rota": "jpa_volta",
-   "tipo": "queda",
-   "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 98 (12%), agora R$ 748 (saindo de JPA, 27/01 (so ida)).",
-   "preco": 748.0
-  },
-  {
-   "quando": "2026-12-23T20:18:26+00:00",
-   "dia": "2026-12-23",
-   "rota": "jpa_volta",
-   "tipo": "recorde",
-   "mensagem": "João Pessoa: VOLTA 27/01: R$ 748 é o menor preço já registrado (saindo de JPA, 27/01 (so ida)).",
-   "preco": 748.0
-  },
-  {
-   "quando": "2026-12-23T20:18:26+00:00",
-   "dia": "2026-12-23",
-   "rota": "jpa_ivc",
-   "tipo": "bom",
-   "mensagem": "João Pessoa: ida e volta 21 a 27/01: R$ 1.716 é um bom preço, 19% abaixo do normal de R$ 2.126 (saindo de IGU, 21/01 a 27/01).",
-   "preco": 1716.0
-  },
-  {
-   "quando": "2026-12-23T20:18:26+00:00",
-   "dia": "2026-12-23",
-   "rota": "jpa_ivc",
-   "tipo": "queda",
-   "mensagem": "João Pessoa: ida e volta 21 a 27/01: caiu R$ 784 (31%), agora R$ 1.716 (saindo de IGU, 21/01 a 27/01).",
-   "preco": 1716.0
-  },
-  {
-   "quando": "2026-12-23T20:18:26+00:00",
-   "dia": "2026-12-23",
-   "rota": "jpa_ivc",
-   "tipo": "recorde",
-   "mensagem": "João Pessoa: ida e volta 21 a 27/01: R$ 1.716 é o menor preço já registrado (saindo de IGU, 21/01 a 27/01).",
-   "preco": 1716.0
-  },
-  {
    "quando": "2026-12-25T18:43:16+00:00",
    "dia": "2026-12-25",
    "rota": "bue",
    "tipo": "queda",
-   "mensagem": "Buenos Aires: caiu R$ 46 (5%), agora R$ 897 (saindo de IGR, 11/01 a 16/01).",
+   "mensagem": "Buenos Aires: caiu R$ 46 (5%) e chegou a R$ 897 (saindo de IGR, 11/01 a 16/01).",
    "preco": 897.0
   },
   {
@@ -5577,7 +4899,7 @@
    "preco": 4215.0
   }
  ],
- "proxima": "2027-01-01T12:15:00+00:00",
+ "proxima": "2027-01-03T08:15:00+00:00",
  "referencias": {
   "bue": {
    "dias": 20,
@@ -5628,13 +4950,6 @@
    "minimo": 1496,
    "maximo": 2326
   },
-  "jpa": {
-   "dias": 12,
-   "normal": 1705,
-   "bom": 1620,
-   "minimo": 1647,
-   "maximo": 2016
-  },
   "pdg": {
    "dias": 14,
    "normal": 1281,
@@ -5683,29 +4998,223 @@
    "bom": 1749,
    "minimo": 1841,
    "maximo": 3467
-  },
-  "jpa_ida": {
-   "dias": 20,
-   "normal": 1018,
-   "bom": 967,
-   "minimo": 870,
-   "maximo": 1177
-  },
-  "jpa_volta": {
-   "dias": 17,
-   "normal": 1072,
-   "bom": 1018,
-   "minimo": 748,
-   "maximo": 1215
-  },
-  "jpa_ivc": {
-   "dias": 13,
-   "normal": 2065,
-   "bom": 1962,
-   "minimo": 1716,
-   "maximo": 2500
   }
  },
+ "referencias_mes": {
+  "pdg": {
+   "2027-02": {
+    "dias": 4
+   },
+   "2027-03": {
+    "dias": 5,
+    "normal": 1021,
+    "bom": 970,
+    "minimo": 1021,
+    "maximo": 1546
+   },
+   "2027-04": {
+    "dias": 4
+   },
+   "2027-05": {
+    "dias": 1
+   }
+  },
+  "cun": {
+   "2027-02": {
+    "dias": 4
+   },
+   "2027-03": {
+    "dias": 5,
+    "normal": 4590,
+    "bom": 4360,
+    "minimo": 4590,
+    "maximo": 5861
+   },
+   "2027-04": {
+    "dias": 4
+   },
+   "2027-05": {
+    "dias": 1
+   }
+  },
+  "bog": {
+   "2027-02": {
+    "dias": 4
+   },
+   "2027-03": {
+    "dias": 5,
+    "normal": 4395,
+    "bom": 4175,
+    "minimo": 4293,
+    "maximo": 4654
+   },
+   "2027-04": {
+    "dias": 4
+   }
+  },
+  "adz": {
+   "2027-02": {
+    "dias": 4
+   },
+   "2027-03": {
+    "dias": 4
+   }
+  },
+  "cwb": {},
+  "gru": {
+   "2026-12": {
+    "dias": 8,
+    "normal": 696,
+    "bom": 471,
+    "minimo": 471,
+    "maximo": 947
+   },
+   "2027-01": {
+    "dias": 3
+   }
+  },
+  "bue": {
+   "2026-12": {
+    "dias": 12,
+    "normal": 684,
+    "bom": 346,
+    "minimo": 346,
+    "maximo": 1085
+   },
+   "2027-01": {
+    "dias": 5,
+    "normal": 943,
+    "bom": 896,
+    "minimo": 897,
+    "maximo": 1688
+   }
+  },
+  "nordeste:FOR": {
+   "2026-12": {
+    "dias": 12,
+    "normal": 1703,
+    "bom": 1583,
+    "minimo": 1583,
+    "maximo": 1743
+   },
+   "2027-01": {
+    "dias": 6,
+    "normal": 2027,
+    "bom": 1926,
+    "minimo": 1993,
+    "maximo": 2597
+   }
+  },
+  "nordeste:SSA": {
+   "2026-12": {
+    "dias": 12,
+    "normal": 1652,
+    "bom": 1546,
+    "minimo": 1546,
+    "maximo": 1996
+   },
+   "2027-01": {
+    "dias": 6,
+    "normal": 1840,
+    "bom": 1646,
+    "minimo": 1607,
+    "maximo": 2175
+   }
+  },
+  "nordeste:REC": {
+   "2026-12": {
+    "dias": 12,
+    "normal": 1621,
+    "bom": 1540,
+    "minimo": 1621,
+    "maximo": 1968
+   },
+   "2027-01": {
+    "dias": 6,
+    "normal": 2392,
+    "bom": 2204,
+    "minimo": 2142,
+    "maximo": 2392
+   }
+  },
+  "nordeste:MCZ": {
+   "2026-12": {
+    "dias": 12,
+    "normal": 1555,
+    "bom": 1477,
+    "minimo": 1555,
+    "maximo": 1977
+   },
+   "2027-01": {
+    "dias": 6,
+    "normal": 2010,
+    "bom": 1910,
+    "minimo": 2010,
+    "maximo": 2033
+   }
+  },
+  "nordeste:AJU": {
+   "2026-12": {
+    "dias": 7,
+    "normal": 2169,
+    "bom": 1685,
+    "minimo": 1685,
+    "maximo": 2379
+   },
+   "2027-01": {
+    "dias": 4
+   }
+  },
+  "nordeste:NAT": {
+   "2026-12": {
+    "dias": 9,
+    "normal": 2624,
+    "bom": 1841,
+    "minimo": 1841,
+    "maximo": 3467
+   },
+   "2027-01": {
+    "dias": 6,
+    "normal": 2664,
+    "bom": 2477,
+    "minimo": 2415,
+    "maximo": 2664
+   }
+  },
+  "gua": {
+   "2026-12": {
+    "dias": 20,
+    "normal": 5469,
+    "bom": 5196,
+    "minimo": 5469,
+    "maximo": 8963
+   },
+   "2027-01": {
+    "dias": 2
+   }
+  }
+ },
+ "sem_voo": [
+  {
+   "rota": "adz",
+   "ida": "2027-03-29",
+   "volta": "2027-04-05",
+   "consultado": "2026-12-23T20:18:26+00:00"
+  },
+  {
+   "rota": "adz",
+   "ida": "2027-04-05",
+   "volta": "2027-04-12",
+   "consultado": "2026-12-23T20:18:26+00:00"
+  },
+  {
+   "rota": "adz",
+   "ida": "2027-04-12",
+   "volta": "2027-04-19",
+   "consultado": "2026-12-27T18:03:25+00:00"
+  }
+ ],
+ "config": {},
  "conexao_max_min": 240,
  "ajustes": {
   "nordeste": {
@@ -5716,7 +5225,7 @@
    "ocultar_destinos": [
     "JPA"
    ],
-   "motivo": "voo nacional: sair do Paraguai/Argentina nao faz sentido; João Pessoa já tem rota própria"
+   "motivo": "voo nacional: sair do Paraguai/Argentina nao faz sentido; João Pessoa fora do radar"
   }
  }
 }

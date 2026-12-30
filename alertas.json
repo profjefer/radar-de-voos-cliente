@@ -1,27 +1,11 @@
 [
  {
-  "quando": "2026-11-11T12:00:00+00:00",
-  "dia": "2026-11-11",
-  "rota": "gua",
-  "tipo": "queda",
-  "mensagem": "Guatemala: caiu R$ 1.162 (18%), agora R$ 5.194 (saindo de IGU, 11/03 a 25/03).",
-  "preco": 5194.0
- },
- {
   "quando": "2026-11-13T12:00:00+00:00",
   "dia": "2026-11-13",
   "rota": "nordeste:SSA",
   "tipo": "queda",
-  "mensagem": "Salvador (Nordeste): caiu R$ 160 (11%), agora R$ 1.293 (saindo de CAC, 04/03 a 13/03).",
+  "mensagem": "Salvador (Nordeste): caiu R$ 160 (11%) e chegou a R$ 1.293 (saindo de CAC, 04/03 a 13/03).",
   "preco": 1293.0
- },
- {
-  "quando": "2026-11-14T12:00:00+00:00",
-  "dia": "2026-11-14",
-  "rota": "bue",
-  "tipo": "queda",
-  "mensagem": "Buenos Aires: caiu R$ 66 (13%), agora R$ 439 (saindo de IGR, 19/01 a 27/01).",
-  "preco": 439.0
  },
  {
   "quando": "2026-11-14T12:00:00+00:00",
@@ -36,7 +20,7 @@
   "dia": "2026-11-17",
   "rota": "nordeste:SSA",
   "tipo": "queda",
-  "mensagem": "Salvador (Nordeste): caiu R$ 120 (9%), agora R$ 1.173 (saindo de CAC, 12/03 a 19/03).",
+  "mensagem": "Salvador (Nordeste): caiu R$ 120 (9%) e chegou a R$ 1.173 (saindo de CAC, 12/03 a 19/03).",
   "preco": 1173.0
  },
  {
@@ -48,19 +32,11 @@
   "preco": 1173.0
  },
  {
-  "quando": "2026-11-19T17:10:23+00:00",
-  "dia": "2026-11-19",
-  "rota": "jpa",
-  "tipo": "queda",
-  "mensagem": "jpa: caiu R$ 311 (15%), agora R$ 1.705 (saindo de CAC, 18/01 a 24/01).",
-  "preco": 1705.0
- },
- {
   "quando": "2026-11-21T19:14:50+00:00",
   "dia": "2026-11-21",
   "rota": "pdg",
   "tipo": "queda",
-  "mensagem": "Porto de Galinhas (Recife): caiu R$ 343 (21%), agora R$ 1.281 (saindo de IGU, 15/02 a 22/02).",
+  "mensagem": "Porto de Galinhas (Recife): caiu R$ 343 (21%) e chegou a R$ 1.281 (saindo de IGU, 15/02 a 22/02).",
   "preco": 1281.0
  },
  {
@@ -68,7 +44,7 @@
   "dia": "2026-11-21",
   "rota": "cun",
   "tipo": "queda",
-  "mensagem": "Playa Mujeres (Cancún): caiu R$ 856 (14%), agora R$ 5.465 (saindo de IGU, 15/02 a 22/02).",
+  "mensagem": "Playa Mujeres (Cancún): caiu R$ 856 (14%) e chegou a R$ 5.465 (saindo de IGU, 15/02 a 22/02).",
   "preco": 5465.0
  },
  {
@@ -76,7 +52,7 @@
   "dia": "2026-11-21",
   "rota": "adz",
   "tipo": "queda",
-  "mensagem": "San Andrés (Colômbia): caiu R$ 539 (9%), agora R$ 5.397 (saindo de IGU, 15/02 a 22/02).",
+  "mensagem": "San Andrés (Colômbia): caiu R$ 539 (9%) e chegou a R$ 5.397 (saindo de IGU, 15/02 a 22/02).",
   "preco": 5397.0
  },
  {
@@ -84,7 +60,7 @@
   "dia": "2026-11-22",
   "rota": "nordeste:NAT",
   "tipo": "queda",
-  "mensagem": "Natal (Nordeste): caiu R$ 843 (24%), agora R$ 2.624 (saindo de IGU, 14/12 a 22/12).",
+  "mensagem": "Natal (Nordeste): caiu R$ 843 (24%) e chegou a R$ 2.624 (saindo de IGU, 14/12 a 22/12).",
   "preco": 2624.0
  },
  {
@@ -92,7 +68,7 @@
   "dia": "2026-11-23",
   "rota": "bog",
   "tipo": "queda",
-  "mensagem": "Bogotá: caiu R$ 168 (4%), agora R$ 4.333 (saindo de IGU, 22/02 a 01/03).",
+  "mensagem": "Bogotá: caiu R$ 168 (4%) e chegou a R$ 4.333 (saindo de IGU, 22/02 a 01/03).",
   "preco": 4333.0
  },
  {
@@ -116,40 +92,8 @@
   "dia": "2026-11-26",
   "rota": "cwb",
   "tipo": "queda",
-  "mensagem": "cwb: caiu R$ 298 (10%), agora R$ 2.789 (saindo de IGU, 28/11 a 29/11).",
+  "mensagem": "cwb: caiu R$ 298 (10%) e chegou a R$ 2.789 (saindo de IGU, 28/11 a 29/11).",
   "preco": 2789.0
- },
- {
-  "quando": "2026-11-27T21:16:13+00:00",
-  "dia": "2026-11-27",
-  "rota": "jpa",
-  "tipo": "queda",
-  "mensagem": "jpa: caiu R$ 58 (3%), agora R$ 1.647 (saindo de CAC, 22/01 a 28/01).",
-  "preco": 1647.0
- },
- {
-  "quando": "2026-11-27T21:16:13+00:00",
-  "dia": "2026-11-27",
-  "rota": "jpa",
-  "tipo": "recorde",
-  "mensagem": "jpa: R$ 1.647 é o menor preço já registrado (saindo de CAC, 22/01 a 28/01).",
-  "preco": 1647.0
- },
- {
-  "quando": "2026-11-27T21:16:13+00:00",
-  "dia": "2026-11-27",
-  "rota": "pdg",
-  "tipo": "bom",
-  "mensagem": "Porto de Galinhas (Recife): R$ 1.021 é um bom preço, 20% abaixo do normal de R$ 1.281 (saindo de IGU, 08/03 a 15/03).",
-  "preco": 1021.0
- },
- {
-  "quando": "2026-11-27T21:16:13+00:00",
-  "dia": "2026-11-27",
-  "rota": "pdg",
-  "tipo": "queda",
-  "mensagem": "Porto de Galinhas (Recife): caiu R$ 260 (20%), agora R$ 1.021 (saindo de IGU, 08/03 a 15/03).",
-  "preco": 1021.0
  },
  {
   "quando": "2026-11-27T21:16:13+00:00",
@@ -164,7 +108,7 @@
   "dia": "2026-11-27",
   "rota": "gru",
   "tipo": "queda",
-  "mensagem": "São Paulo (GRU): caiu R$ 450 (49%), agora R$ 471 (saindo de CAC, 15/12 a 18/12).",
+  "mensagem": "São Paulo (GRU): caiu R$ 450 (49%) e chegou a R$ 471 (saindo de CAC, 15/12 a 18/12).",
   "preco": 471.0
  },
  {
@@ -180,7 +124,7 @@
   "dia": "2026-11-27",
   "rota": "nordeste:NAT",
   "tipo": "bom",
-  "mensagem": "Natal (Nordeste): R$ 1.841 é um bom preço, 30% abaixo do normal de R$ 2.624 (saindo de IGU, 21/12 a 30/12).",
+  "mensagem": "Natal (Nordeste): R$ 1.841 é um bom preço, 30% abaixo do normal de R$ 2.624 para esse mês (saindo de IGU, 21/12 a 30/12).",
   "preco": 1841.0
  },
  {
@@ -188,7 +132,7 @@
   "dia": "2026-11-27",
   "rota": "nordeste:NAT",
   "tipo": "queda",
-  "mensagem": "Natal (Nordeste): caiu R$ 783 (30%), agora R$ 1.841 (saindo de IGU, 21/12 a 30/12).",
+  "mensagem": "Natal (Nordeste): caiu R$ 783 (30%) e chegou a R$ 1.841 (saindo de IGU, 21/12 a 30/12).",
   "preco": 1841.0
  },
  {
@@ -203,22 +147,6 @@
   "quando": "2026-11-28T20:00:31+00:00",
   "dia": "2026-11-28",
   "rota": "adz",
-  "tipo": "bom",
-  "mensagem": "San Andrés (Colômbia): R$ 4.023 é um bom preço, 25% abaixo do normal de R$ 5.397 (saindo de IGU, 08/03 a 15/03).",
-  "preco": 4023.0
- },
- {
-  "quando": "2026-11-28T20:00:31+00:00",
-  "dia": "2026-11-28",
-  "rota": "adz",
-  "tipo": "queda",
-  "mensagem": "San Andrés (Colômbia): caiu R$ 1.374 (25%), agora R$ 4.023 (saindo de IGU, 08/03 a 15/03).",
-  "preco": 4023.0
- },
- {
-  "quando": "2026-11-28T20:00:31+00:00",
-  "dia": "2026-11-28",
-  "rota": "adz",
   "tipo": "recorde",
   "mensagem": "San Andrés (Colômbia): R$ 4.023 é o menor preço já registrado (saindo de IGU, 08/03 a 15/03).",
   "preco": 4023.0
@@ -227,41 +155,9 @@
   "quando": "2026-11-29T20:30:13+00:00",
   "dia": "2026-11-29",
   "rota": "cun",
-  "tipo": "bom",
-  "mensagem": "Playa Mujeres (Cancún): R$ 4.590 é um bom preço, 16% abaixo do normal de R$ 5.465 (saindo de IGU, 15/03 a 22/03).",
-  "preco": 4590.0
- },
- {
-  "quando": "2026-11-29T20:30:13+00:00",
-  "dia": "2026-11-29",
-  "rota": "cun",
-  "tipo": "queda",
-  "mensagem": "Playa Mujeres (Cancún): caiu R$ 875 (16%), agora R$ 4.590 (saindo de IGU, 15/03 a 22/03).",
-  "preco": 4590.0
- },
- {
-  "quando": "2026-11-29T20:30:13+00:00",
-  "dia": "2026-11-29",
-  "rota": "cun",
   "tipo": "recorde",
   "mensagem": "Playa Mujeres (Cancún): R$ 4.590 é o menor preço já registrado (saindo de IGU, 15/03 a 22/03).",
   "preco": 4590.0
- },
- {
-  "quando": "2026-12-01T02:00:30+00:00",
-  "dia": "2026-12-01",
-  "rota": "bue",
-  "tipo": "bom",
-  "mensagem": "Buenos Aires: R$ 346 é um bom preço, 21% abaixo do normal de R$ 439 (saindo de IGR, 21/12 a 30/12).",
-  "preco": 346.0
- },
- {
-  "quando": "2026-12-01T02:00:30+00:00",
-  "dia": "2026-12-01",
-  "rota": "bue",
-  "tipo": "queda",
-  "mensagem": "Buenos Aires: caiu R$ 93 (21%), agora R$ 346 (saindo de IGR, 21/12 a 30/12).",
-  "preco": 346.0
  },
  {
   "quando": "2026-12-01T02:00:30+00:00",
@@ -280,214 +176,6 @@
   "preco": 4293.0
  },
  {
-  "quando": "2026-12-02T10:51:34+00:00",
-  "dia": "2026-12-02",
-  "rota": "jpa_volta",
-  "tipo": "queda",
-  "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 84 (7%), agora R$ 1.131 (saindo de JPA, 27/01 (so ida)).",
-  "preco": 1131.0
- },
- {
-  "quando": "2026-12-03T15:03:24+00:00",
-  "dia": "2026-12-03",
-  "rota": "jpa_volta",
-  "tipo": "queda",
-  "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 96 (8%), agora R$ 1.035 (saindo de JPA, 27/01 (so ida)).",
-  "preco": 1035.0
- },
- {
-  "quando": "2026-12-05T20:28:36+00:00",
-  "dia": "2026-12-05",
-  "rota": "jpa_ida",
-  "tipo": "queda",
-  "mensagem": "João Pessoa: IDA 21/01: caiu R$ 63 (6%), agora R$ 1.060 (saindo de CAC, 21/01 (so ida)).",
-  "preco": 1060.0
- },
- {
-  "quando": "2026-12-08T01:59:07+00:00",
-  "dia": "2026-12-08",
-  "rota": "jpa_ida",
-  "tipo": "bom",
-  "mensagem": "João Pessoa: IDA 21/01: R$ 972 é um bom preço, 8% abaixo do normal de R$ 1.060 (saindo de IGU, 21/01 (so ida)).",
-  "preco": 972.0
- },
- {
-  "quando": "2026-12-08T01:59:07+00:00",
-  "dia": "2026-12-08",
-  "rota": "jpa_ida",
-  "tipo": "queda",
-  "mensagem": "João Pessoa: IDA 21/01: caiu R$ 88 (8%), agora R$ 972 (saindo de IGU, 21/01 (so ida)).",
-  "preco": 972.0
- },
- {
-  "quando": "2026-12-08T01:59:07+00:00",
-  "dia": "2026-12-08",
-  "rota": "jpa_ida",
-  "tipo": "recorde",
-  "mensagem": "João Pessoa: IDA 21/01: R$ 972 é o menor preço já registrado (saindo de IGU, 21/01 (so ida)).",
-  "preco": 972.0
- },
- {
-  "quando": "2026-12-10T02:59:41+00:00",
-  "dia": "2026-12-10",
-  "rota": "jpa_ivc",
-  "tipo": "queda",
-  "mensagem": "João Pessoa: ida e volta 21 a 27/01: caiu R$ 481 (21%), agora R$ 1.829 (saindo de IGU, 21/01 a 27/01).",
-  "preco": 1829.0
- },
- {
-  "quando": "2026-12-10T02:59:41+00:00",
-  "dia": "2026-12-10",
-  "rota": "jpa_ivc",
-  "tipo": "recorde",
-  "mensagem": "João Pessoa: ida e volta 21 a 27/01: R$ 1.829 é o menor preço já registrado (saindo de IGU, 21/01 a 27/01).",
-  "preco": 1829.0
- },
- {
-  "quando": "2026-12-11T05:52:41+00:00",
-  "dia": "2026-12-11",
-  "rota": "jpa_volta",
-  "tipo": "bom",
-  "mensagem": "João Pessoa: VOLTA 27/01: R$ 1.072 é um bom preço, 6% abaixo do normal de R$ 1.140 (saindo de JPA, 27/01 (so ida)).",
-  "preco": 1072.0
- },
- {
-  "quando": "2026-12-11T05:52:41+00:00",
-  "dia": "2026-12-11",
-  "rota": "jpa_volta",
-  "tipo": "queda",
-  "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 68 (6%), agora R$ 1.072 (saindo de JPA, 27/01 (so ida)).",
-  "preco": 1072.0
- },
- {
-  "quando": "2026-12-12T05:51:57+00:00",
-  "dia": "2026-12-12",
-  "rota": "jpa_ida",
-  "tipo": "bom",
-  "mensagem": "João Pessoa: IDA 21/01: R$ 870 é um bom preço, 16% abaixo do normal de R$ 1.039 (saindo de IGU, 21/01 (so ida)).",
-  "preco": 870.0
- },
- {
-  "quando": "2026-12-12T05:51:57+00:00",
-  "dia": "2026-12-12",
-  "rota": "jpa_ida",
-  "tipo": "queda",
-  "mensagem": "João Pessoa: IDA 21/01: caiu R$ 140 (14%), agora R$ 870 (saindo de IGU, 21/01 (so ida)).",
-  "preco": 870.0
- },
- {
-  "quando": "2026-12-12T05:51:57+00:00",
-  "dia": "2026-12-12",
-  "rota": "jpa_ida",
-  "tipo": "recorde",
-  "mensagem": "João Pessoa: IDA 21/01: R$ 870 é o menor preço já registrado (saindo de IGU, 21/01 (so ida)).",
-  "preco": 870.0
- },
- {
-  "quando": "2026-12-14T03:46:40+00:00",
-  "dia": "2026-12-14",
-  "rota": "jpa_ida",
-  "tipo": "queda",
-  "mensagem": "João Pessoa: IDA 21/01: caiu R$ 119 (11%), agora R$ 1.010 (saindo de IGU, 21/01 (so ida)).",
-  "preco": 1010.0
- },
- {
-  "quando": "2026-12-15T10:04:21+00:00",
-  "dia": "2026-12-15",
-  "rota": "jpa_volta",
-  "tipo": "bom",
-  "mensagem": "João Pessoa: VOLTA 27/01: R$ 894 é um bom preço, 17% abaixo do normal de R$ 1.072 (saindo de JPA, 27/01 (so ida)).",
-  "preco": 894.0
- },
- {
-  "quando": "2026-12-15T10:04:21+00:00",
-  "dia": "2026-12-15",
-  "rota": "jpa_volta",
-  "tipo": "queda",
-  "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 178 (17%), agora R$ 894 (saindo de JPA, 27/01 (so ida)).",
-  "preco": 894.0
- },
- {
-  "quando": "2026-12-15T10:04:21+00:00",
-  "dia": "2026-12-15",
-  "rota": "jpa_volta",
-  "tipo": "recorde",
-  "mensagem": "João Pessoa: VOLTA 27/01: R$ 894 é o menor preço já registrado (saindo de JPA, 27/01 (so ida)).",
-  "preco": 894.0
- },
- {
-  "quando": "2026-12-18T00:58:38+00:00",
-  "dia": "2026-12-18",
-  "rota": "jpa_ida",
-  "tipo": "queda",
-  "mensagem": "João Pessoa: IDA 21/01: caiu R$ 74 (6%), agora R$ 1.068 (saindo de IGU, 21/01 (so ida)).",
-  "preco": 1068.0
- },
- {
-  "quando": "2026-12-19T00:52:55+00:00",
-  "dia": "2026-12-19",
-  "rota": "gru",
-  "tipo": "queda",
-  "mensagem": "São Paulo (GRU): caiu R$ 98 (10%), agora R$ 864 (saindo de CAC, 12/01 a 14/01).",
-  "preco": 864.0
- },
- {
-  "quando": "2026-12-19T00:52:55+00:00",
-  "dia": "2026-12-19",
-  "rota": "jpa_ivc",
-  "tipo": "queda",
-  "mensagem": "João Pessoa: ida e volta 21 a 27/01: caiu R$ 319 (13%), agora R$ 2.126 (saindo de IGU, 21/01 a 27/01).",
-  "preco": 2126.0
- },
- {
-  "quando": "2026-12-21T21:03:06+00:00",
-  "dia": "2026-12-21",
-  "rota": "jpa_ida",
-  "tipo": "bom",
-  "mensagem": "João Pessoa: IDA 21/01: R$ 968 é um bom preço, 8% abaixo do normal de R$ 1.056 (saindo de IGU, 21/01 (so ida)).",
-  "preco": 968.0
- },
- {
-  "quando": "2026-12-21T21:03:06+00:00",
-  "dia": "2026-12-21",
-  "rota": "jpa_ida",
-  "tipo": "queda",
-  "mensagem": "João Pessoa: IDA 21/01: caiu R$ 91 (9%), agora R$ 968 (saindo de IGU, 21/01 (so ida)).",
-  "preco": 968.0
- },
- {
-  "quando": "2026-12-22T19:18:54+00:00",
-  "dia": "2026-12-22",
-  "rota": "jpa_volta",
-  "tipo": "bom",
-  "mensagem": "João Pessoa: VOLTA 27/01: R$ 846 é um bom preço, 23% abaixo do normal de R$ 1.102 (saindo de JPA, 27/01 (so ida)).",
-  "preco": 846.0
- },
- {
-  "quando": "2026-12-22T19:18:54+00:00",
-  "dia": "2026-12-22",
-  "rota": "jpa_volta",
-  "tipo": "queda",
-  "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 326 (28%), agora R$ 846 (saindo de JPA, 27/01 (so ida)).",
-  "preco": 846.0
- },
- {
-  "quando": "2026-12-22T19:18:54+00:00",
-  "dia": "2026-12-22",
-  "rota": "jpa_volta",
-  "tipo": "recorde",
-  "mensagem": "João Pessoa: VOLTA 27/01: R$ 846 é o menor preço já registrado (saindo de JPA, 27/01 (so ida)).",
-  "preco": 846.0
- },
- {
-  "quando": "2026-12-23T20:18:26+00:00",
-  "dia": "2026-12-23",
-  "rota": "cun",
-  "tipo": "queda",
-  "mensagem": "Playa Mujeres (Cancún): caiu R$ 283 (6%), agora R$ 4.307 (saindo de IGU, 26/04 a 03/05).",
-  "preco": 4307.0
- },
- {
   "quando": "2026-12-23T20:18:26+00:00",
   "dia": "2026-12-23",
   "rota": "cun",
@@ -496,51 +184,11 @@
   "preco": 4307.0
  },
  {
-  "quando": "2026-12-23T20:18:26+00:00",
-  "dia": "2026-12-23",
-  "rota": "jpa_volta",
-  "tipo": "queda",
-  "mensagem": "João Pessoa: VOLTA 27/01: caiu R$ 98 (12%), agora R$ 748 (saindo de JPA, 27/01 (so ida)).",
-  "preco": 748.0
- },
- {
-  "quando": "2026-12-23T20:18:26+00:00",
-  "dia": "2026-12-23",
-  "rota": "jpa_volta",
-  "tipo": "recorde",
-  "mensagem": "João Pessoa: VOLTA 27/01: R$ 748 é o menor preço já registrado (saindo de JPA, 27/01 (so ida)).",
-  "preco": 748.0
- },
- {
-  "quando": "2026-12-23T20:18:26+00:00",
-  "dia": "2026-12-23",
-  "rota": "jpa_ivc",
-  "tipo": "bom",
-  "mensagem": "João Pessoa: ida e volta 21 a 27/01: R$ 1.716 é um bom preço, 19% abaixo do normal de R$ 2.126 (saindo de IGU, 21/01 a 27/01).",
-  "preco": 1716.0
- },
- {
-  "quando": "2026-12-23T20:18:26+00:00",
-  "dia": "2026-12-23",
-  "rota": "jpa_ivc",
-  "tipo": "queda",
-  "mensagem": "João Pessoa: ida e volta 21 a 27/01: caiu R$ 784 (31%), agora R$ 1.716 (saindo de IGU, 21/01 a 27/01).",
-  "preco": 1716.0
- },
- {
-  "quando": "2026-12-23T20:18:26+00:00",
-  "dia": "2026-12-23",
-  "rota": "jpa_ivc",
-  "tipo": "recorde",
-  "mensagem": "João Pessoa: ida e volta 21 a 27/01: R$ 1.716 é o menor preço já registrado (saindo de IGU, 21/01 a 27/01).",
-  "preco": 1716.0
- },
- {
   "quando": "2026-12-25T18:43:16+00:00",
   "dia": "2026-12-25",
   "rota": "bue",
   "tipo": "queda",
-  "mensagem": "Buenos Aires: caiu R$ 46 (5%), agora R$ 897 (saindo de IGR, 11/01 a 16/01).",
+  "mensagem": "Buenos Aires: caiu R$ 46 (5%) e chegou a R$ 897 (saindo de IGR, 11/01 a 16/01).",
   "preco": 897.0
  },
  {

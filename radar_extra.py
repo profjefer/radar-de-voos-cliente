@@ -8,6 +8,7 @@ e gera precos-extra.json no mesmo formato do precos-automaticos.json lido pela p
 Uso:  python radar_extra.py            (uma rodada normal)
       python radar_extra.py --simular  (mostra o que consultaria, sem gastar cota)
       python radar_extra.py --saldo    (so mostra o saldo da conta, nao gasta cota)
+      python radar_extra.py --republicar  (refaz precos-extra.json depois de mudar rotas.json, sem consultar nada)
 Somente biblioteca padrao do Python 3.9+.
 """
 import csv, datetime as dt, json, os, statistics, sys, urllib.parse, urllib.request
@@ -73,7 +74,7 @@ def candidatos(rota, hoje):
     ini = dt.date.fromisoformat(rota['inicio'])
     fim = dt.date.fromisoformat(rota['fim'])
     passo = max(1, int(rota.get('passo', 1)))
-    d = max(ini, hoje + dt.timedelta(days=2))
+    d = max(ini, hoje + dt.timedelta(days=int(rota.get('antecedencia_min', 2))))  # viagem longa nao se compra na vespera
     if rota.get('trecho'):  # so ida (um trecho avulso): uma data por passo, sem volta
         while d <= fim:
             yield d.isoformat(), ''
@@ -87,7 +88,8 @@ def candidatos(rota, hoje):
         d += dt.timedelta(days=passo)
 
 
-INTERVALO_DIAS = 2   # uma coleta a cada 2 dias
+INTERVALO_DIAS = 4   # uma coleta a cada 4 dias (poupa a cota)
+HORA_COLETA_UTC = (8, 15)   # 05:15 em Brasilia; o GitHub costuma atrasar algumas horas
 JANELA_USO = 14  # dias usados para dividir a cota entre as rotas
 
 
@@ -230,6 +232,9 @@ def importar_universidade(w, vistos):
 
 
 def main():
+    if '--republicar' in sys.argv:
+        republicar()
+        return
     env = ler_env()
     chave = env.get('SERPAPI_KEY', '')
     if not chave or 'cole_sua_chave' in chave:
@@ -304,8 +309,23 @@ def main():
             print(f"{r['id']} {ida}" + (f' a {volta}' if volta else '') + f': {resumo}')
 
     gastas = len(escolhidas) - falhas
-    publicar(rotas, estado, agora, falhas, (restante or 0) - gastas, uni)
+    config = {'por_rodada': por_rodada, 'limite_mensal': limite, 'gastas_mes': estado['gastas_mes'], 'intervalo_dias': INTERVALO_DIAS}
+    publicar(rotas, estado, agora, falhas, (restante or 0) - gastas, uni, config)
     gravar_json('estado.json', estado)
+
+
+def republicar():
+    """Refaz a pagina de dados com as rotas atuais, sem internet e sem gastar cota; a data continua a da ultima coleta."""
+    estado = ler_json('estado.json', {})
+    anterior = ler_json('precos-extra.json', {})
+    rotas = [r for r in ler_json('rotas.json', {})['rotas'] if r.get('ativa', True)]
+    ultima = dt.datetime.fromisoformat(max(estado['ultimo'].values()))
+    publicar(rotas, estado, ultima, anterior.get('falhas', 0), anterior.get('saldo'), None, anterior.get('config'))
+
+
+def ocultas():
+    """Rotas marcadas com 'oculta': true em rotas.json (rota encerrada)."""
+    return {r['id'] for r in ler_json('rotas.json', {}).get('rotas', []) if r.get('oculta')}
 
 
 def valida(l):
@@ -347,9 +367,11 @@ def ler_historico():
             linhas = [l for l in csv.DictReader(f) if l.get('tarifa') and valida(l)]
     except FileNotFoundError:
         return []
-    aj = ajustes()
+    aj, fora = ajustes(), ocultas()
     saida = []
     for l in linhas:
+        if l.get('rota') in fora:
+            continue
         r = rota_ajustada(l, aj)
         if r:
             l['rota'] = r
@@ -357,6 +379,33 @@ def ler_historico():
     linhas = saida
     linhas.sort(key=lambda l: l['consultado'])
     return linhas
+
+
+def ler_sem_voo():
+    """Ultima consulta sem nenhum voo de cada combinacao de datas: {(rota, ida, volta): consultado}."""
+    try:
+        with open(P('historico.csv'), encoding='utf-8') as f:
+            linhas = [l for l in csv.DictReader(f) if not l.get('tarifa') and l.get('ida')]
+    except FileNotFoundError:
+        return {}
+    vazias = {}
+    for l in linhas:
+        k = (l['rota'], l['ida'], l['volta'] or '')
+        vazias[k] = max(l['consultado'], vazias.get(k, ''))
+    return vazias
+
+
+def serie_por_mes(linhas):
+    """Serie diaria separada por mes da ida e so com precos deste robo: {rota: {'AAAA-MM': pontos}}.
+    Comparar janeiro com marco, ou os precos dos dois robos, dava 'acima do normal' sem ser verdade."""
+    grupos = {}
+    for l in linhas:
+        if (l.get('fonte') or 'extra') == 'extra':
+            grupos.setdefault((l['rota'], l['ida'][:7]), []).append(l)
+    saida = {}
+    for (rid, mes), ls in grupos.items():
+        saida.setdefault(rid, {})[mes] = melhor_por_dia(ls)[rid]
+    return saida
 
 
 def melhor_por_dia(linhas, validade=21):
@@ -378,7 +427,7 @@ def melhor_por_dia(linhas, validade=21):
             if vivos:
                 b = min(vivos, key=lambda l: float(l['tarifa']))
                 s.append({'dia': d, 'preco': float(b['tarifa']), 'origem': b['origem'], 'destino': b['destino'],
-                          'ida': b['ida'], 'volta': b['volta']})
+                          'ida': b['ida'], 'volta': b['volta'], 'fonte': b.get('fonte') or 'extra'})
         serie[rid] = s
     return serie
 
@@ -399,7 +448,12 @@ def referencia(pontos, dia):
             'minimo': round(min(precos)), 'maximo': round(max(precos))}
 
 
-def gerar_alertas(serie, tetos, nomes, agora):
+def comparaveis(a, b):
+    """Dois pontos da serie so mostram queda se forem do mesmo robo e do mesmo mes de viagem."""
+    return a.get('fonte') == b.get('fonte') and a['ida'][:7] == b['ida'][:7]
+
+
+def gerar_alertas(serie, tetos, nomes, agora, por_mes=None):
     """Recalcula os alertas de todos os dias: bom preco (abaixo do normal aprendido), queda, menor preco ja
     visto e, se a rota tiver 'limite' manual, entrou no limite. Mantem o horario dos alertas ja conhecidos."""
     antigos = {(a['dia'], a['rota'], a['tipo']): a.get('quando') for a in ler_json('alertas.json', [])}
@@ -411,18 +465,18 @@ def gerar_alertas(serie, tetos, nomes, agora):
         hoje = b['dia']
         ant = s[-2] if len(s) > 1 else None
         nome = nomes.get(rid, rid)
-        onde = f"saindo de {b['origem']}, {b['ida'][8:10]}/{b['ida'][5:7]}" + (f" a {b['volta'][8:10]}/{b['volta'][5:7]}" if b['volta'] else ' (so ida)')
+        onde = f"saindo de {b['origem']}, {b['ida'][8:10]}/{b['ida'][5:7]}" + (f" a {b['volta'][8:10]}/{b['volta'][5:7]}" if b['volta'] else ', só ida')
         novos = []
         teto = tetos.get(rid)
         if teto and b['preco'] <= teto and (not ant or ant['preco'] > teto):
             novos.append(('orcamento', f"{nome}: {brl(b['preco'])}, dentro do limite de {brl(teto)} ({onde})."))
-        ref = referencia(serie_rota, hoje)
+        ref = referencia((por_mes or {}).get(rid, {}).get(b['ida'][:7], []), hoje)
         if ref.get('bom') and b['preco'] <= ref['bom'] and (not ant or ant['preco'] > ref['bom']):
             pct = (1 - b['preco'] / ref['normal']) * 100
-            novos.append(('bom', f"{nome}: {brl(b['preco'])} é um bom preço, {pct:.0f}% abaixo do normal de {brl(ref['normal'])} ({onde})."))
-        if ant and b['preco'] <= ant['preco'] * 0.97:
+            novos.append(('bom', f"{nome}: {brl(b['preco'])} é um bom preço, {pct:.0f}% abaixo do normal de {brl(ref['normal'])} para esse mês ({onde})."))
+        if ant and comparaveis(ant, b) and b['preco'] <= ant['preco'] * 0.97:
             pct = (1 - b['preco'] / ant['preco']) * 100
-            novos.append(('queda', f"{nome}: caiu {brl(ant['preco'] - b['preco'])} ({pct:.0f}%), agora {brl(b['preco'])} ({onde})."))
+            novos.append(('queda', f"{nome}: caiu {brl(ant['preco'] - b['preco'])} ({pct:.0f}%) e chegou a {brl(b['preco'])} ({onde})."))
         anteriores = [x['preco'] for x in s[:-1]]
         if len(anteriores) >= 3 and b['preco'] < min(anteriores):
             novos.append(('recorde', f"{nome}: {brl(b['preco'])} é o menor preço já registrado ({onde})."))
@@ -439,7 +493,7 @@ def gerar_alertas(serie, tetos, nomes, agora):
     return alertas
 
 
-def publicar(rotas, estado, agora, falhas, saldo_final, uni=None):
+def publicar(rotas, estado, agora, falhas, saldo_final, uni=None, config=None):
     """Monta precos-extra.json: ofertas atuais deste cliente + historico diario e alertas de TODOS os destinos."""
     hoje = agora.date().isoformat()
     linhas = ler_historico()
@@ -447,12 +501,14 @@ def publicar(rotas, estado, agora, falhas, saldo_final, uni=None):
     for l in linhas:
         if (l.get('fonte') or 'extra') == 'extra':
             ultimas[(l['rota'], l['origem'], l['destino'], l['ida'], l['volta'])] = l
-    validas_rotas = {r['id'] for r in rotas}
+    vazias = ler_sem_voo()
     ofertas = []
     for (rid, org, dst, ida, volta), l in ultimas.items():
         rid = rid.split(':')[0]   # nordeste:SSA -> nordeste (a pagina separa por cidade com os 'ajustes')
         r_ = next((x for x in rotas if x['id'] == rid), None)
         if r_ is None or ida <= hoje or not (r_['inicio'] <= ida <= r_['fim']):  # fora da janela atual da rota
+            continue
+        if vazias.get((rid, ida, volta), '') > l['consultado']:  # a consulta mais nova nao achou voo: o preco caducou
             continue
         o = {'origem': org, 'destino': dst, 'tarifa': float(l['tarifa']), 'ida': ida, 'volta': volta,
              'consultado': l['consultado'], 'rota': rid, 'cia': l.get('cia') or '',
@@ -493,15 +549,21 @@ def publicar(rotas, estado, agora, falhas, saldo_final, uni=None):
             nomes[k] = NOME_IATA.get(cid, cid) + ' (' + nomes.get(base, base) + ')'
     amanha = (agora.date() + dt.timedelta(days=1)).isoformat()
     referencias = {rid: referencia(s, amanha) for rid, s in serie.items()}
-    alertas = gerar_alertas(serie, tetos, nomes, agora)
-    proxima = agora.replace(hour=12, minute=15, second=0)
+    por_mes = serie_por_mes(linhas)
+    referencias_mes = {rid: {mes: referencia(s, amanha) for mes, s in meses.items() if mes >= hoje[:7]} for rid, meses in por_mes.items()}
+    com_preco = {(o['rota'], o['ida'], o['volta']) for o in ofertas}
+    ids = {r['id'] for r in rotas}
+    sem_voo = [{'rota': k[0], 'ida': k[1], 'volta': k[2], 'consultado': v} for k, v in sorted(vazias.items())
+               if k[0] in ids and k[1] > hoje and k not in com_preco]
+    alertas = gerar_alertas(serie, tetos, nomes, agora, por_mes)
+    proxima = agora.replace(hour=HORA_COLETA_UTC[0], minute=HORA_COLETA_UTC[1], second=0)
     while (proxima - agora).total_seconds() < (INTERVALO_DIAS * 24 - 6) * 3600:
         proxima += dt.timedelta(days=1)
     gravar_json('precos-extra.json', {
         'versao': 1, 'moeda': 'BRL', 'fonte': 'extra', 'atualizado': agora.isoformat(),
         'rotas': rotas_pub, 'ofertas': ofertas, 'falhas': falhas, 'anteriorMinimo': min_ant, 'saldo': saldo_final,
         'serie': serie, 'alertas': alertas[-60:], 'proxima': proxima.isoformat(),
-        'referencias': referencias, 'conexao_max_min': MAX_CONEXAO, 'ajustes': ajustes(),
+        'referencias': referencias, 'referencias_mes': referencias_mes, 'sem_voo': sem_voo, 'config': config or {}, 'conexao_max_min': MAX_CONEXAO, 'ajustes': ajustes(),
     })
     print(f'precos-extra.json: {len(ofertas)} ofertas, historico de {len(serie)} destinos, {len(alertas)} alertas.')
 

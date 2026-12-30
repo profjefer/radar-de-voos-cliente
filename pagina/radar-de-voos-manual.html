@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Radar de Voos · registro manual</title>
 <style>
@@ -590,7 +591,7 @@ function tempoConsulta(iso) {
 
 function renderPrecos(dados) {
   const validas = dados.ofertas.filter(o => o && Object.hasOwn(aeroportos, o.origem) &&
-    /^[A-Z]{3}$/.test(o.destino) && dataValida(o.ida) && dataValida(o.volta) &&
+    /^[A-Z]{3}$/.test(o.destino) && dataValida(o.ida) && dataValida(o.volta) && o.ida > new Date().toISOString().slice(0, 10) &&
     noites(o.ida, o.volta) > 0 && Number.isFinite(o.tarifa) && o.tarifa > 0)
     .sort((a,b) => a.tarifa - b.tarifa);
   const rotas = rotasDe(dados);
@@ -660,6 +661,19 @@ function renderPrecos(dados) {
   status('precos-status', `${total} · atualizado em ${momento} (horário de Brasília).${falhas}${saldo}`);
 }
 
+// Lê a cópia do site e a do robô no GitHub, e fica com a mais recente
+const FONTES_PUBLICADAS = ['https://raw.githubusercontent.com/profjefer/radar-de-voos-cliente/main/precos-extra.json', './precos-automaticos.json'];
+async function maisNova() {
+  const lidas = await Promise.allSettled(FONTES_PUBLICADAS.map(async url => {
+    const r = await fetch(url, {cache:'no-store'});
+    if (!r.ok) throw new Error(url);
+    return {r, em: Date.parse((await r.clone().json()).atualizado) || 0};
+  }));
+  const ok = lidas.filter(x => x.status === 'fulfilled').map(x => x.value).sort((a, b) => b.em - a.em);
+  if (!ok.length) throw new Error('Não foi possível ler os preços publicados agora. Tente de novo mais tarde.');
+  return ok[0].r;
+}
+
 async function carregarPrecos(automatico) {
   const botao = $('buscar-precos');
   const carregar = $('carregar-precos');
@@ -682,7 +696,7 @@ async function carregarPrecos(automatico) {
         method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify({...plano, destino:destinoBusca(plano.destino), origens:[...selecionados]})
       })
-      : await fetch('./precos-automaticos.json', {cache:'no-store'});
+      : await maisNova();
     const dados = await resposta.json().catch(() => null);
     if (resposta.status === 404 && !dados) {
       throw new Error(automatico

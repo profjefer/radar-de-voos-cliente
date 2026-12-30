@@ -1,5 +1,5 @@
 {
-  "_ajuda": "inicio/fim = janela da IDA; min/max = noites; passo = de quantos em quantos dias testar a ida; peso = prioridade (maior = consulta mais vezes); preferida = ida desejada (consultada primeiro). O 'preco normal' e o 'bom preco' sao aprendidos do historico. Opcional: limite = R$ maximo que voce aceita pagar (gera o aviso 'dentro do limite'). Conexoes acima de 4 h sao descartadas. 'trecho' (ida ou volta) = passagem so de ida (SerpApi type=2, sem volta); 'ativa': false = rota pausada (o historico fica guardado).",
+  "_ajuda": "inicio/fim = janela da IDA; min/max = noites; passo = de quantos em quantos dias testar a ida; peso = prioridade (maior = consulta mais vezes); preferida = ida desejada (consultada primeiro). O 'preco normal' e o 'bom preco' sao aprendidos do historico. Opcional: limite = R$ maximo que voce aceita pagar (gera o aviso 'dentro do limite'). Conexoes acima de 4 h sao descartadas. 'trecho' (ida ou volta) = passagem so de ida (SerpApi type=2, sem volta); 'antecedencia_min' = so consulta idas daqui a pelo menos N dias (padrao 2). 'ativa': false = rota pausada (o historico fica guardado). 'oculta': true = tambem some da pagina e dos avisos.",
   "rotas": [
     {
       "id": "bue",
@@ -58,6 +58,7 @@
       "min": 10,
       "max": 15,
       "passo": 7,
+      "antecedencia_min": 30,
       "peso": 2
     },
     {
@@ -77,7 +78,8 @@
       "passo": 1,
       "preferida": "2027-01-22",
       "peso": 3,
-      "ativa": false
+      "ativa": false,
+      "oculta": true
     },
     {
       "id": "jpa_ida",
@@ -95,7 +97,9 @@
       "max": 0,
       "passo": 1,
       "trecho": "ida",
-      "peso": 5
+      "peso": 5,
+      "ativa": false,
+      "oculta": true
     },
     {
       "id": "jpa_volta",
@@ -113,7 +117,9 @@
       "max": 0,
       "passo": 1,
       "trecho": "volta",
-      "peso": 5
+      "peso": 5,
+      "ativa": false,
+      "oculta": true
     },
     {
       "id": "jpa_ivc",
@@ -132,7 +138,9 @@
       "passo": 1,
       "preferida": "2027-01-21",
       "peso": 3,
-      "min_horas": 44
+      "min_horas": 44,
+      "ativa": false,
+      "oculta": true
     },
     {
       "id": "cwb",
@@ -248,7 +256,7 @@
       "ocultar_destinos": [
         "JPA"
       ],
-      "motivo": "voo nacional: sair do Paraguai/Argentina nao faz sentido; João Pessoa já tem rota própria"
+      "motivo": "voo nacional: sair do Paraguai/Argentina nao faz sentido; João Pessoa fora do radar"
     }
   },
   "_ajuda_universidade": "bue, nordeste e gua eram consultadas pelo computador da UFPR (parado desde 17/11/2026); agora tambem por este cliente, com os mesmos ids para manter o historico."
