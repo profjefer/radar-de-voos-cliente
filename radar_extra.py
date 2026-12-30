@@ -84,7 +84,9 @@ def candidatos(rota, hoje):
         d = ini + dt.timedelta(days=-(-(d - ini).days // passo) * passo)
     while d <= fim:
         for n in range(rota['min'], rota['max'] + 1):
-            yield d.isoformat(), (d + dt.timedelta(days=n)).isoformat()
+            volta = (d + dt.timedelta(days=n)).isoformat()
+            if rota.get('volta_em', volta) == volta and volta >= rota.get('volta_min', volta):  # dia exato / primeiro dia da volta
+                yield d.isoformat(), volta
         d += dt.timedelta(days=passo)
 
 

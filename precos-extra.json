@@ -70,6 +70,63 @@
    }
   },
   {
+   "id": "cwb_a",
+   "nome": "Curitiba A",
+   "origens": [
+    "CAC",
+    "IGU"
+   ],
+   "destinos": [
+    "CWB"
+   ],
+   "inicio": "2027-04-10",
+   "fim": "2027-04-11",
+   "min": 1,
+   "max": 2,
+   "cobertura": {
+    "pares": 3,
+    "com_preco_recente": 0
+   }
+  },
+  {
+   "id": "cwb_b",
+   "nome": "Curitiba B",
+   "origens": [
+    "CAC",
+    "IGU"
+   ],
+   "destinos": [
+    "CWB"
+   ],
+   "inicio": "2027-04-17",
+   "fim": "2027-04-17",
+   "min": 1,
+   "max": 2,
+   "cobertura": {
+    "pares": 2,
+    "com_preco_recente": 0
+   }
+  },
+  {
+   "id": "cwb_c",
+   "nome": "Curitiba C",
+   "origens": [
+    "CAC",
+    "IGU"
+   ],
+   "destinos": [
+    "CWB"
+   ],
+   "inicio": "2027-04-10",
+   "fim": "2027-04-11",
+   "min": 8,
+   "max": 9,
+   "cobertura": {
+    "pares": 2,
+    "com_preco_recente": 0
+   }
+  },
+  {
    "id": "gru",
    "nome": "São Paulo (GRU)",
    "origens": [

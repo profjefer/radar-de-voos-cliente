@@ -49,6 +49,16 @@ def test_trecho_so_de_ida_nao_tem_volta():
     assert list(r.candidatos(rota, HOJE)) == [('2027-01-21', '')]
 
 
+def test_volta_em_fixa_o_dia_da_volta():
+    rota = {'id': 'x', 'inicio': '2027-04-10', 'fim': '2027-04-11', 'min': 8, 'max': 9, 'passo': 1, 'volta_em': '2027-04-19'}
+    assert list(r.candidatos(rota, HOJE)) == [('2027-04-10', '2027-04-19'), ('2027-04-11', '2027-04-19')]
+
+
+def test_volta_min_descarta_volta_antes_do_dia():
+    rota = {'id': 'x', 'inicio': '2027-04-10', 'fim': '2027-04-11', 'min': 1, 'max': 2, 'passo': 1, 'volta_min': '2027-04-12'}
+    assert list(r.candidatos(rota, HOJE)) == [('2027-04-10', '2027-04-12'), ('2027-04-11', '2027-04-12'), ('2027-04-11', '2027-04-13')]
+
+
 def test_escolher_respeita_quantidade_peso_e_nao_repete_no_dia():
     rotas = [{**GUA, 'peso': 1}, {**GUA, 'id': 'jpa', 'peso': 5}]
     estado = {'ultimo': {}, 'consultas': {}}
